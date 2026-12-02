@@ -1,0 +1,26 @@
+{
+    "shape": {
+        "radius": {
+            "s": {
+                "value": "4px"
+            },
+            "m": {
+                "value": "8px"
+            },
+            "l": {
+                "value": "12px"
+            }
+        },
+        "border": {
+            "thin": {
+                "value": "1px"
+            },
+            "medium": {
+                "value": "2px"
+            },
+            "thick": {
+                "value": "3px"
+            }
+        }
+    }
+}

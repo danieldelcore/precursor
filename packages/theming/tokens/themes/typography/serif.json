@@ -1,0 +1,84 @@
+{
+    "typography": {
+        "family": {
+            "[default]": {
+                "value": "Georgia, \"Times New Roman\", serif"
+            },
+            "heading": {
+                "value": "Georgia, \"Times New Roman\", serif"
+            },
+            "code": {
+                "value": "ui-monospace, Menlo, Consolas, monospace"
+            }
+        },
+        "weight": {
+            "[default]": {
+                "value": 400
+            },
+            "heading": {
+                "value": 700
+            },
+            "label": {
+                "value": 400
+            }
+        },
+        "size": {
+            "[default]": {
+                "value": "16px"
+            },
+            "label": {
+                "value": "12px"
+            },
+            "small": {
+                "value": "12px"
+            },
+            "h1": {
+                "value": "36px"
+            },
+            "h2": {
+                "value": "28px"
+            },
+            "h3": {
+                "value": "22px"
+            },
+            "h4": {
+                "value": "16px"
+            },
+            "h5": {
+                "value": "12px"
+            },
+            "h6": {
+                "value": "8px"
+            }
+        },
+        "line-height": {
+            "[default]": {
+                "value": "24px"
+            },
+            "label": {
+                "value": "16px"
+            },
+            "small": {
+                "value": "16px"
+            },
+            "h1": {
+                "value": "48px"
+            },
+            "h2": {
+                "value": "40px"
+            },
+            "h3": {
+                "value": "32px"
+            },
+            "h4": {
+                "value": "24px"
+            },
+            "h5": {
+                "value": "16px"
+            },
+            "h6": {
+                "value": "8px"
+            }
+        }
+    }
+}

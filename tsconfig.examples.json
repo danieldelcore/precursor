@@ -1,0 +1,19 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "composite": false,
+        "emitDeclarationOnly": false,
+        "declarationMap": false,
+        "noEmit": true,
+        "allowJs": true,
+        "types": ["node"],
+        "paths": {}
+    },
+    "include": [
+        ".storybook",
+        "examples",
+        "fixtures",
+        "vitest.config.mts",
+        "packages/**/*.spec.tsx"
+    ]
+}

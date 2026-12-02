@@ -1,41 +1,34 @@
-/** @jsx jsx */
-import { Children, FC, ReactNode } from 'react';
-
-import { css, jsx } from '@trousers/core';
-import { Theme } from '@precursor/theme';
+import { classnames, css } from 'trousers';
+import type { FC, ReactNode } from 'react';
+import type { Spacing } from '@precursor/tokens';
 
 export interface InlineProps {
     children: ReactNode;
+    as?: 'div' | 'span';
     justify?: 'center' | 'start' | 'end' | 'flex-start' | 'flex-end';
-    gap?: keyof Theme['space'];
+    gap?: Spacing;
 }
+
+const inlineStyles = css({
+    display: 'flex',
+    flexWrap: 'wrap',
+});
 
 const Inline: FC<InlineProps> = ({
     children,
+    as: Element = 'span',
     gap = 's',
     justify = 'flex-start',
 }) => (
-    <span
-        css={css<Theme>`
-            --inline-gap: ${({ space }) => space[gap]};
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            margin-top: calc(var(--inline-gap) * -1);
-            margin-left: calc(var(--inline-gap) * -1);
-            justify-content: ${justify};
-
-            > * {
-                margin-top: var(--inline-gap);
-                margin-left: var(--inline-gap);
-                margin-bottom: 0;
-            }
-        `}
+    <Element
+        className={classnames(inlineStyles)}
+        style={{
+            gap: 'var(--spacing-gap-' + gap + ')',
+            justifyContent: justify,
+        }}
     >
-        {Children.map(children, child =>
-            child !== null && child !== undefined ? <span>{child}</span> : null,
-        )}
-    </span>
+        {children}
+    </Element>
 );
 
 export default Inline;

@@ -2,20 +2,49 @@
     "name": "@precursor/theme",
     "version": "0.1.7",
     "description": "Theme component",
-    "main": "dist/index.js",
-    "module": "dist/index.js",
-    "types": "dist/index.d.ts",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/danieldelcore/precursor.git",
+        "directory": "packages/theming/theme"
+    },
+    "files": [
+        "dist"
+    ],
+    "sideEffects": [
+        "**/*.css",
+        "./dist/browser.mjs"
+    ],
+    "main": "dist/index.js",
+    "module": "dist/index.mjs",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "browser": {
+                "types": "./dist/index.d.mts",
+                "default": "./dist/browser.mjs"
+            },
+            "import": {
+                "types": "./dist/index.d.mts",
+                "default": "./dist/index.mjs"
+            },
+            "require": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            },
+            "default": "./dist/index.js"
+        },
+        "./styles.css": "./dist/index.css",
+        "./package.json": "./package.json"
+    },
     "dependencies": {
         "@precursor/tokens": "^0.1.1",
-        "@trousers/core": "^3.0.2",
-        "@trousers/theme": "^3.0.0"
+        "trousers": "^4.1.0"
     },
     "devDependencies": {
-        "react": "^16.8.1"
+        "react": "19.3.1"
     },
     "peerDependencies": {
-        "react": ">=16.8.0"
-    },
-    "repository": "https://github.com/danieldelcore/precursor/tree/master/packages/theming/theme"
+        "react": "^19.0.0"
+    }
 }

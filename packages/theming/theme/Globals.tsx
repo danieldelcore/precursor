@@ -1,35 +1,15 @@
-import { FC } from 'react';
-import { css, useGlobals } from '@trousers/core';
+import { css } from 'trousers';
 
-import { Theme } from './theme';
+css({}).global({
+    'body:has([data-precursor-globals])': {
+        margin: 0,
+        padding: 0,
+    },
+    'body:has([data-precursor-globals]) *': {
+        boxSizing: 'border-box',
+    },
+});
 
-const reset = css`
-    * {
-        box-sizing: border-box;
-    }
-`;
-
-const typography = css<Theme>`
-    html,
-    body {
-        margin: 0px;
-        padding: 0px;
-    }
-
-    body {
-        font-family: ${({ font }) => font.base};
-        font-size: ${({ fontSize }) => fontSize.base};
-        line-height: ${({ lineHeight }) => lineHeight.base};
-        color: ${({ color }) => color.typography.base};
-        background-color: ${({ color }) => color.background.base};
-    }
-`;
-
-const Globals: FC = () => {
-    useGlobals<Theme>(reset);
-    useGlobals<Theme>(typography);
-
-    return null;
-};
-
-export default Globals;
+export default function Globals() {
+    return <span hidden data-precursor-globals />;
+}

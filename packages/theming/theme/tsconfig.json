@@ -4,7 +4,12 @@
     "compilerOptions": {
         "outDir": "dist",
         "rootDir": ".",
-        "baseUrl": "."
+        "tsBuildInfoFile": "./tsconfig.tsbuildinfo"
     },
-    "references": [{ "path": "../tokens" }]
+    "references": [
+        {
+            "path": "../tokens"
+        }
+    ],
+    "exclude": ["dist", "**/*.spec.*"]
 }

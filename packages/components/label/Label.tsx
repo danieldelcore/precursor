@@ -1,7 +1,5 @@
-/** @jsx jsx */
+import { classnames, css } from 'trousers';
 import { FC, ReactNode } from 'react';
-import { jsx, css } from '@trousers/core';
-import { Theme } from '@precursor/theme';
 
 export interface LabelProps {
     children: ReactNode;
@@ -9,18 +7,17 @@ export interface LabelProps {
     className?: string;
 }
 
+const labelStyles = css({
+    display: 'inline-flex',
+    alignItems: 'center',
+    marginBottom: '0',
+    'font-weight': 'var(--typography-weight-label)',
+    fontSize: 'var(--typography-size-label)',
+    cursor: 'pointer',
+});
+
 const Label: FC<LabelProps> = ({ htmlFor, children }) => (
-    <label
-        css={css<Theme>`
-            display: inline-flex;
-            align-items: center;
-            margin-bottom: 0;
-            font-weight: ${({ fontWeight }) => fontWeight.label};
-            font-size: ${({ fontSize }) => fontSize.label};
-            cursor: pointer;
-        `}
-        htmlFor={htmlFor}
-    >
+    <label className={classnames(labelStyles)} htmlFor={htmlFor}>
         {children}
     </label>
 );

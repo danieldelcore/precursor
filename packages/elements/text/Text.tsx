@@ -1,8 +1,8 @@
+import { classnames, css } from 'trousers';
 import React, { FC, ReactNode } from 'react';
-import { css, useStyles } from '@trousers/core';
-import { Theme } from '@precursor/theme';
 
 export type Modifier =
+    | 'p'
     | 'i'
     | 'u'
     | 'abbr'
@@ -23,12 +23,26 @@ export type Modifier =
 export interface TextProps {
     children: ReactNode;
     as?: Modifier;
+    size?: 'body' | 'small';
 }
 
-const Text: FC<TextProps> = ({ as: modifier = 'p', children }) => {
-    const className = useStyles(css<Theme>`
-        margin: 0;
-    `);
+const textStyles = css({
+    margin: 0,
+})
+    .modifier('body', {
+        fontSize: 'var(--typography-size)',
+        lineHeight: 'var(--typography-line-height)',
+    })
+    .modifier('small', {
+        fontSize: 'var(--typography-size-small)',
+        lineHeight: 'var(--typography-line-height-small)',
+    });
+
+const Text: FC<TextProps> = ({ as: modifier = 'p', size, children }) => {
+    const className = classnames(textStyles, {
+        body: size === 'body' || (size === undefined && modifier === 'p'),
+        small: size === 'small',
+    });
 
     return React.createElement(modifier, { className }, children);
 };

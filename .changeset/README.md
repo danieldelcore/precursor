@@ -6,3 +6,20 @@ find the full documentation for it [in our repository](https://github.com/change
 
 We have a quick list of common questions to get you started engaging with this project in
 [our documentation](https://github.com/changesets/changesets/blob/master/docs/common-questions.md)
+
+## npm Trusted Publishing
+
+The release workflow uses GitHub Actions OIDC. In the npm settings for each
+published `@precursor/*` package, configure a GitHub Actions trusted publisher
+for owner `danieldelcore`, repository `precursor`, and workflow `release.yml`.
+Allow direct npm publishing and leave the environment field blank. In the
+repository's Actions settings, allow GitHub Actions to create pull requests.
+
+Once the release PR is merged, the workflow publishes the updated packages.
+Use the Release workflow's manual dispatch on `master` to retry a release.
+
+For new packages such as `@precursor/divider`, `@precursor/bleed`, and `@precursor/popup`, an npm
+maintainer must publish an initial version before the package can be configured
+for Trusted Publishing. Use a bootstrap version below the planned release
+version and a separate dist-tag so the version selected by Changesets remains
+available for the first CI release.

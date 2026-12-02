@@ -1,7 +1,5 @@
-/** @jsx jsx */
+import { classnames, css } from 'trousers';
 import { FC, ReactNode } from 'react';
-import { jsx, css } from '@trousers/core';
-import { Theme } from '@precursor/theme';
 
 export interface KeyboardProps {
     children?: ReactNode;
@@ -11,12 +9,12 @@ export interface KeyboardProps {
     ctrl?: boolean;
 }
 
-const styles = css<Theme>`
-    padding: 0 10px;
-    background-color: ${({ color }) => color.background.light};
-    border-radius: ${({ radius }) => radius.s};
-    border: ${({ border }) => `${border.size[0]} solid ${border.color.base}`};
-`;
+const styles = css({
+    paddingInline: 'var(--spacing-inset-xs)',
+    backgroundColor: 'var(--color-surface-subtle)',
+    borderRadius: 'var(--shape-radius-s)',
+    border: 'var(--shape-border-thin) solid var(--color-border)',
+});
 
 const Keyboard: FC<KeyboardProps> = ({
     children,
@@ -25,7 +23,7 @@ const Keyboard: FC<KeyboardProps> = ({
     option,
     ctrl,
 }) => (
-    <kbd css={styles}>
+    <kbd className={classnames(styles)}>
         {command && '⌘'}
         {shift && '⇧'}
         {option && '⌥'}

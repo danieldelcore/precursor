@@ -3,16 +3,17 @@ import React, {
     ReactNode,
     useState,
     Children,
-    useRef,
-    useLayoutEffect,
+    isValidElement,
 } from 'react';
 
 import Stack from '@precursor/stack';
 
-import TabsContext from './TabsContext';
+import TabPanel, { type TabPanelProps } from './TabPanel';
+import TabsContext, { type TabsVariant } from './TabsContext';
 
 export interface TabsProps {
     defaultActive?: string;
+    variant?: TabsVariant;
     active?: string;
     onChange?: (id: string) => void;
     children: ReactNode;
@@ -20,65 +21,57 @@ export interface TabsProps {
 
 const Tabs: FC<TabsProps> = ({
     defaultActive,
+    variant = 'default',
     active: activeTab,
     onChange: onChangeHandler,
     children,
 }) => {
-    const tabs = useRef<any[]>([]);
-    const [active, setActive] = useState<string | undefined>(
-        activeTab || defaultActive,
+    const tabs = Children.toArray(children).filter(
+        (child): child is React.ReactElement<TabPanelProps> =>
+            isValidElement<TabPanelProps>(child) && child.type === TabPanel,
     );
-
-    useLayoutEffect(() => {
-        tabs.current = Children.toArray(children).filter(child => {
-            return (
-                //@ts-ignore
-                React.isValidElement(child) && child.type.name === 'TabPanel'
-            );
-        }) as React.ReactElement[];
-    }, [children]);
+    const [selected, setSelected] = useState(defaultActive);
+    const active = activeTab ?? selected;
 
     const onChange = (id: string) => {
-        onChangeHandler && onChangeHandler(id);
+        onChangeHandler?.(id);
 
-        if (!activeTab) {
-            setActive(id);
+        if (activeTab === undefined) {
+            setSelected(id);
         }
     };
 
     const setLast = () => {
-        onChange(tabs.current[tabs.current.length - 1].props.id);
+        const last = tabs.at(-1);
+        if (last) onChange(last.props.id);
     };
 
     const setFirst = () => {
-        onChange(tabs.current[0].props.id);
+        const first = tabs[0];
+        if (first) onChange(first.props.id);
     };
 
     const setPrev = () => {
-        const currentIndex = tabs.current.findIndex(
-            tab => tab.props.id === active,
-        );
+        const currentIndex = tabs.findIndex((tab) => tab.props.id === active);
 
         if (currentIndex === -1) {
             setFirst();
         } else if (currentIndex === 0) {
             setLast();
         } else {
-            onChange(tabs.current[currentIndex - 1].props.id);
+            onChange(tabs[currentIndex - 1].props.id);
         }
     };
 
     const setNext = () => {
-        const currentIndex = tabs.current.findIndex(
-            tab => tab.props.id === active,
-        );
+        const currentIndex = tabs.findIndex((tab) => tab.props.id === active);
 
         if (currentIndex === -1) {
             setFirst();
-        } else if (currentIndex === tabs.current.length - 1) {
+        } else if (currentIndex === tabs.length - 1) {
             setFirst();
         } else {
-            onChange(tabs.current[currentIndex + 1].props.id);
+            onChange(tabs[currentIndex + 1].props.id);
         }
     };
 
@@ -86,6 +79,7 @@ const Tabs: FC<TabsProps> = ({
         <TabsContext.Provider
             value={{
                 active,
+                variant,
                 setActive: onChange,
                 setLast,
                 setFirst,

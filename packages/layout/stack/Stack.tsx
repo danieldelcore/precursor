@@ -1,22 +1,23 @@
-/** @jsx jsx */
+import { classnames, css } from 'trousers';
 import { FC, ReactNode } from 'react';
-import { css, jsx } from '@trousers/core';
 
-import { Theme } from '@precursor/theme';
+import type { Spacing } from '@precursor/tokens';
 
 export interface StackProps {
     children: ReactNode;
-    gap?: keyof Theme['space'];
+    gap?: Spacing;
 }
+
+const stackStyles = css({
+    display: 'grid',
+    gridTemplateColumns: 'minmax(0, 1fr)',
+    width: '100%',
+});
 
 const Stack: FC<StackProps> = ({ gap = 'm', children }) => (
     <div
-        css={css<Theme>`
-            display: grid;
-            grid-template-columns: repeat(1, 1fr);
-            gap: ${({ space }) => space[gap]};
-            width: 100%;
-        `}
+        className={classnames(stackStyles)}
+        style={{ gap: `var(--spacing-gap-${gap})` }}
     >
         {children}
     </div>

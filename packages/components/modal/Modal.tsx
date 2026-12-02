@@ -1,87 +1,79 @@
-import React, {
-    FC,
-    ReactNode,
-    useRef,
-    useCallback,
-    KeyboardEvent,
-    MouseEvent,
-} from 'react';
-import { createPortal } from 'react-dom';
-import { useStyles } from '@trousers/core';
-import collector from '@trousers/collector';
-import FocusLock from 'react-focus-lock';
-
-import { Theme } from '@precursor/theme';
-import Overlay from '@precursor/overlay';
+import { classnames, css } from 'trousers';
+import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { ModalContext } from './ModalContext';
 
 export interface ModalProps {
     isOpen?: boolean;
     onDismiss: () => void;
+    label?: string;
     children: ReactNode;
 }
 
-const modalStyles = collector<Theme>('Modal').element`
-    max-width: 520px;
-    min-height: 320px;
-    width: 100%;
-    border-radius: 5px;
-    margin: 0.5rem;
-    background-color: #fff;
-    display: block;
-    transform: translate3d(0px, 0%, 0px);
-    position: relative;
-    display: flex;
-    flex-direction: column;
-`;
+const styles = css('Modal', {
+    boxSizing: 'border-box',
+    inlineSize: 'min(520px, calc(100% - 2 * var(--spacing-gap-s, 16px)))',
+    maxBlockSize: 'calc(100% - 2 * var(--spacing-gap-s, 16px))',
+    border: 0,
+    borderRadius: 'var(--shape-radius-l)',
+    padding: 0,
+    margin: 'auto',
+    color: 'var(--color-text)',
+    backgroundColor: 'var(--color-surface)',
+    '&:modal': {
+        display: 'flex',
+        flexDirection: 'column',
+        minBlockSize: 'min(320px, calc(100% - 2 * var(--spacing-gap-s, 16px)))',
+    },
+    '&::backdrop': {
+        backgroundColor: 'rgb(0 0 0 / 0.6)',
+    },
+});
 
-// TODO: ensure IDs are unique
+export default function Modal({
+    children,
+    isOpen = false,
+    label,
+    onDismiss,
+}: ModalProps) {
+    const dialogRef = useRef<HTMLDialogElement>(null);
+    const id = useId();
+    const header = id + '-header';
+    const body = id + '-body';
 
-const Modal: FC<ModalProps> = ({ onDismiss, children, isOpen }) => {
-    const classNames = useStyles(modalStyles);
-    const overlayRef = useRef<HTMLDivElement | null>(null);
-    const handleKeyDown = useCallback(
-        (event: KeyboardEvent) => {
-            if (event.key === 'Escape') {
-                event.stopPropagation();
+    useEffect(() => {
+        const dialog = dialogRef.current;
+        if (!dialog) return;
+
+        if (isOpen && !dialog.open) dialog.showModal();
+        if (!isOpen && dialog.open) dialog.close();
+    }, [isOpen]);
+
+    return (
+        <dialog
+            ref={dialogRef}
+            closedby="any"
+            className={classnames(styles)}
+            aria-label={label}
+            aria-labelledby={label ? undefined : header}
+            aria-describedby={body}
+            onCancel={(event) => {
+                if (event.target !== event.currentTarget) return;
+                event.preventDefault();
                 onDismiss();
-            }
-        },
-        [onDismiss],
+            }}
+            onClose={(event) => {
+                if (
+                    event.target === event.currentTarget &&
+                    isOpen &&
+                    !event.currentTarget.open
+                ) {
+                    onDismiss();
+                }
+            }}
+        >
+            <ModalContext.Provider value={{ header, body }}>
+                {isOpen && children}
+            </ModalContext.Provider>
+        </dialog>
     );
-
-    const handleClick = useCallback(
-        (event: MouseEvent) => {
-            event.stopPropagation();
-            if (overlayRef.current !== event.target) return;
-            onDismiss();
-        },
-        [onDismiss],
-    );
-
-    return isOpen
-        ? createPortal(
-              <Overlay
-                  ref={overlayRef}
-                  onKeyDown={handleKeyDown}
-                  onClick={handleClick}
-              >
-                  <FocusLock returnFocus>
-                      <section
-                          role="dialog"
-                          aria-modal="true"
-                          tab-index="-1"
-                          id="modal"
-                          aria-describedby="modal-body"
-                          aria-labelledby="modal-header"
-                          className={classNames}
-                      >
-                          {children}
-                      </section>
-                  </FocusLock>
-              </Overlay>,
-              document.body,
-          )
-        : null;
-};
-
-export default Modal;
+}

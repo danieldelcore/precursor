@@ -2,33 +2,33 @@ name: Release
 
 on:
     push:
-        branches:
-            - master
+        branches: [master]
+    workflow_dispatch:
+
+concurrency:
+    group: release-${{ github.ref }}
+    cancel-in-progress: false
 
 jobs:
     release:
-        name: Release
+        if: github.ref == 'refs/heads/master'
         runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            pull-requests: write
+            id-token: write
         steps:
-            - name: Checkout Repo
-              uses: actions/checkout@master
+            - uses: actions/checkout@v7
               with:
-                  # This makes Actions fetch all Git history so that Changesets can generate changelogs with the correct commits
                   fetch-depth: 0
-
-            - name: Setup Node.js 12.x
-              uses: actions/setup-node@master
+                  persist-credentials: false
+            - uses: actions/setup-node@v6
               with:
-                  node-version: 12.x
-
-            - name: Install Dependencies
-              run: yarn
-
-            - name: Create Release Pull Request or Publish to npm
-              uses: changesets/action@master
+                  node-version-file: .node-version
+            - run: npm install --global corepack@0.36.0
+            - run: corepack enable
+            - run: yarn install --immutable
+            - uses: changesets/action@v2.1.2
               with:
-                  # this expects you to have a script called release which does a build for your packages and calls changeset publish
-                  publish: yarn release
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                  NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+                  version-script: yarn version:packages
+                  publish-script: yarn release

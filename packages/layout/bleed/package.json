@@ -1,0 +1,50 @@
+{
+    "name": "@precursor/bleed",
+    "version": "0.0.0",
+    "description": "Offsets surrounding padding on logical axes",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/danieldelcore/precursor.git",
+        "directory": "packages/layout/bleed"
+    },
+    "files": [
+        "dist"
+    ],
+    "sideEffects": [
+        "**/*.css",
+        "./dist/browser.mjs"
+    ],
+    "main": "dist/index.js",
+    "module": "dist/index.mjs",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "browser": {
+                "types": "./dist/index.d.mts",
+                "default": "./dist/browser.mjs"
+            },
+            "import": {
+                "types": "./dist/index.d.mts",
+                "default": "./dist/index.mjs"
+            },
+            "require": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            },
+            "default": "./dist/index.js"
+        },
+        "./styles.css": "./dist/index.css",
+        "./package.json": "./package.json"
+    },
+    "dependencies": {
+        "@precursor/tokens": "^0.1.1",
+        "trousers": "^4.1.0"
+    },
+    "devDependencies": {
+        "react": "19.3.1"
+    },
+    "peerDependencies": {
+        "react": "^19.0.0"
+    }
+}

@@ -4,17 +4,15 @@
     "compilerOptions": {
         "outDir": "dist",
         "rootDir": ".",
-        "baseUrl": "."
+        "tsBuildInfoFile": "./tsconfig.tsbuildinfo"
     },
     "references": [
         {
-            "path": "../../theming/theme"
-        },
-        {
-            "path": "../overlay"
-        },
-        {
             "path": "../../elements/heading"
+        },
+        {
+            "path": "../../layout/inline"
         }
-    ]
+    ],
+    "exclude": ["dist", "**/*.spec.*"]
 }

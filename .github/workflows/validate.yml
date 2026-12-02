@@ -6,22 +6,19 @@ on:
     pull_request:
         branches: [master]
 
+permissions:
+    contents: read
+
 jobs:
-    build:
+    validate:
         runs-on: ubuntu-latest
-
-        strategy:
-            matrix:
-                node-version: [12.x]
-
         steps:
-            - uses: actions/checkout@v2
-            - name: Use Node.js ${{ matrix.node-version }}
-              uses: actions/setup-node@v1
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v6
               with:
-                  node-version: ${{ matrix.node-version }}
-            - run: npm install -g yarn
-            - run: yarn install --frozen-lockfile
+                  node-version-file: .node-version
+            - run: npm install --global corepack@0.36.0
+            - run: corepack enable
+            - run: yarn install --immutable
             - run: yarn validate
-              env:
-                  CI: true
+            - run: yarn storybook build

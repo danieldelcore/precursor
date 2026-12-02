@@ -1,8 +1,5 @@
-/* eslint-disable jsx-a11y/accessible-emoji */
-/** @jsx jsx */
-import { storiesOf } from '@storybook/react';
-import { useState } from 'react';
-import { jsx } from '@trousers/core';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { Suspense, useId, useState } from 'react';
 import Avatar from '@precursor/avatar';
 import Blockquote from '@precursor/blockquote';
 import Text from '@precursor/text';
@@ -10,6 +7,7 @@ import Button from '@precursor/button';
 import Badge from '@precursor/badge';
 import Lozenge from '@precursor/lozenge';
 import Checkbox from '@precursor/checkbox';
+import Popup from '@precursor/popup';
 import Code from '@precursor/code';
 import Heading from '@precursor/heading';
 import Input from '@precursor/input';
@@ -29,22 +27,186 @@ import Spinner from '@precursor/spinner';
 import Skeleton from '@precursor/skeleton';
 import Grid, { Column, Row } from '@precursor/grid';
 import Inline from '@precursor/inline';
-import Toggle from '@precursor/Toggle';
+import Toggle from '@precursor/toggle';
 import { Tabs, Tab, TabList, TabPanel } from '@precursor/tabs';
 import List, { ListItem } from '@precursor/list';
-import { theme as baseTheme, Theme, ThemeProvider } from '@precursor/theme';
-import deepObject from 'object-deep-key';
-import { Box, Container, ThemeEditor, themeSchema } from '../fixtures';
+import {
+    defaultTheme,
+    themeVariants,
+    ThemeProvider,
+    useTheme,
+    type ThemeSelection,
+} from '@precursor/theme';
+import { gapSizes } from '@precursor/tokens';
+import Bleed from '@precursor/bleed';
+import Divider from '@precursor/divider';
+import { Box, Container } from '../fixtures';
+
+function ThemeSelect<Value extends string>({
+    name,
+    label,
+    options,
+    value,
+    onChange,
+}: {
+    name: string;
+    label: string;
+    options: readonly Value[];
+    value: Value;
+    onChange: (value: Value) => void;
+}) {
+    const id = useId();
+
+    return (
+        <Stack gap="xxs">
+            <Label htmlFor={id}>{label}</Label>
+            <Select
+                id={id}
+                name={name}
+                size="s"
+                value={value}
+                onChange={(event) => {
+                    const selected = options.find(
+                        (option) => option === event.currentTarget.value,
+                    );
+                    if (selected !== undefined && selected !== value)
+                        onChange(selected);
+                }}
+            >
+                {options.map((option) => (
+                    <option key={option} value={option}>
+                        {option}
+                    </option>
+                ))}
+            </Select>
+        </Stack>
+    );
+}
+
+function ThemeControls({
+    requested,
+    onChange,
+}: {
+    requested: ThemeSelection;
+    onChange: (selection: ThemeSelection) => void;
+}) {
+    const active = useTheme();
+    return (
+        <Stack gap="xs">
+            <Heading size="h3">Theme</Heading>
+            <Grid columns={2} gap="xs">
+                <ThemeSelect
+                    name="colorMode"
+                    label="Color mode"
+                    options={['auto', 'light', 'dark']}
+                    value={requested.colorMode}
+                    onChange={(colorMode) =>
+                        onChange({ ...requested, colorMode })
+                    }
+                />
+                <ThemeSelect
+                    name="colorLight"
+                    label="Light palette"
+                    options={themeVariants.color.light}
+                    value={requested.color.light}
+                    onChange={(light) =>
+                        onChange({
+                            ...requested,
+                            color: { ...requested.color, light },
+                        })
+                    }
+                />
+                <ThemeSelect
+                    name="colorDark"
+                    label="Dark palette"
+                    options={themeVariants.color.dark}
+                    value={requested.color.dark}
+                    onChange={(dark) =>
+                        onChange({
+                            ...requested,
+                            color: { ...requested.color, dark },
+                        })
+                    }
+                />
+                {(['spacing', 'shape', 'typography'] as const).map((slot) => (
+                    <ThemeSelect
+                        key={slot}
+                        name={slot}
+                        label={slot}
+                        options={themeVariants[slot]}
+                        value={requested[slot]}
+                        onChange={(value) =>
+                            onChange({ ...requested, [slot]: value })
+                        }
+                    />
+                ))}
+            </Grid>
+            <div aria-live="polite">
+                <Text as="span" size="small">
+                    Active selection: {active.colorMode}, {active.spacing},{' '}
+                    {active.shape}, {active.typography}
+                </Text>
+            </div>
+        </Stack>
+    );
+}
+
+function PrimitiveComposition() {
+    return (
+        <Panel>
+            <Stack gap="s">
+                <Heading as="h2" size="h3">
+                    Primitives
+                </Heading>
+                <Text>
+                    These layout and text primitives share the active theme.
+                </Text>
+                <Grid columns={2} gap="s">
+                    <Stack gap="xs">
+                        <Text as="strong">Layout</Text>
+                        <Text size="small">Grid, Stack, and Inline</Text>
+                    </Stack>
+                    <Inline as="div" gap="xs">
+                        <Text as="span">First</Text>
+                        <Divider orientation="vertical" decorative />
+                        <Text as="span">Second</Text>
+                    </Inline>
+                </Grid>
+                <Bleed amount="m">
+                    <Divider />
+                </Bleed>
+                <ThemeProvider selection={{ colorMode: 'light' }}>
+                    <div
+                        style={{
+                            backgroundColor: 'var(--color-surface-subtle)',
+                            padding: 'var(--spacing-inset-s)',
+                        }}
+                    >
+                        <Text size="small">
+                            This nested surface always uses light colors.
+                        </Text>
+                    </div>
+                </ThemeProvider>
+            </Stack>
+        </Panel>
+    );
+}
 
 const BasicExample = () => {
-    const [theme, setTheme] = useState<Theme>(baseTheme);
+    const [selection, setSelection] = useState<ThemeSelection>({
+        ...defaultTheme,
+    });
+    const [retry, setRetry] = useState<(() => void) | null>(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     const closeModal = () => setIsModalOpen(false);
     const openModal = () => setIsModalOpen(true);
 
     return (
-        <ThemeProvider theme={theme}>
+        <ThemeProvider
+            selection={selection}
+            onLoadError={(_, retryLoad) => setRetry(() => retryLoad)}
+        >
             <aside
                 style={{
                     width: '320px',
@@ -52,61 +214,51 @@ const BasicExample = () => {
                     position: 'fixed',
                     top: '0px',
                     right: '0px',
-                    padding: theme.space.m,
+                    padding: 'var(--spacing-inset-m)',
                     overflow: 'scroll',
-                    backgroundColor: theme.color.background.base,
-                    borderLeft: `1px solid ${theme.color.background.light}`,
+                    backgroundColor: 'var(--color-surface)',
+                    borderLeft:
+                        'var(--shape-border-thin) solid var(--color-border)',
                 }}
             >
-                <Stack>
-                    <Heading weight="h2">Theme editor</Heading>
-                    <ThemeEditor
-                        schema={themeSchema}
-                        theme={baseTheme}
-                        onChange={(key, value) => {
-                            const nextTheme = { ...theme };
-                            deepObject(nextTheme, key).set(value);
-                            setTheme(nextTheme);
+                <ThemeControls
+                    requested={selection}
+                    onChange={(next) => {
+                        setRetry(null);
+                        setSelection(next);
+                    }}
+                />
+                {retry && (
+                    <Button
+                        onClick={() => {
+                            setRetry(null);
+                            retry();
                         }}
-                    />
-                </Stack>
+                    >
+                        Retry loading theme
+                    </Button>
+                )}
             </aside>
             <div
                 style={{
                     display: 'block',
                     marginRight: '320px',
+                    backgroundColor: 'var(--color-surface)',
                 }}
             >
                 <Container>
                     <Stack>
                         <Heading weight="h1">Precursor ⬢</Heading>
+                        <PrimitiveComposition />
                         <Heading id="typography">Typography</Heading>
                         <Panel>
                             <Stack>
-                                <Heading weight="h1">
-                                    Heading One ({theme.fontSize.h1}/
-                                    {theme.lineHeight.h1})
-                                </Heading>
-                                <Heading>
-                                    Heading Two ({theme.fontSize.h2}/
-                                    {theme.lineHeight.h2})
-                                </Heading>
-                                <Heading weight="h3">
-                                    Heading Three ({theme.fontSize.h3}/
-                                    {theme.lineHeight.h3})
-                                </Heading>
-                                <Heading weight="h4">
-                                    Heading Four ({theme.fontSize.h4}/
-                                    {theme.lineHeight.h4})
-                                </Heading>
-                                <Heading weight="h5">
-                                    Heading Five ({theme.fontSize.h5}/
-                                    {theme.lineHeight.h5})
-                                </Heading>
-                                <Heading weight="h6">
-                                    Heading Six ({theme.fontSize.h6}/
-                                    {theme.lineHeight.h6})
-                                </Heading>
+                                <Heading weight="h1">Heading One</Heading>
+                                <Heading>Heading Two</Heading>
+                                <Heading weight="h3">Heading Three</Heading>
+                                <Heading weight="h4">Heading Four</Heading>
+                                <Heading weight="h5">Heading Five</Heading>
+                                <Heading weight="h6">Heading Six</Heading>
                                 <Text>
                                     Lorem ipsum dolor sit amet, consectetur
                                     adipiscing elit. Mauris volutpat, odio vitae
@@ -178,16 +330,16 @@ const BasicExample = () => {
                         <Heading id="spacing">Spacing</Heading>
                         <Panel>
                             <Stack>
-                                {Object.keys(theme.space).map(key => (
-                                    <div key={key}>
-                                        <Label>
-                                            {key} ({theme.space[key]})
-                                        </Label>
+                                {gapSizes.map((size) => (
+                                    <div key={size}>
+                                        <Label>{size}</Label>
                                         <Box
-                                            backgroundColor={
-                                                theme.color.primary.base
+                                            backgroundColor="var(--color-brand-bold)"
+                                            width={
+                                                'var(--spacing-gap-' +
+                                                size +
+                                                ')'
                                             }
-                                            width={theme.space[key]}
                                         />
                                     </div>
                                 ))}
@@ -253,18 +405,29 @@ const BasicExample = () => {
                                     </Column>
                                 </Grid>
                                 <Heading weight="h3">Page layouts</Heading>
-                                <Grid>
+                                <Grid columns={6}>
                                     <Row>
-                                        <Box>Navigation</Box>
+                                        <Box
+                                            inset="s"
+                                            backgroundColor="lightblue"
+                                        >
+                                            <Text>Navigation</Text>
+                                        </Box>
                                     </Row>
-                                    <Column span={4}>
-                                        <Box backgroundColor="antiquewhite">
-                                            Side bar
+                                    <Column span={2}>
+                                        <Box
+                                            inset="l"
+                                            backgroundColor="antiquewhite"
+                                        >
+                                            <Text>Sidebar</Text>
                                         </Box>
                                     </Column>
-                                    <Column span={8}>
-                                        <Box backgroundColor="lavender">
-                                            Main content
+                                    <Column span={4}>
+                                        <Box
+                                            inset="l"
+                                            backgroundColor="lavender"
+                                        >
+                                            <Text>Main content</Text>
                                         </Box>
                                     </Column>
                                 </Grid>
@@ -325,9 +488,9 @@ const BasicExample = () => {
                         <Panel>
                             <Stack>
                                 <Inline>
-                                    <Code inline>
-                                        {`.some-class { background-color: red; }`}
-                                    </Code>
+                                    <Code
+                                        inline
+                                    >{`.some-class { background-color: red; }`}</Code>
                                 </Inline>
                                 <Text>
                                     Lorem ipsum dolor sit amet, consectetur
@@ -698,12 +861,18 @@ const BasicExample = () => {
                         <Panel>
                             <Stack>
                                 <Checkbox
-                                    id="test2"
-                                    name="test2"
-                                    value="isChecked"
-                                    checked
-                                    onChange={() => console.log('onChange')}
-                                    label="My checkbox"
+                                    name="updates"
+                                    label="Email me product updates"
+                                />
+                                <Checkbox
+                                    name="receipts"
+                                    defaultChecked
+                                    label="Send receipts"
+                                />
+                                <Checkbox
+                                    name="sharing"
+                                    disabled
+                                    label="Enable sharing"
                                 />
                             </Stack>
                         </Panel>
@@ -954,6 +1123,42 @@ const BasicExample = () => {
                                 </TabPanel>
                             </Tabs>
                         </Panel>
+                        <Panel>
+                            <Tabs defaultActive="pill-overview" variant="pill">
+                                <TabList label="Pill tabs">
+                                    <Tab id="pill-overview">Overview</Tab>
+                                    <Tab id="pill-settings">Settings</Tab>
+                                </TabList>
+                                <TabPanel id="pill-overview">
+                                    <Text>Project overview</Text>
+                                </TabPanel>
+                                <TabPanel id="pill-settings">
+                                    <Text>Project settings</Text>
+                                </TabPanel>
+                            </Tabs>
+                        </Panel>
+                        <Heading id="popups">Popups</Heading>
+                        <Panel>
+                            <Button popoverTarget="example-popup">
+                                Open popup
+                            </Button>
+                            <Popup
+                                id="example-popup"
+                                label="Notification settings"
+                            >
+                                <Stack gap="s">
+                                    <Text>Notifications are enabled.</Text>
+                                    <Inline>
+                                        <Button
+                                            popoverTarget="example-popup"
+                                            popoverTargetAction="hide"
+                                        >
+                                            Close popup
+                                        </Button>
+                                    </Inline>
+                                </Stack>
+                            </Popup>
+                        </Panel>
                         <Heading id="modals">Modals</Heading>
                         <Panel>
                             <Modal
@@ -989,4 +1194,19 @@ const BasicExample = () => {
     );
 };
 
-storiesOf('Palette', module).add('Component Palette', () => <BasicExample />);
+const meta = {
+    title: 'Palette',
+    component: BasicExample,
+    parameters: { layout: 'fullscreen' },
+    decorators: [
+        (Story) => (
+            <Suspense fallback={<p>Loading theme…</p>}>
+                <Story />
+            </Suspense>
+        ),
+    ],
+} satisfies Meta<typeof BasicExample>;
+
+export default meta;
+
+export const ComponentPalette: StoryObj<typeof meta> = {};
