@@ -1,6 +1,6 @@
 {
     "name": "@precursor/checkbox",
-    "version": "0.1.4",
+    "version": "1.0.0",
     "description": "Checkbox component",
     "license": "MIT",
     "repository": {
@@ -38,7 +38,7 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/input": "^0.1.7",
+        "@precursor/input": "^1.0.0",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

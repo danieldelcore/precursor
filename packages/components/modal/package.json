@@ -1,6 +1,6 @@
 {
     "name": "@precursor/modal",
-    "version": "0.1.6",
+    "version": "1.0.0",
     "description": "modal component",
     "license": "MIT",
     "repository": {
@@ -38,8 +38,8 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/heading": "^0.1.7",
-        "@precursor/inline": "^0.1.1",
+        "@precursor/heading": "^1.0.0",
+        "@precursor/inline": "^1.0.0",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

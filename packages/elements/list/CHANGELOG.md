@@ -1,5 +1,15 @@
 # @precursor/list
 
+## 1.0.0
+
+### Major Changes
+
+- 91fc636: Require React 19 and ship styles compiled by Trousers 4. Browser-aware bundlers load the styles with each component. For server-rendered apps, include the generated CSS in the client bundle. Render a ThemeProvider around styled components to supply the default or a custom theme.
+
+### Patch Changes
+
+- 91fc636: Update the Trousers runtime and compiler to 4.1.0. Add a large inset token and use Trousers named inset variants in the Storybook layout examples.
+
 ## 0.1.3
 
 ### Patch Changes

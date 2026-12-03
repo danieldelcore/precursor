@@ -1,6 +1,6 @@
 {
     "name": "@precursor/heading",
-    "version": "0.1.7",
+    "version": "1.0.0",
     "description": "Heading component",
     "license": "MIT",
     "repository": {
@@ -38,8 +38,8 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/copy-to-clipboard": "^0.1.2",
-        "@precursor/theme": "^0.1.7",
+        "@precursor/copy-to-clipboard": "^0.1.3",
+        "@precursor/theme": "^1.0.0",
         "trousers": "^4.1.0"
     },
     "devDependencies": {
