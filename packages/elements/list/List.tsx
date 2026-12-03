@@ -1,9 +1,15 @@
+import { classnames, css } from 'trousers';
 import React, { FC, ReactNode } from 'react';
-import { css, useStyles } from '@trousers/core';
 
 export interface ListItemProps {
     children: ReactNode;
 }
+
+const listStyles = css({
+    margin: 0,
+    marginBlockEnd: 'var(--spacing-gap-s)',
+    paddingInline: 'var(--spacing-inset-s)',
+});
 
 export const ListItem: FC<ListItemProps> = ({ children }) => (
     <li>{children}</li>
@@ -15,10 +21,7 @@ export interface ListProps {
 }
 
 const List: FC<ListProps> = ({ type = 'ul', children }) => {
-    const classNames = useStyles(css`
-        margin: 0 0 1rem 0;
-        padding: 0 1rem;
-    `);
+    const classNames = classnames(listStyles);
 
     return React.createElement(
         type,

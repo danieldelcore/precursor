@@ -2,22 +2,51 @@
     "name": "@precursor/toggle",
     "version": "0.1.4",
     "description": "toggle component",
-    "main": "dist/index.js",
-    "module": "dist/index.js",
-    "types": "dist/index.d.ts",
     "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/danieldelcore/precursor.git",
+        "directory": "packages/components/toggle"
+    },
+    "files": [
+        "dist"
+    ],
+    "sideEffects": [
+        "**/*.css",
+        "./dist/browser.mjs"
+    ],
+    "main": "dist/index.js",
+    "module": "dist/index.mjs",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "browser": {
+                "types": "./dist/index.d.mts",
+                "default": "./dist/browser.mjs"
+            },
+            "import": {
+                "types": "./dist/index.d.mts",
+                "default": "./dist/index.mjs"
+            },
+            "require": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            },
+            "default": "./dist/index.js"
+        },
+        "./styles.css": "./dist/index.css",
+        "./package.json": "./package.json"
+    },
     "dependencies": {
         "@precursor/input": "^0.1.7",
         "@precursor/label": "^0.1.7",
         "@precursor/theme": "^0.1.7",
-        "@trousers/collector": "^3.0.2",
-        "@trousers/core": "^3.0.2"
+        "trousers": "^4.1.0"
     },
     "devDependencies": {
-        "react": "^16.8.1"
+        "react": "19.3.1"
     },
     "peerDependencies": {
-        "react": ">=16.8.0"
-    },
-    "repository": "https://github.com/danieldelcore/precursor/tree/master/packages/components/toggle"
+        "react": "^19.0.0"
+    }
 }

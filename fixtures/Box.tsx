@@ -1,25 +1,30 @@
-/** @jsx jsx */
-import { jsx, css } from '@trousers/core';
-import { ReactNode, FC } from 'react';
+import type { FC, ReactNode } from 'react';
+import css, { classnames } from '@trousers/core';
 
-import { Theme } from '@precursor/theme';
+const boxStyles = css({
+    display: 'block',
+    boxSizing: 'border-box',
+    minHeight: 20,
+}).variant('inset', {
+    s: { padding: 'var(--spacing-inset-s)' },
+    m: { padding: 'var(--spacing-inset-m)' },
+    l: { padding: 'var(--spacing-inset-l)' },
+});
 
 const Box: FC<{
     width?: string;
     height?: string;
+    inset?: 's' | 'm' | 'l';
     children?: ReactNode;
     backgroundColor?: string;
-}> = ({ width = '100%', height = 0, children, backgroundColor }) => (
+}> = ({ width = '100%', height, inset, children, backgroundColor }) => (
     <div
-        css={css<Theme>`
-            display: block;
-            color: white;
-            min-height: 20px;
-            width: ${width};
-            height: ${height};
-            background-color: ${({ color }) =>
-                backgroundColor || color.background.light};
-        `}
+        className={classnames(boxStyles, { inset })}
+        style={{
+            width,
+            height,
+            backgroundColor: backgroundColor ?? 'var(--color-surface-subtle)',
+        }}
     >
         {children}
     </div>

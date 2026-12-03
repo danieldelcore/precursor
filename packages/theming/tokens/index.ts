@@ -1,10 +1,7 @@
 export {
-    color,
-    fontSize,
-    lineHeight,
-    fontWeight,
-    fontFamily,
-    space,
-    breakpoint,
-    elevation,
-} from './tokens';
+    gapSizes,
+    themeLoaders,
+    themeVariants,
+    type Spacing,
+    type ThemeAsset,
+} from './theme-registry.generated';

@@ -2,11 +2,39 @@
     "name": "@precursor/tokens",
     "version": "0.1.1",
     "description": "tokens component",
-    "main": "dist/index.js",
-    "module": "dist/index.js",
-    "types": "dist/index.d.ts",
     "license": "MIT",
-    "dependencies": {},
-    "devDependencies": {},
-    "repository": "https://github.com/danieldelcore/precursor/tree/master/packages/theming/tokens"
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/danieldelcore/precursor.git",
+        "directory": "packages/theming/tokens"
+    },
+    "files": [
+        "dist"
+    ],
+    "main": "dist/index.js",
+    "module": "dist/index.mjs",
+    "types": "dist/index.d.ts",
+    "exports": {
+        ".": {
+            "browser": {
+                "types": "./dist/index.d.mts",
+                "default": "./dist/browser.mjs"
+            },
+            "import": {
+                "types": "./dist/index.d.mts",
+                "default": "./dist/index.mjs"
+            },
+            "require": {
+                "types": "./dist/index.d.ts",
+                "default": "./dist/index.js"
+            },
+            "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json",
+        "./theme-css/*": {
+            "types": "./dist/styles/*.d.mts",
+            "default": "./dist/styles/*.mjs"
+        },
+        "./themes/*.css": "./dist/styles/*.css"
+    }
 }

@@ -1,6 +1,5 @@
-/** @jsx jsx */
+import { classnames, css } from 'trousers';
 import { useContext, FC, KeyboardEventHandler, ReactNode } from 'react';
-import { jsx, css } from '@trousers/core';
 import TabsContext from './TabsContext';
 
 export interface TabListProps {
@@ -8,26 +7,36 @@ export interface TabListProps {
     label: string;
 }
 
-const TabList: FC<TabListProps> = ({ label, children }) => {
-    const { setLast, setFirst, setNext, setPrev } = useContext(TabsContext);
+const tabListStyles = css({
+    borderBottom: 'var(--shape-border-thin) solid var(--color-border)',
+}).modifier('pill', {
+    borderBottom: 0,
+    display: 'flex',
+    flexWrap: 'wrap',
+    gap: 'var(--spacing-gap-xxs)',
+});
 
-    const onKeyDown: KeyboardEventHandler<HTMLElement> = event => {
+const TabList: FC<TabListProps> = ({ label, children }) => {
+    const { setLast, setFirst, setNext, setPrev, variant } =
+        useContext(TabsContext);
+
+    const onKeyDown: KeyboardEventHandler<HTMLElement> = (event) => {
         switch (event.key) {
             case 'ArrowRight':
                 event.preventDefault();
-                setNext && setNext();
+                setNext?.();
                 break;
             case 'ArrowLeft':
                 event.preventDefault();
-                setPrev && setPrev();
+                setPrev?.();
                 break;
             case 'Home':
                 event.preventDefault();
-                setFirst && setFirst();
+                setFirst?.();
                 break;
             case 'End':
                 event.preventDefault();
-                setLast && setLast();
+                setLast?.();
                 break;
             default:
                 break;
@@ -40,10 +49,7 @@ const TabList: FC<TabListProps> = ({ label, children }) => {
             tabIndex={0}
             aria-label={label}
             onKeyDown={onKeyDown}
-            css={css`
-                border-bottom: ${({ border }) =>
-                    `${border.size[0]} solid ${border.color.base}`};
-            `}
+            className={classnames(tabListStyles, { pill: variant === 'pill' })}
         >
             {children}
         </div>

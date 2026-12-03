@@ -1,7 +1,4 @@
-/* eslint-disable jsx-a11y/no-static-element-interactions */
-/** @jsx jsx */
-import { jsx } from '@trousers/core';
-import collector from '@trousers/collector';
+import { classnames, css } from 'trousers';
 import { FC, useRef, useState } from 'react';
 
 import Slider from './Slider';
@@ -36,18 +33,19 @@ function getStepFromValue(value: number, valuePerStep: number) {
     return Math.round(value / valuePerStep) * valuePerStep;
 }
 
-const styles = (size: RangeProps['size']) =>
-    collector('Thumb').element`
-        --range-track-height: 2px;
-        --range-thumb-height: 18px;
-        height: var(--range-thumb-height);
-        cursor: pointer;
-        position: relative;
-    `.modifier('small', size === 's')`
-        --range-thumb-height: 16px;
-    `.modifier('large', size === 'l')`
-        --range-thumb-height: 22px;
-    `;
+const styles = css('Thumb', {
+    '--range-track-height': '2px',
+    '--range-thumb-height': '18px',
+    height: 'var(--range-thumb-height)',
+    cursor: 'pointer',
+    position: 'relative',
+})
+    .modifier('small', {
+        '--range-thumb-height': '16px',
+    })
+    .modifier('large', {
+        '--range-thumb-height': '22px',
+    });
 
 const Range: FC<RangeProps> = ({
     max = 100,
@@ -82,7 +80,7 @@ const Range: FC<RangeProps> = ({
             nextValue === 0 ? '0%' : `${Math.round(max * (nextValue / 100))}%`,
         );
 
-        props.onChange && props.onChange(nextValue);
+        props.onChange?.(nextValue);
     }
 
     function handleKeyDown(event: React.KeyboardEvent) {
@@ -172,8 +170,12 @@ const Range: FC<RangeProps> = ({
     }
 
     return (
+        // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- the slider thumb owns the accessible control
         <div
-            css={styles(size)}
+            className={classnames(styles, {
+                small: size === 's',
+                large: size === 'l',
+            })}
             onKeyDown={handleKeyDown}
             onMouseDown={handleTrackMouseDown}
             onTouchStart={handleTrackMouseDown}
@@ -187,6 +189,7 @@ const Range: FC<RangeProps> = ({
                 disabled={props.disabled}
             />
             <Slider
+                label={props.name}
                 min={min}
                 max={max}
                 value={currentValue}

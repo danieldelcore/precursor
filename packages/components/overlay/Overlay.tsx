@@ -1,11 +1,10 @@
-/** @jsx jsx */
+import { classnames, css } from 'trousers';
 import {
     ReactNode,
     forwardRef,
     KeyboardEventHandler,
     MouseEventHandler,
 } from 'react';
-import { jsx, css } from '@trousers/core';
 
 export interface OverlayProps {
     onKeyDown?: KeyboardEventHandler;
@@ -13,24 +12,26 @@ export interface OverlayProps {
     children: ReactNode;
 }
 
+const overlayStyles = css({
+    display: 'flex',
+    alignContent: 'center',
+    alignItems: 'center',
+    flexDirection: 'column',
+    justifyContent: 'center',
+    height: '100vh',
+    width: '100vw',
+    position: 'fixed',
+    top: 0,
+    left: 0,
+    backgroundColor: 'rgba(0, 0, 0, 0.6)',
+});
+
 const Overlay = forwardRef<HTMLDivElement, OverlayProps>(
     ({ children, onKeyDown, onClick }, ref) => (
-        // eslint-disable-next-line jsx-a11y/no-static-element-interactions
+        // oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- overlay captures backdrop clicks and Escape
         <div
             ref={ref}
-            css={css`
-                display: flex;
-                align-content: center;
-                align-items: center;
-                flex-direction: column;
-                justify-content: center;
-                height: 100vh;
-                width: 100vw;
-                position: fixed;
-                top: 0;
-                left: 0;
-                background-color: rgba(0, 0, 0, 0.6);
-            `}
+            className={classnames(overlayStyles)}
             onKeyDown={onKeyDown}
             onClick={onClick}
         >

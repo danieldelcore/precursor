@@ -1,0 +1,15 @@
+{
+    "include": ["*.tsx", "*.ts"],
+    "extends": "../../../tsconfig.json",
+    "compilerOptions": {
+        "outDir": "dist",
+        "rootDir": ".",
+        "tsBuildInfoFile": "./tsconfig.tsbuildinfo"
+    },
+    "exclude": ["dist", "**/*.spec.*"],
+    "references": [
+        {
+            "path": "../../theming/tokens"
+        }
+    ]
+}

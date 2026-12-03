@@ -7,6 +7,10 @@ lib
 dist
 .site
 .DS_Store
-.vscode
+**/.vscode/*
+!/.vscode/settings.json
+!/.vscode/extensions.json
 storybook-static
 tsconfig.tsbuildinfo
+.yarn/install-state.gz
+/packages/theming/tokens/theme-registry.generated.ts

@@ -1,9 +1,6 @@
-/** @jsx jsx */
+import { classnames, css } from 'trousers';
 import { FC, ReactNode, Fragment } from 'react';
-import { jsx } from '@trousers/core';
-import collector from '@trousers/collector';
 
-import { Theme } from '@precursor/theme';
 import Spinner from '@precursor/spinner';
 
 export interface ButtonProps {
@@ -13,104 +10,104 @@ export interface ButtonProps {
     disabled?: boolean;
     loading?: boolean;
     onClick?: React.MouseEventHandler;
+    popoverTarget?: string;
+    popoverTargetAction?: 'hide' | 'show' | 'toggle';
 }
 
-const styles = (props: ButtonProps) => collector<Theme>('Button').element`
-        display: inline-block;
-        position: relative;
-        min-height: 30px;
-        color: ${({ color }) => color.typography.base};
-        text-align: center;
-        font-weight: ${({ fontWeight }) => fontWeight.base};
-        line-height: ${({ lineHeight }) => lineHeight.base};
-        letter-spacing: .1rem;
-        text-decoration: none;
-        white-space: nowrap;
-        background-color: ${({ color }) => color.neutral.lighter};
-        border-radius: ${({ radius }) => radius.l};
-        padding: ${({ spacePreset }) => `${spacePreset.insetSquish}`};
-        cursor: pointer;
-        user-select: none;
-        border: none;
-        outline: none;
-        transition: background-color 200ms;
+const styles = css('Button', {
+    display: 'inline-block',
+    position: 'relative',
+    minHeight: '30px',
+    color: 'var(--color-text)',
+    textAlign: 'center',
+    'font-weight': 'var(--typography-weight)',
+    lineHeight: 'var(--typography-line-height)',
+    letterSpacing: '.1rem',
+    textDecoration: 'none',
+    whiteSpace: 'nowrap',
+    backgroundColor: 'var(--color-neutral-lighter)',
+    borderRadius: 'var(--shape-radius-l)',
+    padding: 'var(--spacing-inset-squish)',
+    cursor: 'pointer',
+    userSelect: 'none',
+    border: 'none',
+    outline: 'none',
+    transition: 'background-color 200ms',
+    '> *': {
+        pointerEvents: 'none',
+    },
+    '&:focus': {
+        boxShadow: 'var(--color-neutral) 0px 0px 2px 1px',
+        outline: '0',
+    },
+    '&:hover': {
+        backgroundColor: 'var(--color-neutral-light)',
+    },
+    '&:active': {
+        backgroundColor: 'var(--color-neutral)',
+    },
+})
+    .modifier('primary', {
+        color: 'var(--color-text-inverse)',
+        backgroundColor: 'var(--color-brand-bold)',
+        '&:focus': {
+            boxShadow: 'var(--color-brand-bold) 0px 0px 2px 1px',
+            outline: '0',
+        },
+        '&:hover': {
+            backgroundColor: 'var(--color-brand-bold-hovered)',
+        },
+        '&:active': {
+            backgroundColor: 'var(--color-brand-bold-pressed)',
+        },
+    })
+    .modifier('disabled', {
+        color: 'var(--color-text-disabled)',
+        backgroundColor: 'var(--color-neutral-lighter)',
+        cursor: 'not-allowed',
+        '&:hover': {
+            backgroundColor: 'var(--color-neutral-lighter)',
+        },
+    });
 
-        > * {
-            pointer-events: none;
-        }
+const loadingStyles = css({
+    position: 'absolute',
+    display: 'flex',
+    pointerEvents: 'none',
+    justifyContent: 'center',
+    alignItems: 'center',
+    inset: '0',
+});
 
-        &:focus {
-            box-shadow: ${({ color }) => color.neutral.base} 0px 0px 2px 1px;
-            outline: 0;
-        }
+const hiddenTextStyles = css({
+    opacity: '0',
+});
 
-        &:hover {
-            background-color: ${({ color }) => color.neutral.light};
-        }
-
-        &:active {
-            background-color: ${({ color }) => color.neutral.base};
-        }
-    `.modifier('primary', props.primary)`
-        color: ${({ color }) => color.typography.baseInverse};
-        background-color: ${({ color }) => color.primary.base};
-
-        &:focus {
-            box-shadow: ${({ color }) => color.primary.base} 0px 0px 2px 1px;
-            outline: 0;
-        }
-
-        &:hover {
-            background-color: ${({ color }) => color.primary.dark};
-        }
-
-        &:active {
-            background-color: ${({ color }) => color.primary.darker};
-        }
-    `.modifier('disabled', props.disabled || props.loading)`
-        color: #CFD8E3;
-        background-color: ${({ color }: Theme) => color.neutral.lighter};
-        cursor: not-allowed;
-
-        &:hover {
-            background-color: ${({ color }: Theme) => color.neutral.lighter};
-        }
-    `;
-
-const Button: FC<ButtonProps> = props => (
+const Button: FC<ButtonProps> = (props) => (
     <button
-        css={styles(props)}
-        type={props.type}
+        className={classnames(styles, {
+            primary: props.primary,
+            disabled: props.disabled || props.loading,
+        })}
+        type={props.type ?? 'button'}
         onClick={props.onClick}
+        popoverTarget={props.popoverTarget}
+        popoverTargetAction={props.popoverTargetAction}
         disabled={props.disabled || props.loading}
     >
         {props.loading ? (
             <Fragment>
-                <div
-                    css={{
-                        position: 'absolute',
-                        display: 'flex',
-                        pointerEvents: 'none',
-                        justifyContent: 'center',
-                        alignItems: 'center',
-                        top: 0,
-                        left: 0,
-                        bottom: 0,
-                        right: 0,
-                    }}
-                >
+                <div className={classnames(loadingStyles)}>
                     <Spinner />
                 </div>
-                <span css={{ opacity: 0 }}>{props.children}</span>
+                <span className={classnames(hiddenTextStyles)}>
+                    {props.children}
+                </span>
             </Fragment>
         ) : (
             props.children
         )}
     </button>
 );
-
-Button.defaultProps = {
-    type: 'button',
-};
 
 export default Button;

@@ -1,7 +1,4 @@
-/** @jsx jsx */
 import { FC, ReactNode, CSSProperties } from 'react';
-
-import { jsx } from '@trousers/core';
 
 export interface ColumnProps {
     children: ReactNode;
@@ -25,7 +22,7 @@ const Column: FC<ColumnProps> = ({ span = 1, start, end, children }) => {
         styles.gridColumnEnd = `span ${span}`;
     }
 
-    return <div css={styles}>{children}</div>;
+    return <div style={styles}>{children}</div>;
 };
 
 export default Column;

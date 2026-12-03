@@ -1,16 +1,20 @@
-/** @jsx jsx */
+import { classnames, css } from 'trousers';
 import { FC, ReactNode } from 'react';
 
-import { css, jsx } from '@trousers/core';
-import { Theme } from '@precursor/theme';
+import type { Spacing } from '@precursor/tokens';
 
 export interface GridProps {
     children: ReactNode;
-    gap?: keyof Theme['space'];
+    gap?: Spacing;
     columns?: number;
-    columnGap?: keyof Theme['space'];
-    rowGap?: keyof Theme['space'];
+    columnGap?: Spacing;
+    rowGap?: Spacing;
 }
+
+const gridStyles = css({
+    display: 'grid',
+    width: '100%',
+});
 
 const Grid: FC<GridProps> = ({
     columns = 12,
@@ -19,21 +23,14 @@ const Grid: FC<GridProps> = ({
     columnGap,
     rowGap,
 }) => {
-    function getGap({ space }: Theme) {
-        const column = columnGap ? space[columnGap] : space[gap];
-        const row = rowGap ? space[rowGap] : space[gap];
-
-        return `${row} ${column}`;
-    }
-
     return (
         <div
-            css={css<Theme>`
-                display: grid;
-                grid-template-columns: repeat(${columns}, 1fr);
-                gap: ${getGap};
-                width: 100%;
-            `}
+            className={classnames(gridStyles)}
+            style={{
+                gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+                columnGap: `var(--spacing-gap-${columnGap ?? gap})`,
+                rowGap: `var(--spacing-gap-${rowGap ?? gap})`,
+            }}
         >
             {children}
         </div>

@@ -1,21 +1,24 @@
-/** @jsx jsx */
-import { FC, ReactNode } from 'react';
-import { css, jsx } from '@trousers/core';
+import { classnames, css } from 'trousers';
+import { FC, ReactNode, useContext } from 'react';
+
+import { ModalContext } from './ModalContext';
 
 export interface ModalBodyProps {
     children: ReactNode;
 }
 
-const ModalBody: FC<ModalBodyProps> = ({ children }) => (
-    <div
-        id="modal-body"
-        css={css`
-            padding: 0 1rem;
-            flex: 1 1 0%;
-        `}
-    >
-        {children}
-    </div>
-);
+const bodyStyles = css({
+    paddingInline: 'var(--spacing-inset-s)',
+    flex: '1 1 0%',
+});
+
+const ModalBody: FC<ModalBodyProps> = ({ children }) => {
+    const { body } = useContext(ModalContext);
+    return (
+        <div id={body} className={classnames(bodyStyles)}>
+            {children}
+        </div>
+    );
+};
 
 export default ModalBody;

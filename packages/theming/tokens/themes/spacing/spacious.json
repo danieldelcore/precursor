@@ -1,0 +1,56 @@
+{
+    "spacing": {
+        "gap": {
+            "xxs": {
+                "value": "6px"
+            },
+            "xs": {
+                "value": "12px"
+            },
+            "s": {
+                "value": "20px"
+            },
+            "m": {
+                "value": "32px"
+            },
+            "l": {
+                "value": "48px"
+            },
+            "xl": {
+                "value": "72px"
+            },
+            "xxl": {
+                "value": "144px"
+            },
+            "xxxl": {
+                "value": "288px"
+            }
+        },
+        "inset": {
+            "[default]": {
+                "value": "{spacing.inset.s}"
+            },
+            "xxs": {
+                "value": "6px"
+            },
+            "xs": {
+                "value": "12px"
+            },
+            "s": {
+                "value": "20px"
+            },
+            "m": {
+                "value": "32px"
+            },
+            "l": {
+                "value": "48px"
+            },
+            "squish": {
+                "value": "{spacing.inset.xs} {spacing.inset.m}"
+            }
+        },
+        "inline": {
+            "value": "12px"
+        }
+    }
+}

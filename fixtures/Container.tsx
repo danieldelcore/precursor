@@ -1,14 +1,13 @@
-/** @jsx jsx */
-import { jsx } from '@trousers/core';
 import { ReactNode, FC } from 'react';
 
 const Container: FC<{ children?: ReactNode }> = ({ children }) => (
     <div
-        css={{
+        style={{
             maxWidth: '1000px',
             margin: '0 auto',
             display: 'block',
-            padding: '1rem',
+            padding: 'var(--spacing-inset-s)',
+            borderRadius: 'var(--shape-radius-m)',
         }}
     >
         {children}

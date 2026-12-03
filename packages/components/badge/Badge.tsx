@@ -1,38 +1,44 @@
-/** @jsx jsx */
+import { classnames, css } from 'trousers';
 import { FC, ReactNode } from 'react';
-import { jsx } from '@trousers/core';
-import collector from '@trousers/collector';
-
-import { Theme } from '@precursor/theme';
 
 export interface BadgeProps {
     status?: 'error' | 'success' | 'warning';
     children: ReactNode;
 }
 
-const styles = (status: BadgeProps['status']) => collector<Theme>('Badge')
-    .element`
-    display: inline-block;
-    min-width: 30px;
-    border-radius: 1rem;
-    padding: 2px 6px;
-    text-align: center;
-    font-size: ${({ fontSize }) => fontSize.small};
-    background-color: ${({ color }) => color.info.light};
-    color: ${({ color }) => color.info.base};
-`.modifier('error', status === 'error')`
-    background-color: ${({ color }) => color.error.light};
-    color: ${({ color }) => color.error.base};
-`.modifier('warning', status === 'warning')`
-    background-color: ${({ color }: Theme) => color.warning.light};
-    color: ${({ color }: Theme) => color.warning.base};
-`.modifier('success', status === 'success')`
-    background-color: ${({ color }: Theme) => color.success.light};
-    color: ${({ color }: Theme) => color.success.base};
-`;
+const styles = css('Badge', {
+    display: 'inline-block',
+    minWidth: '30px',
+    borderRadius: '1rem',
+    padding: 'var(--spacing-inset-xxs) var(--spacing-inset-xs)',
+    textAlign: 'center',
+    fontSize: 'var(--typography-size-small)',
+    backgroundColor: 'var(--color-feedback-info-surface)',
+    color: 'var(--color-feedback-info)',
+})
+    .modifier('error', {
+        backgroundColor: 'var(--color-feedback-error-surface)',
+        color: 'var(--color-feedback-error)',
+    })
+    .modifier('warning', {
+        backgroundColor: 'var(--color-feedback-warning-surface)',
+        color: 'var(--color-feedback-warning)',
+    })
+    .modifier('success', {
+        backgroundColor: 'var(--color-feedback-success-surface)',
+        color: 'var(--color-feedback-success)',
+    });
 
 const Badge: FC<BadgeProps> = ({ status, children }) => (
-    <span css={styles(status)}>{children}</span>
+    <span
+        className={classnames(styles, {
+            error: status === 'error',
+            warning: status === 'warning',
+            success: status === 'success',
+        })}
+    >
+        {children}
+    </span>
 );
 
 export default Badge;

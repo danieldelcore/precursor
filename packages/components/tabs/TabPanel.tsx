@@ -1,6 +1,4 @@
-/** @jsx jsx */
 import { useContext, FC, ReactNode } from 'react';
-import { jsx } from '@trousers/core';
 import TabsContext from './TabsContext';
 
 export interface TabPanelProps {

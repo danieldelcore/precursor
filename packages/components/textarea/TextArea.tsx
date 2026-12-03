@@ -1,9 +1,5 @@
-/** @jsx jsx */
+import { classnames, css } from 'trousers';
 import { FC, ChangeEventHandler } from 'react';
-import { jsx } from '@trousers/core';
-import collector from '@trousers/collector';
-
-import { Theme } from '@precursor/theme';
 
 export interface TextAreaProps {
     className?: string;
@@ -21,59 +17,69 @@ export interface TextAreaProps {
 
 // TODO: https://v5.fannypack.style/form/input/ great focus styles here
 
-const styles = ({ size, state, disabled }: TextAreaProps) => collector<Theme>(
-    'TextArea',
-).element`
-    --textarea-height: 90px;
-    --textarea-border-color: #E2E8F0;
-    height: var(--textarea-height);
-    padding: 10px;
-    background-color: ${({ color }) => color.background.base};
-    border-radius: ${({ radius }) => radius.m};
-    border-color: var(--textarea-border-color);
-    border-style: solid;
-    border-width: 2px;
-    box-shadow: none;
-    appearance: none;
-    width: 100%;
-    max-width: 100%;
-    min-height: var(--textarea-height);
-    margin: 0;
-    font-family: ${({ font }) => font.base};
-    color: ${({ color }) => color.typography.base};
+const styles = css('TextArea', {
+    '--textarea-height': '90px',
+    '--textarea-border-color': 'var(--color-border-control)',
+    height: 'var(--textarea-height)',
+    padding: 'var(--spacing-inset-xs)',
+    backgroundColor: 'var(--color-surface)',
+    borderRadius: 'var(--shape-radius-m)',
+    borderColor: 'var(--textarea-border-color)',
+    borderStyle: 'solid',
+    borderWidth: '2px',
+    boxShadow: 'none',
+    appearance: 'none',
+    width: '100%',
+    maxWidth: '100%',
+    minHeight: 'var(--textarea-height)',
+    margin: '0',
+    fontFamily: 'var(--typography-family)',
+    color: 'var(--color-text)',
+    '&::placeholder': {
+        color: 'var(--color-text-placeholder)',
+    },
+    '&:focus': {
+        boxShadow: 'var(--textarea-border-color) 0px 0px 2px 1px',
+        outline: '0',
+    },
+})
+    .modifier('success', {
+        '--textarea-border-color': 'var(--color-feedback-success-border)',
+    })
+    .modifier('warning', {
+        '--textarea-border-color': 'var(--color-feedback-warning-border)',
+    })
+    .modifier('error', {
+        '--textarea-border-color': 'var(--color-feedback-error-border)',
+    })
+    .modifier('disabled', {
+        cursor: 'not-allowed',
+        backgroundColor: 'var(--color-surface-subtle)',
+    })
+    .modifier('small', {
+        '--textarea-height': '60px',
+    })
+    .modifier('large', {
+        '--textarea-height': '120px',
+    });
 
-    &::placeholder {
-        color: ${({ color }) => color.typography.placeholder};
-    }
-
-    &:focus {
-        box-shadow: var(--textarea-border-color) 0px 0px 2px 1px;
-        outline: 0;
-    }
-`.modifier('success', state === 'success')`
-    --textarea-border-color: #31C48D;
-`.modifier('warning', state === 'warning')`
-    --textarea-border-color: #FDBA8C;
-`.modifier('error', state === 'error')`
-    --textarea-border-color: #F98080;
-`.modifier('disabled', disabled)`
-    cursor: not-allowed;
-    background-color: ${({ color }: Theme) => color.background.light};
-`.modifier('small', size === 's')`
-    --textarea-height: 60px;
-`.modifier('large', size === 'l')`
-    --textarea-height: 120px;
-`;
-
-const TextArea: FC<TextAreaProps> = props => (
+const TextArea: FC<TextAreaProps> = (props) => (
     <textarea
-        css={styles(props)}
+        className={classnames(styles, {
+            success: props.state === 'success',
+            warning: props.state === 'warning',
+            error: props.state === 'error',
+            disabled: props.disabled,
+            small: props.size === 's',
+            large: props.size === 'l',
+        })}
         disabled={props.disabled}
         id={props.id}
         name={props.name}
         onChange={props.onChange}
         placeholder={props.placeholder}
-        value={props.value || props.defaultValue}
+        value={props.value}
+        defaultValue={props.defaultValue}
     />
 );
 

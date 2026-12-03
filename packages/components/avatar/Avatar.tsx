@@ -1,24 +1,22 @@
-/** @jsx jsx */
+import { classnames, css } from 'trousers';
 import { FC } from 'react';
-import { jsx, css } from '@trousers/core';
 
 import Image, { ImageProps } from '@precursor/image';
 
-// eslint-disable-next-line @typescript-eslint/no-empty-interface
-export interface AvatarProps extends ImageProps {}
+export type AvatarProps = ImageProps;
+
+const avatarStyles = css({
+    display: 'inline-block',
+    position: 'relative',
+    outline: '0px',
+    height: '64px',
+    width: '64px',
+    overflow: 'hidden',
+    borderRadius: '50%',
+});
 
 const Avatar: FC<AvatarProps> = ({ src, alt }) => (
-    <span
-        css={css`
-            display: inline-block;
-            position: relative;
-            outline: 0px;
-            height: 64px;
-            width: 64px;
-            overflow: hidden;
-            border-radius: 50%;
-        `}
-    >
+    <span className={classnames(avatarStyles)}>
         <Image src={src} alt={alt} />
     </span>
 );
