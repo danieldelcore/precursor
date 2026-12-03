@@ -1,6 +1,6 @@
 {
     "name": "@precursor/tabs",
-    "version": "0.1.7",
+    "version": "1.0.0",
     "description": "tabs component",
     "license": "MIT",
     "repository": {
@@ -38,9 +38,9 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/stack": "^0.1.5",
-        "@precursor/text": "^0.1.5",
-        "@precursor/theme": "^0.1.7",
+        "@precursor/stack": "^1.0.0",
+        "@precursor/text": "^1.0.0",
+        "@precursor/theme": "^1.0.0",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

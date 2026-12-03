@@ -1,5 +1,11 @@
 # @precursor/overlay
 
+## 1.0.0
+
+### Major Changes
+
+- 91fc636: Require React 19 and ship styles compiled by Trousers 4. Browser-aware bundlers load the styles with each component. For server-rendered apps, include the generated CSS in the client bundle. Render a ThemeProvider around styled components to supply the default or a custom theme.
+
 ## 0.1.4
 
 ### Patch Changes

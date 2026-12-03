@@ -1,6 +1,6 @@
 {
     "name": "@precursor/button",
-    "version": "0.1.8",
+    "version": "1.0.0",
     "description": "button component",
     "license": "MIT",
     "repository": {
@@ -38,8 +38,8 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/spinner": "^0.1.1",
-        "@precursor/theme": "^0.1.7",
+        "@precursor/spinner": "^1.0.0",
+        "@precursor/theme": "^1.0.0",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

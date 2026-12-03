@@ -1,6 +1,6 @@
 {
     "name": "@precursor/popup",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Native non-modal popup",
     "license": "MIT",
     "repository": {
