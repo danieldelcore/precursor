@@ -19,6 +19,7 @@
     );
     --body: var(--typography-family, system-ui, sans-serif);
     --mono: var(--typography-family-code, ui-monospace, Menlo, monospace);
+    --editorial-font: Georgia, serif;
     --hero-scale: 0.9;
 }
 
@@ -41,6 +42,7 @@
 :root[data-precursor-typography='console'],
 :root[data-precursor-typography='monospace'] {
     --hero-scale: 0.72;
+    --editorial-font: var(--display);
 }
 :root[data-precursor-typography='airy'] {
     --hero-scale: 0.83;
@@ -404,9 +406,7 @@ h3 {
     padding: clamp(3rem, 9vw, 9rem) var(--edge);
 }
 .home-editorial > h2 {
-    font:
-        700 clamp(2.4rem, 6vw, 5.8rem)/0.98 Georgia,
-        serif;
+    font: 700 clamp(2.4rem, 6vw, 5.8rem)/0.98 var(--editorial-font);
     letter-spacing: -0.055em;
     max-width: 15ch;
 }
@@ -478,9 +478,7 @@ main > .prose {
 .prose h2,
 .block h2,
 .catalog h2 {
-    font:
-        700 clamp(1.8rem, 4vw, 3.25rem)/1.06 Georgia,
-        serif;
+    font: 700 clamp(1.8rem, 4vw, 3.25rem)/1.06 var(--editorial-font);
     letter-spacing: -0.045em;
 }
 .prose h2:not(:first-child) {
