@@ -1,0 +1,30 @@
+{
+  "components": {
+    "palette": {
+      "id": "palette",
+      "name": "BasicExample",
+      "path": "./examples/Palette.stories.tsx",
+      "import": "import { AdditionalComponentExamples } from './ComponentExamples';\nimport Avatar from '@precursor/avatar';\nimport Badge from '@precursor/badge';\nimport Bleed from '@precursor/bleed';\nimport Blockquote from '@precursor/blockquote';\nimport { Box, Container } from '../fixtures';\nimport Button from '@precursor/button';\nimport Checkbox from '@precursor/checkbox';\nimport Code from '@precursor/code';\nimport Grid, { Column, Row } from '@precursor/grid';\nimport Divider from '@precursor/divider';\nimport Emoji from '@precursor/emoji';\nimport Heading from '@precursor/heading';\nimport Image from '@precursor/image';\nimport Inline from '@precursor/inline';\nimport Input from '@precursor/input';\nimport Keyboard from '@precursor/keyboard';\nimport Label from '@precursor/label';\nimport List, { ListItem } from '@precursor/list';\nimport Lozenge from '@precursor/lozenge';\nimport Message from '@precursor/message';\nimport { Modal, ModalBody, ModalFooter, ModalHeader } from '@precursor/modal';\nimport Panel from '@precursor/panel';\nimport Popup from '@precursor/popup';\nimport Radio from '@precursor/radio';\nimport Range from '@precursor/range';\nimport Select from '@precursor/select';\nimport Skeleton from '@precursor/skeleton';\nimport Spinner from '@precursor/spinner';\nimport Stack from '@precursor/stack';\nimport { Suspense } from 'react';\nimport { Tab, TabList, TabPanel, Tabs } from '@precursor/tabs';\nimport Text from '@precursor/text';\nimport TextArea from '@precursor/textarea';\nimport { ThemeProvider } from '@precursor/theme';\nimport ThemeSidebar from './ThemeSidebar';\nimport Toggle from '@precursor/toggle';",
+      "stories": {
+        "palette--component-palette": {
+          "id": "palette--component-palette",
+          "name": "Component Palette",
+          "snippet": "const ComponentPalette = () => <BasicExample />;",
+          "template": [
+            "const ComponentPalette = () => <BasicExample",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

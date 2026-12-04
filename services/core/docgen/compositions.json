@@ -1,0 +1,14 @@
+{
+  "components": {
+    "compositions": {
+      "id": "compositions",
+      "path": "./examples/Compositions.stories.tsx",
+      "name": "Compositions",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component found",
+        "message": "We could not detect the component from your story file. Specify meta.component.\nexamples/Compositions.stories.tsx: (10:0)\n> 10 | const meta = {\n     | ^\n\n./examples/Compositions.stories.tsx:\nimport { Suspense } from 'react';\nimport type { Meta, StoryObj } from '@storybook/react-vite';\nimport { ThemeProvider } from '@precursor/theme';\nimport {\n    ConversationExample,\n    DisclosureExample,\n    NavigationExample,\n} from './Compositions';\n\nconst meta = {\n    title: 'Compositions',\n    decorators: [\n        (Story) => (\n            <Suspense fallback={<p>Loading theme…</p>}>\n                <ThemeProvider>\n                    <Story />\n                </ThemeProvider>\n            </Suspense>\n        ),\n    ],\n} satisfies Meta;\n\nexport default meta;\n\nexport const AIConversation: StoryObj<typeof meta> = {\n    render: () => <ConversationExample />,\n};\nexport const Accordion: StoryObj<typeof meta> = {\n    render: () => <DisclosureExample />,\n};\nexport const ReleaseReview: StoryObj<typeof meta> = {\n    render: () => <NavigationExample />,\n};\n"
+      }
+    }
+  }
+}

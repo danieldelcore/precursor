@@ -1,0 +1,3351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Components Manifest</title>
+  <style>
+      :root {
+          --bg: #0b0c10;
+          --panel: #121318;
+          --muted: #9aa0a6;
+          --fg: #e8eaed;
+          --ok: #22c55e;
+          --info: #1e88e5;
+          --err: #c62828;
+          --ok-bg: #0c1a13;
+          --info-bg: #0c1624;
+          --err-bg: #1a0e0e;
+          --chip: #1f2330;
+          --border: #2b2f3a;
+          --link: #8ab4f8;
+          --active-ring: 1px; /* 1px active ring for pills and toggles */
+      }
+
+      * {
+          box-sizing: border-box;
+      }
+
+      html,
+      body {
+          margin: 0;
+          background: var(--bg);
+          color: var(--fg);
+          font: 14px/1.5 system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Ubuntu,
+          Cantarell,
+          'Helvetica Neue',
+          Arial,
+          'Noto Sans';
+      }
+
+      .wrap {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 16px 20px;
+      }
+
+      header {
+          position: sticky;
+          top: 0;
+          backdrop-filter: blur(6px);
+          background: color-mix(in srgb, var(--bg) 84%, transparent);
+          border-bottom: 1px solid var(--border);
+          z-index: 10;
+      }
+
+      h1 {
+          font-size: 20px;
+          margin: 0 0 6px;
+      }
+
+      .summary {
+          display: flex;
+          gap: 12px;
+          flex-wrap: wrap;
+          align-items: center;
+      }
+
+      /* Top filter pills */
+      .filter-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 6px 12px;
+          border: 1px solid var(--border);
+          border-radius: 999px;
+          background: var(--panel);
+          text-decoration: none;
+          cursor: pointer;
+          user-select: none;
+          color: var(--fg);
+      }
+
+      .filter-pill.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: color-mix(in srgb, var(--ok) 18%, #000);
+      }
+
+      .filter-pill.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+      }
+
+      .filter-pill.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+      }
+
+      .filter-pill.all {
+          color: #d7dbe0;
+          border-color: var(--border);
+          background: var(--panel);
+      }
+
+      .filter-pill[aria-disabled='true'] {
+          cursor: default;
+          text-decoration: none;
+      }
+
+      .filter-pill:focus,
+      .filter-pill:active {
+          outline: none;
+          box-shadow: none;
+      }
+
+      /* Selected top pill ring via :target */
+      #filter-all:target ~ header .filter-pill[data-k='all'],
+      #filter-errors:target ~ header .filter-pill[data-k='errors'],
+      #filter-infos:target ~ header .filter-pill[data-k='infos'],
+      #filter-story-errors:target ~ header .filter-pill[data-k='story-errors'],
+      #filter-story-warnings:target ~ header .filter-pill[data-k='story-warnings'],
+      #filter-no-api:target ~ header .filter-pill[data-k='no-api'],
+      #filter-doc-errors:target ~ header .filter-pill[data-k='docs'],
+      #filter-docs:target ~ header .filter-pill[data-k='docs'] {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Hidden targets for filtering */
+      #filter-all,
+      #filter-errors,
+      #filter-infos,
+      #filter-story-errors,
+      #filter-story-warnings,
+      #filter-no-api,
+      #filter-doc-errors,
+      #filter-docs {
+          display: none;
+      }
+
+      main {
+          padding: 36px 0 40px;
+      }
+
+      .grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 18px;
+      }
+
+      /* one card per row */
+
+      .card {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          padding: 14px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          /* Keep a deep-linked card clear of the sticky header when scrolled into view */
+          scroll-margin-top: 110px;
+      }
+
+      /* Highlight the card deep-linked via components.html#<manifest-id> */
+      .card:target {
+          box-shadow: 0 0 0 2px var(--info);
+          border-color: var(--info);
+      }
+
+      .head {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+      }
+
+      .title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+      }
+
+      .title h2 {
+          font-size: 16px;
+          margin: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .meta {
+          font-size: 12px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+      }
+
+      .kv {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+      }
+
+      .chip {
+          font-size: 12px;
+          padding: 4px 8px;
+          border-radius: 999px;
+          background: var(--chip);
+          border: 1px solid var(--border);
+      }
+
+      .hint {
+          color: var(--muted);
+          font-size: 12px;
+      }
+
+      .badges {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      /* Per-card badges: labels become toggles when clickable */
+      .badge {
+          font-size: 12px;
+          padding: 3px 8px;
+          border-radius: 999px;
+          border: 1px solid var(--border);
+          background: var(--chip);
+          color: #d7dbe0;
+      }
+
+      .badge.ok {
+          color: #b9f6ca;
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+      }
+
+      .badge.info {
+          color: #b3d9ff;
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+      }
+
+      .badge.err {
+          color: #ff9aa0;
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .snippet-warning {
+          margin-top: 8px;
+          padding: 8px 10px;
+          border-radius: 8px;
+          border: 1px solid color-mix(in srgb, var(--info) 45%, var(--border));
+          background: var(--info-bg);
+          color: #b3d9ff;
+          font-size: 12px;
+      }
+
+      .as-toggle {
+          cursor: pointer;
+      }
+
+      /* 1px ring on active toggle */
+      .tg-err:checked + label.as-toggle,
+      .tg-info:checked + label.as-toggle,
+      .tg-stories:checked + label.as-toggle,
+      .tg-docs:checked + label.as-toggle,
+      .tg-subcomponents:checked + label.as-toggle,
+      .tg-content:checked + label.as-toggle,
+      .tg-props:checked + label.as-toggle {
+          box-shadow: 0 0 0 var(--active-ring) currentColor;
+          border-color: currentColor;
+      }
+
+      /* Panels: hidden by default, shown when respective toggle checked */
+      .panels {
+          display: grid;
+          gap: 10px;
+      }
+
+      .panel {
+          display: none;
+      }
+
+      .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+
+      .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+          gap: 8px;
+      }
+
+      .tg-props:checked ~ .panels .panel-props {
+          display: grid;
+      }
+
+      /* Colored notes for API error + info */
+      .note {
+          padding: 12px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+      }
+
+      .note.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+          background: var(--err-bg);
+          color: #ffd1d4;
+      }
+
+      .note.info {
+          border-color: color-mix(in srgb, var(--info) 55%, var(--border));
+          background: var(--info-bg);
+          color: #d6e8ff;
+      }
+
+      .note.ok {
+          border-color: color-mix(in srgb, var(--ok) 55%, var(--border));
+          background: var(--ok-bg);
+          color: var(--fg);
+      }
+
+      .note-title {
+          font-weight: 600;
+          margin-bottom: 6px;
+      }
+
+      .note-body {
+          white-space: normal;
+      }
+
+      /* Story error cards */
+      .ex {
+          padding: 10px;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          background: #0f131b;
+      }
+
+      .ex.err {
+          border-color: color-mix(in srgb, var(--err) 55%, var(--border));
+      }
+
+      .row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+      }
+
+      .status-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 50%;
+          display: inline-block;
+      }
+
+      .dot-ok {
+          background: var(--ok);
+      }
+
+      .dot-err {
+          background: var(--err);
+      }
+
+      .ex-name {
+          font-weight: 600;
+      }
+
+      /* Error groups (visible in errors filter) */
+      .error-groups {
+          display: none;
+          margin-bottom: 16px;
+      }
+
+      .group {
+          border: 1px solid var(--border);
+          background: var(--panel);
+          border-radius: 14px;
+          overflow: hidden;
+      }
+
+      .group + .group {
+          margin-top: 12px;
+      }
+
+      .group-header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          cursor: pointer;
+          border-bottom: 1px solid var(--border);
+      }
+
+      .group-header:hover {
+          background: #141722;
+      }
+
+      .group-title {
+          font-weight: 600;
+          flex: 1;
+      }
+
+      .group-count {
+          font-size: 12px;
+          color: var(--muted);
+      }
+
+      .group-cards {
+          display: none;
+          padding: 12px;
+      }
+
+      .group .card {
+          margin: 12px 0;
+      }
+
+      .group .card:first-child {
+          margin-top: 0;
+      }
+
+      .group .card:last-child {
+          margin-bottom: 0;
+      }
+
+      /* caret rotation */
+      .group-tg:checked + label .caret {
+          transform: rotate(90deg);
+      }
+
+      .caret {
+          transition: transform 0.15s ease;
+      }
+
+      /* toggle body */
+      .group-tg:checked ~ .group-cards {
+          display: block;
+      }
+
+      /* CSS-only filtering of cards via top pills */
+      #filter-errors:target ~ main .card:not(.has-error):not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-infos:target ~ main .card:not(.has-info) {
+          display: none;
+      }
+
+      #filter-story-errors:target ~ main .card:not(.has-story-error) {
+          display: none;
+      }
+
+      #filter-story-warnings:target ~ main .card:not(.has-story-warning) {
+          display: none;
+      }
+
+      #filter-no-api:target ~ main .card:not(.missing-api) {
+          display: none;
+      }
+
+      #filter-doc-errors:target ~ main .card:not(.has-doc-error) {
+          display: none;
+      }
+
+      #filter-docs:target ~ main .card:has(> .tg-docs),
+      #filter-docs:target ~ main .card.is-doc {
+          display: block;
+      }
+
+      #filter-docs:target ~ main .card:not(:has(> .tg-docs)):not(.is-doc) {
+          display: none;
+      }
+
+      #filter-all:target ~ main .card {
+          display: block;
+      }
+
+      /* In errors view, hide standalone component-error cards in the regular grid (they will appear in groups) */
+      #filter-errors:target ~ main .grid .card.has-error {
+          display: none;
+      }
+
+      /* Show grouped section only in errors view */
+      #filter-errors:target ~ main .error-groups {
+          display: block;
+      }
+
+      /* Section titles */
+      .section-title {
+          font-size: 16px;
+          font-weight: 600;
+          color: var(--muted);
+          margin: 24px 0 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+      }
+      .section-title:first-child {
+          margin-top: 0;
+      }
+
+      /* When a toggle is checked, show the corresponding panel */
+      .card > .tg-err:checked ~ .panels .panel-err {
+          display: grid;
+      }
+      
+      .card > .tg-info:checked ~ .panels .panel-info {
+          display: grid;
+      }
+      
+      .card > .tg-stories:checked ~ .panels .panel-stories {
+          display: grid;
+      }
+
+      .card > .tg-docs:checked ~ .panels .panel-docs {
+          display: grid;
+      }
+
+      .card > .tg-subcomponents:checked ~ .panels .panel-subcomponents {
+          display: grid;
+      }
+
+      .card > .tg-content:checked ~ .panels .panel-content {
+          display: grid;
+      }
+
+      /* Add vertical spacing around panels only when any panel is visible */
+      .card > .tg-err:checked ~ .panels,
+      .card > .tg-info:checked ~ .panels,
+      .card > .tg-stories:checked ~ .panels,
+      .card > .tg-docs:checked ~ .panels,
+      .card > .tg-subcomponents:checked ~ .panels,
+      .card > .tg-content:checked ~ .panels,
+      .card > .tg-props:checked ~ .panels {
+          margin: 10px 0;
+      }
+
+      /* Optional: a subtle 1px ring on the active badge, using :has() if available */
+      @supports selector(.card:has(.tg-err:checked)) {
+          .card:has(.tg-err:checked) label[for$='-err'],
+          .card:has(.tg-info:checked) label[for$='-info'],
+          .card:has(.tg-stories:checked) label[for$='-stories'],
+          .card:has(.tg-docs:checked) label[for$='-docs'],
+          .card:has(.tg-subcomponents:checked) label[for$='-subcomponents'],
+          .card:has(.tg-content:checked) label[for$='-content'],
+          .card:has(.tg-props:checked) label[for$='-props'] {
+              box-shadow: 0 0 0 1px currentColor;
+              border-color: currentColor;
+          }
+      }
+
+      /* Wrap long lines in code blocks at ~120 characters */
+      pre, code {
+          font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      }
+      pre {
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          word-break: break-word;
+          overflow-x: auto; /* fallback for extremely long tokens */
+          margin: 8px 0 0;
+      }
+      pre > code {
+          display: block;
+          white-space: inherit;
+          overflow-wrap: inherit;
+          word-break: inherit;
+          inline-size: min(100%, 120ch);
+      }
+
+      /* MDX content container for docs */
+      .mdx-content {
+          background: #0f131b;
+          border: 1px solid var(--border);
+          border-radius: 10px;
+          padding: 12px;
+          max-height: 400px;
+          overflow-y: auto;
+          margin-top: 8px;
+      }
+  </style>
+</head>
+<body>
+<!-- Hidden targets for the top-level filters -->
+<span id="filter-all"></span>
+<span id="filter-errors"></span>
+<span id="filter-infos"></span>
+<span id="filter-story-errors"></span>
+<span id="filter-story-warnings"></span>
+<span id="filter-no-api"></span>
+<span id="filter-doc-errors"></span>
+<span id="filter-docs"></span>
+<header>
+  <div class="wrap">
+    <h1>Manifest Debugger</h1>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">2/2 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">2/2 infos</a><span class="filter-pill ok" aria-disabled="true">4 stories ok</span></div>
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    <div class="note ok" style="margin-bottom: 16px;">
+              Using <code>react-component-meta</code>. Generation took <strong>0.0s</strong>.
+            </div>
+    <h2 class="section-title">Components</h2>
+    <div class="grid" role="list">
+      
+<article
+  id="palette"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="BasicExample">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> BasicExample</h2>
+      <div class="badges">
+        <label for="c-0-palette-err" class="badge err as-toggle">API error</label>
+        <label for="c-0-palette-info" class="badge info as-toggle">1 info</label>
+        <label for="c-0-palette-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./examples/Palette.stories.tsx">palette · ./examples/Palette.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-0-palette-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-0-palette-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-0-palette-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>No component file found for the &quot;BasicExample&quot; component.
+examples/Palette.stories.tsx: (1063:0)
+&gt; 1063 | const meta = {
+       | ^
+
+./examples/Palette.stories.tsx:
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+import { Suspense, useState } from &#39;react&#39;;
+import Avatar from &#39;@precursor/avatar&#39;;
+import Blockquote from &#39;@precursor/blockquote&#39;;
+import Text from &#39;@precursor/text&#39;;
+import Button from &#39;@precursor/button&#39;;
+import Badge from &#39;@precursor/badge&#39;;
+import Lozenge from &#39;@precursor/lozenge&#39;;
+import Checkbox from &#39;@precursor/checkbox&#39;;
+import Popup from &#39;@precursor/popup&#39;;
+import Code from &#39;@precursor/code&#39;;
+import Heading from &#39;@precursor/heading&#39;;
+import Input from &#39;@precursor/input&#39;;
+import Range from &#39;@precursor/range&#39;;
+import Image from &#39;@precursor/image&#39;;
+import Label from &#39;@precursor/label&#39;;
+import { Modal, ModalBody, ModalFooter, ModalHeader } from &#39;@precursor/modal&#39;;
+import Message from &#39;@precursor/message&#39;;
+import Panel from &#39;@precursor/panel&#39;;
+import Radio from &#39;@precursor/radio&#39;;
+import Select from &#39;@precursor/select&#39;;
+import TextArea from &#39;@precursor/textarea&#39;;
+import Emoji from &#39;@precursor/emoji&#39;;
+import Keyboard from &#39;@precursor/keyboard&#39;;
+import Stack from &#39;@precursor/stack&#39;;
+import Spinner from &#39;@precursor/spinner&#39;;
+import Skeleton from &#39;@precursor/skeleton&#39;;
+import Grid, { Column, Row } from &#39;@precursor/grid&#39;;
+import Inline from &#39;@precursor/inline&#39;;
+import Toggle from &#39;@precursor/toggle&#39;;
+import { Tabs, Tab, TabList, TabPanel } from &#39;@precursor/tabs&#39;;
+import List, { ListItem } from &#39;@precursor/list&#39;;
+import {
+    defaultTheme,
+    ThemeProvider,
+    type ThemeSelection,
+} from &#39;@precursor/theme&#39;;
+import { gapSizes } from &#39;@precursor/tokens&#39;;
+import Bleed from &#39;@precursor/bleed&#39;;
+import Divider from &#39;@precursor/divider&#39;;
+import { Box, Container } from &#39;../fixtures&#39;;
+
+import ThemeSidebar from &#39;./ThemeSidebar&#39;;
+import { AdditionalComponentExamples } from &#39;./ComponentExamples&#39;;
+
+function PrimitiveComposition() {
+    return (
+        &lt;Panel&gt;
+            &lt;Stack gap=&quot;s&quot;&gt;
+                &lt;Heading as=&quot;h2&quot; size=&quot;h3&quot;&gt;
+                    Primitives
+                &lt;/Heading&gt;
+                &lt;Text&gt;
+                    These layout and text primitives share the active theme.
+                &lt;/Text&gt;
+                &lt;Grid columns={2} gap=&quot;s&quot;&gt;
+                    &lt;Stack gap=&quot;xs&quot;&gt;
+                        &lt;Text as=&quot;strong&quot;&gt;Layout&lt;/Text&gt;
+                        &lt;Text size=&quot;small&quot;&gt;Grid, Stack, and Inline&lt;/Text&gt;
+                    &lt;/Stack&gt;
+                    &lt;Inline as=&quot;div&quot; gap=&quot;xs&quot;&gt;
+                        &lt;Text as=&quot;span&quot;&gt;First&lt;/Text&gt;
+                        &lt;Divider orientation=&quot;vertical&quot; decorative /&gt;
+                        &lt;Text as=&quot;span&quot;&gt;Second&lt;/Text&gt;
+                    &lt;/Inline&gt;
+                &lt;/Grid&gt;
+                &lt;Bleed amount=&quot;m&quot;&gt;
+                    &lt;Divider /&gt;
+                &lt;/Bleed&gt;
+                &lt;ThemeProvider selection={{ colorMode: &#39;light&#39; }}&gt;
+                    &lt;div
+                        style={{
+                            backgroundColor: &#39;var(--color-surface-subtle)&#39;,
+                            padding: &#39;var(--spacing-inset-s)&#39;,
+                        }}
+                    &gt;
+                        &lt;Text size=&quot;small&quot;&gt;
+                            This nested surface always uses light colors.
+                        &lt;/Text&gt;
+                    &lt;/div&gt;
+                &lt;/ThemeProvider&gt;
+            &lt;/Stack&gt;
+        &lt;/Panel&gt;
+    );
+}
+
+const BasicExample = () =&gt; {
+    const [selection, setSelection] = useState&lt;ThemeSelection&gt;({
+        ...defaultTheme,
+    });
+    const [retry, setRetry] = useState&lt;(() =&gt; void) | null&gt;(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const closeModal = () =&gt; setIsModalOpen(false);
+    const openModal = () =&gt; setIsModalOpen(true);
+
+    return (
+        &lt;ThemeProvider
+            selection={selection}
+            onLoadError={(_, retryLoad) =&gt; setRetry(() =&gt; retryLoad)}
+        &gt;
+            &lt;ThemeSidebar
+                requested={selection}
+                onChange={(next) =&gt; {
+                    setRetry(null);
+                    setSelection(next);
+                }}
+                retry={
+                    retry &amp;&amp;
+                    (() =&gt; {
+                        setRetry(null);
+                        retry();
+                    })
+                }
+            /&gt;
+            &lt;div className=&quot;palette-catalog&quot;&gt;
+                &lt;Container&gt;
+                    &lt;Stack&gt;
+                        &lt;Heading weight=&quot;h1&quot;&gt;Precursor ⬢&lt;/Heading&gt;
+                        &lt;PrimitiveComposition /&gt;
+                        &lt;Heading id=&quot;typography&quot;&gt;Typography&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h1&quot;&gt;Heading One&lt;/Heading&gt;
+                                &lt;Heading&gt;Heading Two&lt;/Heading&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Heading Three&lt;/Heading&gt;
+                                &lt;Heading weight=&quot;h4&quot;&gt;Heading Four&lt;/Heading&gt;
+                                &lt;Heading weight=&quot;h5&quot;&gt;Heading Five&lt;/Heading&gt;
+                                &lt;Heading weight=&quot;h6&quot;&gt;Heading Six&lt;/Heading&gt;
+                                &lt;Text&gt;
+                                    Lorem ipsum dolor sit amet, consectetur
+                                    adipiscing elit. Mauris volutpat, odio vitae
+                                    tempus interdum, sem erat scelerisque justo,
+                                    at pulvinar nunc quam id sapien. Nam semper
+                                    elit at sapien aliquam, eget tincidunt leo
+                                    consequat. Aenean sodales ex ut tellus
+                                    accumsan, eu condimentum elit pharetra.
+                                &lt;/Text&gt;
+                                &lt;Text&gt;
+                                    &lt;Text as=&quot;strong&quot;&gt;
+                                        Strong text{&#39; &#39;}
+                                        &lt;Emoji label=&quot;gorilla&quot;&gt;🦍&lt;/Emoji&gt; Lorem
+                                        ipsum dolor sit amet, consectetur
+                                        adipiscing elit. Mauris volutpat,{&#39; &#39;}
+                                        &lt;Text as=&quot;em&quot;&gt;
+                                            odio vitae tempus interdum, sem
+                                        &lt;/Text&gt;
+                                        erat scelerisque justo.
+                                    &lt;/Text&gt;
+                                &lt;/Text&gt;
+                                &lt;Text&gt;
+                                    &lt;Text as=&quot;small&quot;&gt;
+                                        Small text{&#39; &#39;}
+                                        &lt;Emoji label=&quot;mouse&quot;&gt;🐁&lt;/Emoji&gt; Lorem
+                                        ipsum dolor sit amet, consectetur
+                                        adipiscing elit.
+                                        &lt;Text as=&quot;del&quot;&gt;
+                                            Mauris volutpat, odio
+                                        &lt;/Text&gt;{&#39; &#39;}
+                                        vitae tempus interdum, sem erat
+                                        scelerisque justo.
+                                    &lt;/Text&gt;
+                                &lt;/Text&gt;
+                                &lt;Blockquote cite=&quot;https://zeropoly.github.io/precursor&quot;&gt;
+                                    Lorem ipsum dolor sit amet, consectetur
+                                    adipiscing elit. Mauris volutpat, odio vitae
+                                    tempus interdum, sem erat scelerisque
+                                &lt;/Blockquote&gt;
+                                &lt;Text&gt;
+                                    Lorem ipsum dolor sit amet, consectetur
+                                    adipiscing elit. Mauris volutpat, odio vitae
+                                    tempus interdum, sem erat scelerisque justo.
+                                &lt;/Text&gt;
+                                &lt;Grid&gt;
+                                    &lt;Column span={6}&gt;
+                                        &lt;List&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                        &lt;/List&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={6}&gt;
+                                        &lt;List type=&quot;ol&quot;&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                        &lt;/List&gt;
+                                    &lt;/Column&gt;
+                                &lt;/Grid&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;spacing&quot;&gt;Spacing&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                {gapSizes.map((size) =&gt; (
+                                    &lt;div key={size}&gt;
+                                        &lt;Label&gt;{size}&lt;/Label&gt;
+                                        &lt;Box
+                                            backgroundColor=&quot;var(--color-brand-bold)&quot;
+                                            width={
+                                                &#39;var(--spacing-gap-&#39; +
+                                                size +
+                                                &#39;)&#39;
+                                            }
+                                        /&gt;
+                                    &lt;/div&gt;
+                                ))}
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;Stack&quot;&gt;Stack&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Box /&gt;
+                                &lt;Box /&gt;
+                                &lt;Box /&gt;
+                                &lt;Box /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;Inline&quot;&gt;Inline&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Inline&gt;
+                                &lt;Box width=&quot;105px&quot; /&gt;
+                                &lt;Box width=&quot;200px&quot; /&gt;
+                                &lt;Box width=&quot;50px&quot; /&gt;
+                                &lt;Box width=&quot;15px&quot; /&gt;
+                                &lt;Box width=&quot;220px&quot; /&gt;
+                                &lt;Box width=&quot;53px&quot; /&gt;
+                            &lt;/Inline&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;Grid&quot;&gt;Grid&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Basic grid&lt;/Heading&gt;
+                                &lt;Grid gap=&quot;m&quot;&gt;
+                                    &lt;Column span={4}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={4}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={4}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={6}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={6}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                &lt;/Grid&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Page layouts&lt;/Heading&gt;
+                                &lt;Grid columns={6}&gt;
+                                    &lt;Row&gt;
+                                        &lt;Box
+                                            inset=&quot;s&quot;
+                                            backgroundColor=&quot;lightblue&quot;
+                                        &gt;
+                                            &lt;Text&gt;Navigation&lt;/Text&gt;
+                                        &lt;/Box&gt;
+                                    &lt;/Row&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box
+                                            inset=&quot;l&quot;
+                                            backgroundColor=&quot;antiquewhite&quot;
+                                        &gt;
+                                            &lt;Text&gt;Sidebar&lt;/Text&gt;
+                                        &lt;/Box&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={4}&gt;
+                                        &lt;Box
+                                            inset=&quot;l&quot;
+                                            backgroundColor=&quot;lavender&quot;
+                                        &gt;
+                                            &lt;Text&gt;Main content&lt;/Text&gt;
+                                        &lt;/Box&gt;
+                                    &lt;/Column&gt;
+                                &lt;/Grid&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;skeleton&quot;&gt;Skeleton&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Skeleton /&gt;
+                                &lt;Skeleton /&gt;
+                                &lt;Skeleton /&gt;
+                                &lt;Skeleton as=&quot;avatar&quot; /&gt;
+                                &lt;Skeleton as=&quot;image&quot; /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Compositions&lt;/Heading&gt;
+                                &lt;Inline&gt;
+                                    &lt;Skeleton as=&quot;avatar&quot; /&gt;
+                                    &lt;Stack gap=&quot;xs&quot;&gt;
+                                        &lt;Skeleton /&gt;
+                                        &lt;Skeleton /&gt;
+                                        &lt;Skeleton /&gt;
+                                    &lt;/Stack&gt;
+                                &lt;/Inline&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;images&quot;&gt;Images&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Image src=&quot;logo-large-alt.png&quot; /&gt;
+                                &lt;Grid columns={2}&gt;
+                                    &lt;Image src=&quot;logo-large-alt.png&quot; /&gt;
+                                    &lt;Image src=&quot;logo-large-alt.png&quot; /&gt;
+                                &lt;/Grid&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;keyboard&quot;&gt;Key combos&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Text&gt;
+                                    &lt;Inline gap=&quot;xs&quot;&gt;
+                                        Mac modifiers: &lt;Keyboard command /&gt;
+                                        &lt;Keyboard shift /&gt;
+                                        &lt;Keyboard option /&gt;
+                                        &lt;Keyboard ctrl /&gt;
+                                    &lt;/Inline&gt;
+                                &lt;/Text&gt;
+                                &lt;Text&gt;
+                                    &lt;Inline gap=&quot;xs&quot;&gt;
+                                        Key combinations:{&#39; &#39;}
+                                        &lt;Keyboard command&gt;t&lt;/Keyboard&gt;
+                                        &lt;Keyboard shift&gt;Hello&lt;/Keyboard&gt;
+                                        &lt;Keyboard option command&gt;&lt;/Keyboard&gt;
+                                        &lt;Keyboard ctrl&gt;c&lt;/Keyboard&gt;
+                                    &lt;/Inline&gt;
+                                &lt;/Text&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;code-blocks&quot;&gt;Code blocks&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Inline&gt;
+                                    &lt;Code
+                                        inline
+                                    &gt;{`.some-class { background-color: red; }`}&lt;/Code&gt;
+                                &lt;/Inline&gt;
+                                &lt;Text&gt;
+                                    Lorem ipsum dolor sit amet, consectetur
+                                    adipiscing elit. Mauris volutpat,
+                                    &lt;Code inline&gt;
+                                        {`.some-class { background-color: red; }`}
+                                    &lt;/Code&gt;{&#39; &#39;}
+                                    odio vitae tempus interdum, sem erat
+                                    scelerisque justo.
+                                &lt;/Text&gt;
+                                &lt;Code&gt;{`.some-class { background-color: red; }`}&lt;/Code&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;avatar&quot;&gt;Avatar&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Avatar src=&quot;storybook-avatar.jpg&quot; alt=&quot;Daniel&quot; /&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;panels&quot;&gt;Panels&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Panel&gt;
+                                &lt;Text&gt;
+                                    Hello world &lt;Emoji label=&quot;wave&quot;&gt;👋&lt;/Emoji&gt;
+                                &lt;/Text&gt;
+                            &lt;/Panel&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;messages&quot;&gt;Messages&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Message&gt;
+                                    &lt;Text&gt;
+                                        Hello &lt;Emoji label=&quot;wave&quot;&gt;👋&lt;/Emoji&gt;,
+                                        here is some{&#39; &#39;}
+                                        &lt;Text as=&quot;strong&quot;&gt;
+                                            contextual information
+                                        &lt;/Text&gt;
+                                    &lt;/Text&gt;
+                                &lt;/Message&gt;
+                                &lt;Message status=&quot;success&quot;&gt;
+                                    &lt;Text&gt;
+                                        &lt;Text as=&quot;strong&quot;&gt;Congratulations&lt;/Text&gt;
+                                        , you did something right!
+                                    &lt;/Text&gt;
+                                &lt;/Message&gt;
+                                &lt;Message status=&quot;warning&quot;&gt;
+                                    &lt;Text&gt;
+                                        Be careful, something bad might happen{&#39; &#39;}
+                                        &lt;Emoji label=&quot;worried face&quot;&gt;😨&lt;/Emoji&gt;
+                                    &lt;/Text&gt;
+                                &lt;/Message&gt;
+                                &lt;Message status=&quot;error&quot;&gt;
+                                    &lt;Text&gt;
+                                        &lt;Text as=&quot;strong&quot;&gt;Oh no&lt;/Text&gt;,
+                                        something bad happened!{&#39; &#39;}
+                                        &lt;Emoji label=&quot;sad face&quot;&gt;😞&lt;/Emoji&gt;
+                                    &lt;/Text&gt;
+                                &lt;/Message&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;badge&quot;&gt;Badges&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Default&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Badge&gt;100&lt;/Badge&gt;
+                                    &lt;Badge&gt;+50%&lt;/Badge&gt;
+                                    &lt;Badge&gt;-50%&lt;/Badge&gt;
+                                    &lt;Badge&gt;
+                                        &lt;Emoji label=&quot;trophy&quot;&gt;🏆&lt;/Emoji&gt;
+                                    &lt;/Badge&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Warning&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Badge status=&quot;warning&quot;&gt;100&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;warning&quot;&gt;+50%&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;warning&quot;&gt;-50%&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;warning&quot;&gt;
+                                        &lt;Emoji label=&quot;trophy&quot;&gt;🏆&lt;/Emoji&gt;
+                                    &lt;/Badge&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Error&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Badge status=&quot;error&quot;&gt;100&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;error&quot;&gt;+50%&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;error&quot;&gt;-50%&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;error&quot;&gt;
+                                        &lt;Emoji label=&quot;trophy&quot;&gt;🏆&lt;/Emoji&gt;
+                                    &lt;/Badge&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Success&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Badge status=&quot;success&quot;&gt;100&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;success&quot;&gt;+50%&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;success&quot;&gt;-50%&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;success&quot;&gt;
+                                        &lt;Emoji label=&quot;trophy&quot;&gt;🏆&lt;/Emoji&gt;
+                                    &lt;/Badge&gt;
+                                &lt;/Inline&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;lozenge&quot;&gt;Lozenges&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Default&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Lozenge&gt;Default&lt;/Lozenge&gt;
+                                    &lt;Lozenge&gt;Info&lt;/Lozenge&gt;
+                                    &lt;Lozenge&gt;
+                                        Target &lt;Emoji label=&quot;trophy&quot;&gt;🏆&lt;/Emoji&gt;
+                                    &lt;/Lozenge&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Warning&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Lozenge status=&quot;warning&quot;&gt;Warning&lt;/Lozenge&gt;
+                                    &lt;Lozenge status=&quot;warning&quot;&gt;Pending&lt;/Lozenge&gt;
+                                    &lt;Lozenge status=&quot;warning&quot;&gt;At risk&lt;/Lozenge&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Error&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Lozenge status=&quot;error&quot;&gt;Removed&lt;/Lozenge&gt;
+                                    &lt;Lozenge status=&quot;error&quot;&gt;Error&lt;/Lozenge&gt;
+                                    &lt;Lozenge status=&quot;error&quot;&gt;Delayed&lt;/Lozenge&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Success&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Lozenge status=&quot;success&quot;&gt;Success&lt;/Lozenge&gt;
+                                    &lt;Lozenge status=&quot;success&quot;&gt;Shipped&lt;/Lozenge&gt;
+                                    &lt;Lozenge status=&quot;success&quot;&gt;Active&lt;/Lozenge&gt;
+                                &lt;/Inline&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;input&quot;&gt;Input&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;States&lt;/Heading&gt;
+                                &lt;Label htmlFor=&quot;default-input&quot;&gt;Default&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;default-input&quot;
+                                    name=&quot;default-input&quot;
+                                    placeholder=&quot;im a placeholder&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;input-success&quot;&gt;Success&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;input-success&quot;
+                                    name=&quot;input-success&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    state=&quot;success&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;input-warning&quot;&gt;Warning&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;input-warning&quot;
+                                    name=&quot;input-warning&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    state=&quot;warning&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;input-error&quot;&gt;Error&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;input-error&quot;
+                                    name=&quot;input-error&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    state=&quot;error&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;input-disabled&quot;&gt;Disabled&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;input-disabled&quot;
+                                    name=&quot;input-disabled&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    disabled
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Sizing&lt;/Heading&gt;
+                                &lt;Label htmlFor=&quot;small-input&quot;&gt;Small&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;small-input&quot;
+                                    name=&quot;small-input&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    size=&quot;s&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;medium-input&quot;&gt;Medium&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;medium-input&quot;
+                                    name=&quot;medium-input&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;large-input&quot;&gt;Large&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;large-input&quot;
+                                    name=&quot;large-input&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    size=&quot;l&quot;
+                                /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;textarea&quot;&gt;Text Area&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;States&lt;/Heading&gt;
+                                &lt;Label htmlFor=&quot;default-input&quot;&gt;Default&lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;default-TextArea&quot;
+                                    name=&quot;default-TextArea&quot;
+                                    placeholder=&quot;im a placeholder&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;TextArea-success&quot;&gt;
+                                    Success
+                                &lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;TextArea-success&quot;
+                                    name=&quot;TextArea-success&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    state=&quot;success&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;TextArea-warning&quot;&gt;
+                                    Warning
+                                &lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;TextArea-warning&quot;
+                                    name=&quot;TextArea-warning&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    state=&quot;warning&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;TextArea-error&quot;&gt;Error&lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;TextArea-error&quot;
+                                    name=&quot;TextArea-error&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    state=&quot;error&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;TextArea-disabled&quot;&gt;
+                                    Disabled
+                                &lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;TextArea-disabled&quot;
+                                    name=&quot;TextArea-disabled&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    disabled
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Sizing&lt;/Heading&gt;
+                                &lt;Label htmlFor=&quot;small-TextArea&quot;&gt;Small&lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;small-TextArea&quot;
+                                    name=&quot;small-TextArea&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    size=&quot;s&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;medium-TextArea&quot;&gt;Medium&lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;medium-TextArea&quot;
+                                    name=&quot;medium-TextArea&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;large-TextArea&quot;&gt;Large&lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;large-TextArea&quot;
+                                    name=&quot;large-TextArea&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    size=&quot;l&quot;
+                                /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;select&quot;&gt;Select&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;States&lt;/Heading&gt;
+                                &lt;Label htmlFor=&quot;default-input&quot;&gt;Default&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;default-select&quot;
+                                    name=&quot;default-select&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Label htmlFor=&quot;select-success&quot;&gt;Success&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;select-success&quot;
+                                    name=&quot;select-success&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    state=&quot;success&quot;
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Label htmlFor=&quot;select-warning&quot;&gt;Warning&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;select-warning&quot;
+                                    name=&quot;select-warning&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    state=&quot;warning&quot;
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Label htmlFor=&quot;select-error&quot;&gt;Error&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;select-error&quot;
+                                    name=&quot;select-error&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    state=&quot;error&quot;
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Label htmlFor=&quot;select-disabled&quot;&gt;
+                                    Disabled
+                                &lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;select-disabled&quot;
+                                    name=&quot;select-disabled&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    disabled
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Sizing&lt;/Heading&gt;
+                                &lt;Label htmlFor=&quot;small-select&quot;&gt;Small&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;small-select&quot;
+                                    name=&quot;small-select&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    size=&quot;s&quot;
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Label htmlFor=&quot;medium-select&quot;&gt;Medium&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;medium-select&quot;
+                                    name=&quot;medium-select&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Label htmlFor=&quot;large-select&quot;&gt;Large&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;large-select&quot;
+                                    name=&quot;large-select&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    size=&quot;l&quot;
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;checkbox&quot;&gt;Checkboxes&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Checkbox
+                                    name=&quot;updates&quot;
+                                    label=&quot;Email me product updates&quot;
+                                /&gt;
+                                &lt;Checkbox
+                                    name=&quot;receipts&quot;
+                                    defaultChecked
+                                    label=&quot;Send receipts&quot;
+                                /&gt;
+                                &lt;Checkbox
+                                    name=&quot;sharing&quot;
+                                    disabled
+                                    label=&quot;Enable sharing&quot;
+                                /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;radio&quot;&gt;Radios&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Small&lt;/Heading&gt;
+                                &lt;Radio
+                                    id=&quot;smallRadio&quot;
+                                    name=&quot;smallRadio&quot;
+                                    value=&quot;1&quot;
+                                    label=&quot;small&quot;
+                                    size=&quot;s&quot;
+                                    checked
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                /&gt;
+                                &lt;Radio
+                                    id=&quot;smallRadio2&quot;
+                                    name=&quot;smallRadio&quot;
+                                    value=&quot;2&quot;
+                                    label=&quot;small 2&quot;
+                                    size=&quot;s&quot;
+                                /&gt;
+                                &lt;Radio
+                                    id=&quot;smallRadio3&quot;
+                                    name=&quot;smalldisabledRadio&quot;
+                                    value=&quot;3&quot;
+                                    label=&quot;small 3(disabled)&quot;
+                                    size=&quot;s&quot;
+                                    disabled
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Medium&lt;/Heading&gt;
+                                &lt;Radio
+                                    id=&quot;mediumRadio&quot;
+                                    name=&quot;mediumRadio&quot;
+                                    value=&quot;1&quot;
+                                    label=&quot;medium&quot;
+                                    checked
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                /&gt;
+                                &lt;Radio
+                                    id=&quot;mediumRadio2&quot;
+                                    name=&quot;mediumRadio&quot;
+                                    value=&quot;2&quot;
+                                    label=&quot;medium 2&quot;
+                                /&gt;
+                                &lt;Radio
+                                    id=&quot;mediumRadio3&quot;
+                                    name=&quot;mediumdisabledRadio&quot;
+                                    value=&quot;medium&quot;
+                                    label=&quot;medium 3 (disabled)&quot;
+                                    disabled
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Large&lt;/Heading&gt;
+                                &lt;Radio
+                                    id=&quot;largeRadio&quot;
+                                    name=&quot;largeRadio&quot;
+                                    value=&quot;1&quot;
+                                    label=&quot;large 1&quot;
+                                    size=&quot;l&quot;
+                                    checked
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                /&gt;
+                                &lt;Radio
+                                    id=&quot;largeRadio2&quot;
+                                    name=&quot;largeRadio&quot;
+                                    value=&quot;2&quot;
+                                    label=&quot;large 2&quot;
+                                    size=&quot;l&quot;
+                                /&gt;
+                                &lt;Radio
+                                    id=&quot;largeRadio3&quot;
+                                    name=&quot;largedisabledRadio&quot;
+                                    value=&quot;3&quot;
+                                    label=&quot;large 3(disabled)&quot;
+                                    size=&quot;l&quot;
+                                    disabled
+                                /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;range&quot;&gt;Range pickers&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Small&lt;/Heading&gt;
+                                &lt;Range
+                                    id=&quot;smallRange&quot;
+                                    name=&quot;smallRange&quot;
+                                    size=&quot;s&quot;
+                                    defaultValue={50}
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Medium&lt;/Heading&gt;
+                                &lt;Range
+                                    id=&quot;mediumRange&quot;
+                                    name=&quot;mediumRange&quot;
+                                    defaultValue={50}
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Large&lt;/Heading&gt;
+                                &lt;Range
+                                    id=&quot;largeRange&quot;
+                                    name=&quot;largeRange&quot;
+                                    size=&quot;l&quot;
+                                    defaultValue={50}
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Disabled&lt;/Heading&gt;
+                                &lt;Range
+                                    id=&quot;largeDisabledRange&quot;
+                                    name=&quot;largeDisabledRange&quot;
+                                    size=&quot;l&quot;
+                                    defaultValue={50}
+                                    disabled
+                                /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;toggle&quot;&gt;Toggles&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Small&lt;/Heading&gt;
+                                &lt;Toggle
+                                    id=&quot;smalltoggle&quot;
+                                    name=&quot;smalltoggle&quot;
+                                    value=&quot;small&quot;
+                                    label=&quot;small&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    size=&quot;s&quot;
+                                /&gt;
+                                &lt;Toggle
+                                    id=&quot;smalldisabledtoggle&quot;
+                                    name=&quot;smalldisabledtoggle&quot;
+                                    value=&quot;small&quot;
+                                    label=&quot;small (disabled)&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    size=&quot;s&quot;
+                                    disabled
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Medium&lt;/Heading&gt;
+                                &lt;Toggle
+                                    id=&quot;mediumtoggle&quot;
+                                    name=&quot;mediumtoggle&quot;
+                                    value=&quot;medium&quot;
+                                    label=&quot;medium&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                /&gt;
+                                &lt;Toggle
+                                    id=&quot;mediumdisabledtoggle&quot;
+                                    name=&quot;mediumdisabledtoggle&quot;
+                                    value=&quot;medium&quot;
+                                    label=&quot;medium (disabled)&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    disabled
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Large&lt;/Heading&gt;
+                                &lt;Toggle
+                                    id=&quot;largetoggle&quot;
+                                    name=&quot;largetoggle&quot;
+                                    value=&quot;large&quot;
+                                    label=&quot;large&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    size=&quot;l&quot;
+                                /&gt;
+                                &lt;Toggle
+                                    id=&quot;largedisabledtoggle&quot;
+                                    name=&quot;largedisabledtoggle&quot;
+                                    value=&quot;large&quot;
+                                    label=&quot;large (disabled)&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    size=&quot;l&quot;
+                                    disabled
+                                /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;buttons&quot;&gt;Buttons&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Idle&lt;/Heading&gt;
+                                &lt;Inline&gt;
+                                    &lt;Button&gt;Base&lt;/Button&gt;
+                                    &lt;Button primary&gt;Primary&lt;/Button&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Disabled&lt;/Heading&gt;
+                                &lt;Inline&gt;
+                                    &lt;Button disabled&gt;Disabled Base&lt;/Button&gt;
+                                    &lt;Button disabled primary&gt;
+                                        Disabled Primary
+                                    &lt;/Button&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Loading&lt;/Heading&gt;
+                                &lt;Inline&gt;
+                                    &lt;Button loading onClick={() =&gt; alert(&#39;yo&#39;)}&gt;
+                                        Loading Base
+                                    &lt;/Button&gt;
+                                    &lt;Button loading primary&gt;
+                                        Loading Primary
+                                    &lt;/Button&gt;
+                                &lt;/Inline&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;spinner&quot;&gt;Spinner&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Grid&gt;
+                                &lt;Box&gt;
+                                    &lt;Spinner /&gt;
+                                &lt;/Box&gt;
+                                &lt;Box backgroundColor=&quot;black&quot;&gt;
+                                    &lt;Spinner color={&#39;white&#39;} /&gt;
+                                &lt;/Box&gt;
+                            &lt;/Grid&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;tabs&quot;&gt;Tabs&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Tabs defaultActive=&quot;Foo&quot;&gt;
+                                &lt;TabList label=&quot;Entertainment&quot;&gt;
+                                    &lt;Tab id=&quot;Foo&quot;&gt;Foo&lt;/Tab&gt;
+                                    &lt;Tab id=&quot;Bar&quot;&gt;Bar&lt;/Tab&gt;
+                                    &lt;Tab id=&quot;Baz&quot;&gt;Baz&lt;/Tab&gt;
+                                &lt;/TabList&gt;
+                                &lt;TabPanel id=&quot;Foo&quot;&gt;
+                                    &lt;Text&gt;
+                                        Nils Frahm is a German musician,
+                                        composer and record producer based in
+                                        Berlin. He is known for combining
+                                        classical and electronic music and for
+                                        an unconventional approach to the piano
+                                        in which he mixes a grand piano, upright
+                                        piano, Roland Juno-60, Rhodes piano,
+                                        drum machine, and Moog Taurus.
+                                    &lt;/Text&gt;
+                                &lt;/TabPanel&gt;
+                                &lt;TabPanel id=&quot;Bar&quot;&gt;
+                                    &lt;Text&gt;
+                                        Agnes Caroline Thaarup Obel is a Danish
+                                        singer/songwriter. Her first album,
+                                        Philharmonics, was released by PIAS
+                                        Recordings on 4 October 2010 in Europe.
+                                        Philharmonics was certified gold in June
+                                        2011 by the Belgian Entertainment
+                                        Association (BEA) for sales of 10,000
+                                        Copies.
+                                    &lt;/Text&gt;
+                                &lt;/TabPanel&gt;
+                                &lt;TabPanel id=&quot;Baz&quot;&gt;
+                                    &lt;Text&gt;
+                                        was released by PIAS Recordings on 4
+                                        October 2010 in Europe. Philharmonics
+                                        was certified gold in June 2011 by the
+                                        Belgian Entertainment Association (BEA)
+                                        for sales of 10,000 Copies.
+                                    &lt;/Text&gt;
+                                &lt;/TabPanel&gt;
+                            &lt;/Tabs&gt;
+                        &lt;/Panel&gt;
+                        &lt;Panel&gt;
+                            &lt;Tabs defaultActive=&quot;pill-overview&quot; variant=&quot;pill&quot;&gt;
+                                &lt;TabList label=&quot;Pill tabs&quot;&gt;
+                                    &lt;Tab id=&quot;pill-overview&quot;&gt;Overview&lt;/Tab&gt;
+                                    &lt;Tab id=&quot;pill-settings&quot;&gt;Settings&lt;/Tab&gt;
+                                &lt;/TabList&gt;
+                                &lt;TabPanel id=&quot;pill-overview&quot;&gt;
+                                    &lt;Text&gt;Project overview&lt;/Text&gt;
+                                &lt;/TabPanel&gt;
+                                &lt;TabPanel id=&quot;pill-settings&quot;&gt;
+                                    &lt;Text&gt;Project settings&lt;/Text&gt;
+                                &lt;/TabPanel&gt;
+                            &lt;/Tabs&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;popups&quot;&gt;Popups&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Button popoverTarget=&quot;example-popup&quot;&gt;
+                                Open popup
+                            &lt;/Button&gt;
+                            &lt;Popup
+                                id=&quot;example-popup&quot;
+                                label=&quot;Notification settings&quot;
+                            &gt;
+                                &lt;Stack gap=&quot;s&quot;&gt;
+                                    &lt;Text&gt;Notifications are enabled.&lt;/Text&gt;
+                                    &lt;Inline&gt;
+                                        &lt;Button
+                                            popoverTarget=&quot;example-popup&quot;
+                                            popoverTargetAction=&quot;hide&quot;
+                                        &gt;
+                                            Close popup
+                                        &lt;/Button&gt;
+                                    &lt;/Inline&gt;
+                                &lt;/Stack&gt;
+                            &lt;/Popup&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;modals&quot;&gt;Modals&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Modal
+                                isOpen={isModalOpen}
+                                onDismiss={() =&gt; closeModal()}
+                            &gt;
+                                &lt;ModalHeader&gt;Modal heading&lt;/ModalHeader&gt;
+                                &lt;ModalBody&gt;
+                                    &lt;Text&gt;
+                                        Some content contained within the Modal.
+                                    &lt;/Text&gt;
+                                &lt;/ModalBody&gt;
+                                &lt;ModalFooter&gt;
+                                    &lt;Button
+                                        primary
+                                        onClick={() =&gt; closeModal()}
+                                    &gt;
+                                        Submit
+                                    &lt;/Button&gt;
+                                    &lt;Button onClick={() =&gt; closeModal()}&gt;
+                                        Cancel
+                                    &lt;/Button&gt;
+                                &lt;/ModalFooter&gt;
+                            &lt;/Modal&gt;
+                            &lt;Button primary onClick={() =&gt; openModal()}&gt;
+                                Open modal
+                            &lt;/Button&gt;
+                        &lt;/Panel&gt;
+                        &lt;AdditionalComponentExamples /&gt;
+                    &lt;/Stack&gt;
+                &lt;/Container&gt;
+            &lt;/div&gt;
+        &lt;/ThemeProvider&gt;
+    );
+};
+
+const meta = {
+    title: &#39;Palette&#39;,
+    component: BasicExample,
+    parameters: { layout: &#39;fullscreen&#39; },
+    decorators: [
+        (Story) =&gt; (
+            &lt;Suspense fallback={&lt;p&gt;Loading theme…&lt;/p&gt;}&gt;
+                &lt;Story /&gt;
+            &lt;/Suspense&gt;
+        ),
+    ],
+} satisfies Meta&lt;typeof BasicExample&gt;;
+
+export default meta;
+
+export const ComponentPalette: StoryObj&lt;typeof meta&gt; = {};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { AdditionalComponentExamples } from './ComponentExamples';
+import Avatar from '@precursor/avatar';
+import Badge from '@precursor/badge';
+import Bleed from '@precursor/bleed';
+import Blockquote from '@precursor/blockquote';
+import { Box, Container } from '../fixtures';
+import Button from '@precursor/button';
+import Checkbox from '@precursor/checkbox';
+import Code from '@precursor/code';
+import Grid, { Column, Row } from '@precursor/grid';
+import Divider from '@precursor/divider';
+import Emoji from '@precursor/emoji';
+import Heading from '@precursor/heading';
+import Image from '@precursor/image';
+import Inline from '@precursor/inline';
+import Input from '@precursor/input';
+import Keyboard from '@precursor/keyboard';
+import Label from '@precursor/label';
+import List, { ListItem } from '@precursor/list';
+import Lozenge from '@precursor/lozenge';
+import Message from '@precursor/message';
+import { Modal, ModalBody, ModalFooter, ModalHeader } from '@precursor/modal';
+import Panel from '@precursor/panel';
+import Popup from '@precursor/popup';
+import Radio from '@precursor/radio';
+import Range from '@precursor/range';
+import Select from '@precursor/select';
+import Skeleton from '@precursor/skeleton';
+import Spinner from '@precursor/spinner';
+import Stack from '@precursor/stack';
+import { Suspense } from 'react';
+import { Tab, TabList, TabPanel, Tabs } from '@precursor/tabs';
+import Text from '@precursor/text';
+import TextArea from '@precursor/textarea';
+import { ThemeProvider } from '@precursor/theme';
+import ThemeSidebar from './ThemeSidebar';
+import Toggle from '@precursor/toggle';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Component Palette</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ComponentPalette = () =&gt; &lt;BasicExample /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
+  id="compositions"
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Compositions">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Compositions</h2>
+      <div class="badges">
+        <label for="c-1-compositions-err" class="badge err as-toggle">API error</label>
+        <label for="c-1-compositions-info" class="badge info as-toggle">1 info</label>
+        <label for="c-1-compositions-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./examples/Compositions.stories.tsx">compositions · ./examples/Compositions.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-1-compositions-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-1-compositions-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-1-compositions-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+examples/Compositions.stories.tsx: (10:0)
+&gt; 10 | const meta = {
+     | ^
+
+./examples/Compositions.stories.tsx:
+import { Suspense } from &#39;react&#39;;
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+import { ThemeProvider } from &#39;@precursor/theme&#39;;
+import {
+    ConversationExample,
+    DisclosureExample,
+    NavigationExample,
+} from &#39;./Compositions&#39;;
+
+const meta = {
+    title: &#39;Compositions&#39;,
+    decorators: [
+        (Story) =&gt; (
+            &lt;Suspense fallback={&lt;p&gt;Loading theme…&lt;/p&gt;}&gt;
+                &lt;ThemeProvider&gt;
+                    &lt;Story /&gt;
+                &lt;/ThemeProvider&gt;
+            &lt;/Suspense&gt;
+        ),
+    ],
+} satisfies Meta;
+
+export default meta;
+
+export const AIConversation: StoryObj&lt;typeof meta&gt; = {
+    render: () =&gt; &lt;ConversationExample /&gt;,
+};
+export const Accordion: StoryObj&lt;typeof meta&gt; = {
+    render: () =&gt; &lt;DisclosureExample /&gt;,
+};
+export const ReleaseReview: StoryObj&lt;typeof meta&gt; = {
+    render: () =&gt; &lt;NavigationExample /&gt;,
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ConversationExample, DisclosureExample, NavigationExample } from './Compositions';
+import { Suspense } from 'react';
+import { ThemeProvider } from '@precursor/theme';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">AI Conversation</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AIConversation = () =&gt; &lt;ConversationExample /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Accordion</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Accordion = () =&gt; &lt;DisclosureExample /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Release Review</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ReleaseReview = () =&gt; &lt;NavigationExample /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+    </div>
+    <div class="error-groups" role="region" aria-label="API error groups">
+        <section class="group">
+          <input id="no-component-import-found-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="no-component-import-found-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">No component import found</span>
+            <span class="group-count">1</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="BasicExample">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> BasicExample</h2>
+      <div class="badges">
+        <label for="c-error-0-palette-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-palette-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-palette-stories" class="badge ok as-toggle">1 story</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./examples/Palette.stories.tsx">palette · ./examples/Palette.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-palette-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-palette-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-palette-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>No component file found for the &quot;BasicExample&quot; component.
+examples/Palette.stories.tsx: (1063:0)
+&gt; 1063 | const meta = {
+       | ^
+
+./examples/Palette.stories.tsx:
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+import { Suspense, useState } from &#39;react&#39;;
+import Avatar from &#39;@precursor/avatar&#39;;
+import Blockquote from &#39;@precursor/blockquote&#39;;
+import Text from &#39;@precursor/text&#39;;
+import Button from &#39;@precursor/button&#39;;
+import Badge from &#39;@precursor/badge&#39;;
+import Lozenge from &#39;@precursor/lozenge&#39;;
+import Checkbox from &#39;@precursor/checkbox&#39;;
+import Popup from &#39;@precursor/popup&#39;;
+import Code from &#39;@precursor/code&#39;;
+import Heading from &#39;@precursor/heading&#39;;
+import Input from &#39;@precursor/input&#39;;
+import Range from &#39;@precursor/range&#39;;
+import Image from &#39;@precursor/image&#39;;
+import Label from &#39;@precursor/label&#39;;
+import { Modal, ModalBody, ModalFooter, ModalHeader } from &#39;@precursor/modal&#39;;
+import Message from &#39;@precursor/message&#39;;
+import Panel from &#39;@precursor/panel&#39;;
+import Radio from &#39;@precursor/radio&#39;;
+import Select from &#39;@precursor/select&#39;;
+import TextArea from &#39;@precursor/textarea&#39;;
+import Emoji from &#39;@precursor/emoji&#39;;
+import Keyboard from &#39;@precursor/keyboard&#39;;
+import Stack from &#39;@precursor/stack&#39;;
+import Spinner from &#39;@precursor/spinner&#39;;
+import Skeleton from &#39;@precursor/skeleton&#39;;
+import Grid, { Column, Row } from &#39;@precursor/grid&#39;;
+import Inline from &#39;@precursor/inline&#39;;
+import Toggle from &#39;@precursor/toggle&#39;;
+import { Tabs, Tab, TabList, TabPanel } from &#39;@precursor/tabs&#39;;
+import List, { ListItem } from &#39;@precursor/list&#39;;
+import {
+    defaultTheme,
+    ThemeProvider,
+    type ThemeSelection,
+} from &#39;@precursor/theme&#39;;
+import { gapSizes } from &#39;@precursor/tokens&#39;;
+import Bleed from &#39;@precursor/bleed&#39;;
+import Divider from &#39;@precursor/divider&#39;;
+import { Box, Container } from &#39;../fixtures&#39;;
+
+import ThemeSidebar from &#39;./ThemeSidebar&#39;;
+import { AdditionalComponentExamples } from &#39;./ComponentExamples&#39;;
+
+function PrimitiveComposition() {
+    return (
+        &lt;Panel&gt;
+            &lt;Stack gap=&quot;s&quot;&gt;
+                &lt;Heading as=&quot;h2&quot; size=&quot;h3&quot;&gt;
+                    Primitives
+                &lt;/Heading&gt;
+                &lt;Text&gt;
+                    These layout and text primitives share the active theme.
+                &lt;/Text&gt;
+                &lt;Grid columns={2} gap=&quot;s&quot;&gt;
+                    &lt;Stack gap=&quot;xs&quot;&gt;
+                        &lt;Text as=&quot;strong&quot;&gt;Layout&lt;/Text&gt;
+                        &lt;Text size=&quot;small&quot;&gt;Grid, Stack, and Inline&lt;/Text&gt;
+                    &lt;/Stack&gt;
+                    &lt;Inline as=&quot;div&quot; gap=&quot;xs&quot;&gt;
+                        &lt;Text as=&quot;span&quot;&gt;First&lt;/Text&gt;
+                        &lt;Divider orientation=&quot;vertical&quot; decorative /&gt;
+                        &lt;Text as=&quot;span&quot;&gt;Second&lt;/Text&gt;
+                    &lt;/Inline&gt;
+                &lt;/Grid&gt;
+                &lt;Bleed amount=&quot;m&quot;&gt;
+                    &lt;Divider /&gt;
+                &lt;/Bleed&gt;
+                &lt;ThemeProvider selection={{ colorMode: &#39;light&#39; }}&gt;
+                    &lt;div
+                        style={{
+                            backgroundColor: &#39;var(--color-surface-subtle)&#39;,
+                            padding: &#39;var(--spacing-inset-s)&#39;,
+                        }}
+                    &gt;
+                        &lt;Text size=&quot;small&quot;&gt;
+                            This nested surface always uses light colors.
+                        &lt;/Text&gt;
+                    &lt;/div&gt;
+                &lt;/ThemeProvider&gt;
+            &lt;/Stack&gt;
+        &lt;/Panel&gt;
+    );
+}
+
+const BasicExample = () =&gt; {
+    const [selection, setSelection] = useState&lt;ThemeSelection&gt;({
+        ...defaultTheme,
+    });
+    const [retry, setRetry] = useState&lt;(() =&gt; void) | null&gt;(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+
+    const closeModal = () =&gt; setIsModalOpen(false);
+    const openModal = () =&gt; setIsModalOpen(true);
+
+    return (
+        &lt;ThemeProvider
+            selection={selection}
+            onLoadError={(_, retryLoad) =&gt; setRetry(() =&gt; retryLoad)}
+        &gt;
+            &lt;ThemeSidebar
+                requested={selection}
+                onChange={(next) =&gt; {
+                    setRetry(null);
+                    setSelection(next);
+                }}
+                retry={
+                    retry &amp;&amp;
+                    (() =&gt; {
+                        setRetry(null);
+                        retry();
+                    })
+                }
+            /&gt;
+            &lt;div className=&quot;palette-catalog&quot;&gt;
+                &lt;Container&gt;
+                    &lt;Stack&gt;
+                        &lt;Heading weight=&quot;h1&quot;&gt;Precursor ⬢&lt;/Heading&gt;
+                        &lt;PrimitiveComposition /&gt;
+                        &lt;Heading id=&quot;typography&quot;&gt;Typography&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h1&quot;&gt;Heading One&lt;/Heading&gt;
+                                &lt;Heading&gt;Heading Two&lt;/Heading&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Heading Three&lt;/Heading&gt;
+                                &lt;Heading weight=&quot;h4&quot;&gt;Heading Four&lt;/Heading&gt;
+                                &lt;Heading weight=&quot;h5&quot;&gt;Heading Five&lt;/Heading&gt;
+                                &lt;Heading weight=&quot;h6&quot;&gt;Heading Six&lt;/Heading&gt;
+                                &lt;Text&gt;
+                                    Lorem ipsum dolor sit amet, consectetur
+                                    adipiscing elit. Mauris volutpat, odio vitae
+                                    tempus interdum, sem erat scelerisque justo,
+                                    at pulvinar nunc quam id sapien. Nam semper
+                                    elit at sapien aliquam, eget tincidunt leo
+                                    consequat. Aenean sodales ex ut tellus
+                                    accumsan, eu condimentum elit pharetra.
+                                &lt;/Text&gt;
+                                &lt;Text&gt;
+                                    &lt;Text as=&quot;strong&quot;&gt;
+                                        Strong text{&#39; &#39;}
+                                        &lt;Emoji label=&quot;gorilla&quot;&gt;🦍&lt;/Emoji&gt; Lorem
+                                        ipsum dolor sit amet, consectetur
+                                        adipiscing elit. Mauris volutpat,{&#39; &#39;}
+                                        &lt;Text as=&quot;em&quot;&gt;
+                                            odio vitae tempus interdum, sem
+                                        &lt;/Text&gt;
+                                        erat scelerisque justo.
+                                    &lt;/Text&gt;
+                                &lt;/Text&gt;
+                                &lt;Text&gt;
+                                    &lt;Text as=&quot;small&quot;&gt;
+                                        Small text{&#39; &#39;}
+                                        &lt;Emoji label=&quot;mouse&quot;&gt;🐁&lt;/Emoji&gt; Lorem
+                                        ipsum dolor sit amet, consectetur
+                                        adipiscing elit.
+                                        &lt;Text as=&quot;del&quot;&gt;
+                                            Mauris volutpat, odio
+                                        &lt;/Text&gt;{&#39; &#39;}
+                                        vitae tempus interdum, sem erat
+                                        scelerisque justo.
+                                    &lt;/Text&gt;
+                                &lt;/Text&gt;
+                                &lt;Blockquote cite=&quot;https://zeropoly.github.io/precursor&quot;&gt;
+                                    Lorem ipsum dolor sit amet, consectetur
+                                    adipiscing elit. Mauris volutpat, odio vitae
+                                    tempus interdum, sem erat scelerisque
+                                &lt;/Blockquote&gt;
+                                &lt;Text&gt;
+                                    Lorem ipsum dolor sit amet, consectetur
+                                    adipiscing elit. Mauris volutpat, odio vitae
+                                    tempus interdum, sem erat scelerisque justo.
+                                &lt;/Text&gt;
+                                &lt;Grid&gt;
+                                    &lt;Column span={6}&gt;
+                                        &lt;List&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                        &lt;/List&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={6}&gt;
+                                        &lt;List type=&quot;ol&quot;&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                            &lt;ListItem&gt;Item&lt;/ListItem&gt;
+                                        &lt;/List&gt;
+                                    &lt;/Column&gt;
+                                &lt;/Grid&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;spacing&quot;&gt;Spacing&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                {gapSizes.map((size) =&gt; (
+                                    &lt;div key={size}&gt;
+                                        &lt;Label&gt;{size}&lt;/Label&gt;
+                                        &lt;Box
+                                            backgroundColor=&quot;var(--color-brand-bold)&quot;
+                                            width={
+                                                &#39;var(--spacing-gap-&#39; +
+                                                size +
+                                                &#39;)&#39;
+                                            }
+                                        /&gt;
+                                    &lt;/div&gt;
+                                ))}
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;Stack&quot;&gt;Stack&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Box /&gt;
+                                &lt;Box /&gt;
+                                &lt;Box /&gt;
+                                &lt;Box /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;Inline&quot;&gt;Inline&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Inline&gt;
+                                &lt;Box width=&quot;105px&quot; /&gt;
+                                &lt;Box width=&quot;200px&quot; /&gt;
+                                &lt;Box width=&quot;50px&quot; /&gt;
+                                &lt;Box width=&quot;15px&quot; /&gt;
+                                &lt;Box width=&quot;220px&quot; /&gt;
+                                &lt;Box width=&quot;53px&quot; /&gt;
+                            &lt;/Inline&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;Grid&quot;&gt;Grid&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Basic grid&lt;/Heading&gt;
+                                &lt;Grid gap=&quot;m&quot;&gt;
+                                    &lt;Column span={4}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={4}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={4}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={6}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={6}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box /&gt;
+                                    &lt;/Column&gt;
+                                &lt;/Grid&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Page layouts&lt;/Heading&gt;
+                                &lt;Grid columns={6}&gt;
+                                    &lt;Row&gt;
+                                        &lt;Box
+                                            inset=&quot;s&quot;
+                                            backgroundColor=&quot;lightblue&quot;
+                                        &gt;
+                                            &lt;Text&gt;Navigation&lt;/Text&gt;
+                                        &lt;/Box&gt;
+                                    &lt;/Row&gt;
+                                    &lt;Column span={2}&gt;
+                                        &lt;Box
+                                            inset=&quot;l&quot;
+                                            backgroundColor=&quot;antiquewhite&quot;
+                                        &gt;
+                                            &lt;Text&gt;Sidebar&lt;/Text&gt;
+                                        &lt;/Box&gt;
+                                    &lt;/Column&gt;
+                                    &lt;Column span={4}&gt;
+                                        &lt;Box
+                                            inset=&quot;l&quot;
+                                            backgroundColor=&quot;lavender&quot;
+                                        &gt;
+                                            &lt;Text&gt;Main content&lt;/Text&gt;
+                                        &lt;/Box&gt;
+                                    &lt;/Column&gt;
+                                &lt;/Grid&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;skeleton&quot;&gt;Skeleton&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Skeleton /&gt;
+                                &lt;Skeleton /&gt;
+                                &lt;Skeleton /&gt;
+                                &lt;Skeleton as=&quot;avatar&quot; /&gt;
+                                &lt;Skeleton as=&quot;image&quot; /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Compositions&lt;/Heading&gt;
+                                &lt;Inline&gt;
+                                    &lt;Skeleton as=&quot;avatar&quot; /&gt;
+                                    &lt;Stack gap=&quot;xs&quot;&gt;
+                                        &lt;Skeleton /&gt;
+                                        &lt;Skeleton /&gt;
+                                        &lt;Skeleton /&gt;
+                                    &lt;/Stack&gt;
+                                &lt;/Inline&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;images&quot;&gt;Images&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Image src=&quot;logo-large-alt.png&quot; /&gt;
+                                &lt;Grid columns={2}&gt;
+                                    &lt;Image src=&quot;logo-large-alt.png&quot; /&gt;
+                                    &lt;Image src=&quot;logo-large-alt.png&quot; /&gt;
+                                &lt;/Grid&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;keyboard&quot;&gt;Key combos&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Text&gt;
+                                    &lt;Inline gap=&quot;xs&quot;&gt;
+                                        Mac modifiers: &lt;Keyboard command /&gt;
+                                        &lt;Keyboard shift /&gt;
+                                        &lt;Keyboard option /&gt;
+                                        &lt;Keyboard ctrl /&gt;
+                                    &lt;/Inline&gt;
+                                &lt;/Text&gt;
+                                &lt;Text&gt;
+                                    &lt;Inline gap=&quot;xs&quot;&gt;
+                                        Key combinations:{&#39; &#39;}
+                                        &lt;Keyboard command&gt;t&lt;/Keyboard&gt;
+                                        &lt;Keyboard shift&gt;Hello&lt;/Keyboard&gt;
+                                        &lt;Keyboard option command&gt;&lt;/Keyboard&gt;
+                                        &lt;Keyboard ctrl&gt;c&lt;/Keyboard&gt;
+                                    &lt;/Inline&gt;
+                                &lt;/Text&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;code-blocks&quot;&gt;Code blocks&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Inline&gt;
+                                    &lt;Code
+                                        inline
+                                    &gt;{`.some-class { background-color: red; }`}&lt;/Code&gt;
+                                &lt;/Inline&gt;
+                                &lt;Text&gt;
+                                    Lorem ipsum dolor sit amet, consectetur
+                                    adipiscing elit. Mauris volutpat,
+                                    &lt;Code inline&gt;
+                                        {`.some-class { background-color: red; }`}
+                                    &lt;/Code&gt;{&#39; &#39;}
+                                    odio vitae tempus interdum, sem erat
+                                    scelerisque justo.
+                                &lt;/Text&gt;
+                                &lt;Code&gt;{`.some-class { background-color: red; }`}&lt;/Code&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;avatar&quot;&gt;Avatar&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Avatar src=&quot;storybook-avatar.jpg&quot; alt=&quot;Daniel&quot; /&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;panels&quot;&gt;Panels&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Panel&gt;
+                                &lt;Text&gt;
+                                    Hello world &lt;Emoji label=&quot;wave&quot;&gt;👋&lt;/Emoji&gt;
+                                &lt;/Text&gt;
+                            &lt;/Panel&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;messages&quot;&gt;Messages&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Message&gt;
+                                    &lt;Text&gt;
+                                        Hello &lt;Emoji label=&quot;wave&quot;&gt;👋&lt;/Emoji&gt;,
+                                        here is some{&#39; &#39;}
+                                        &lt;Text as=&quot;strong&quot;&gt;
+                                            contextual information
+                                        &lt;/Text&gt;
+                                    &lt;/Text&gt;
+                                &lt;/Message&gt;
+                                &lt;Message status=&quot;success&quot;&gt;
+                                    &lt;Text&gt;
+                                        &lt;Text as=&quot;strong&quot;&gt;Congratulations&lt;/Text&gt;
+                                        , you did something right!
+                                    &lt;/Text&gt;
+                                &lt;/Message&gt;
+                                &lt;Message status=&quot;warning&quot;&gt;
+                                    &lt;Text&gt;
+                                        Be careful, something bad might happen{&#39; &#39;}
+                                        &lt;Emoji label=&quot;worried face&quot;&gt;😨&lt;/Emoji&gt;
+                                    &lt;/Text&gt;
+                                &lt;/Message&gt;
+                                &lt;Message status=&quot;error&quot;&gt;
+                                    &lt;Text&gt;
+                                        &lt;Text as=&quot;strong&quot;&gt;Oh no&lt;/Text&gt;,
+                                        something bad happened!{&#39; &#39;}
+                                        &lt;Emoji label=&quot;sad face&quot;&gt;😞&lt;/Emoji&gt;
+                                    &lt;/Text&gt;
+                                &lt;/Message&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;badge&quot;&gt;Badges&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Default&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Badge&gt;100&lt;/Badge&gt;
+                                    &lt;Badge&gt;+50%&lt;/Badge&gt;
+                                    &lt;Badge&gt;-50%&lt;/Badge&gt;
+                                    &lt;Badge&gt;
+                                        &lt;Emoji label=&quot;trophy&quot;&gt;🏆&lt;/Emoji&gt;
+                                    &lt;/Badge&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Warning&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Badge status=&quot;warning&quot;&gt;100&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;warning&quot;&gt;+50%&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;warning&quot;&gt;-50%&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;warning&quot;&gt;
+                                        &lt;Emoji label=&quot;trophy&quot;&gt;🏆&lt;/Emoji&gt;
+                                    &lt;/Badge&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Error&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Badge status=&quot;error&quot;&gt;100&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;error&quot;&gt;+50%&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;error&quot;&gt;-50%&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;error&quot;&gt;
+                                        &lt;Emoji label=&quot;trophy&quot;&gt;🏆&lt;/Emoji&gt;
+                                    &lt;/Badge&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Success&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Badge status=&quot;success&quot;&gt;100&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;success&quot;&gt;+50%&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;success&quot;&gt;-50%&lt;/Badge&gt;
+                                    &lt;Badge status=&quot;success&quot;&gt;
+                                        &lt;Emoji label=&quot;trophy&quot;&gt;🏆&lt;/Emoji&gt;
+                                    &lt;/Badge&gt;
+                                &lt;/Inline&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;lozenge&quot;&gt;Lozenges&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Default&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Lozenge&gt;Default&lt;/Lozenge&gt;
+                                    &lt;Lozenge&gt;Info&lt;/Lozenge&gt;
+                                    &lt;Lozenge&gt;
+                                        Target &lt;Emoji label=&quot;trophy&quot;&gt;🏆&lt;/Emoji&gt;
+                                    &lt;/Lozenge&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Warning&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Lozenge status=&quot;warning&quot;&gt;Warning&lt;/Lozenge&gt;
+                                    &lt;Lozenge status=&quot;warning&quot;&gt;Pending&lt;/Lozenge&gt;
+                                    &lt;Lozenge status=&quot;warning&quot;&gt;At risk&lt;/Lozenge&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Error&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Lozenge status=&quot;error&quot;&gt;Removed&lt;/Lozenge&gt;
+                                    &lt;Lozenge status=&quot;error&quot;&gt;Error&lt;/Lozenge&gt;
+                                    &lt;Lozenge status=&quot;error&quot;&gt;Delayed&lt;/Lozenge&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Success&lt;/Heading&gt;
+                                &lt;Inline gap=&quot;xs&quot;&gt;
+                                    &lt;Lozenge status=&quot;success&quot;&gt;Success&lt;/Lozenge&gt;
+                                    &lt;Lozenge status=&quot;success&quot;&gt;Shipped&lt;/Lozenge&gt;
+                                    &lt;Lozenge status=&quot;success&quot;&gt;Active&lt;/Lozenge&gt;
+                                &lt;/Inline&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;input&quot;&gt;Input&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;States&lt;/Heading&gt;
+                                &lt;Label htmlFor=&quot;default-input&quot;&gt;Default&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;default-input&quot;
+                                    name=&quot;default-input&quot;
+                                    placeholder=&quot;im a placeholder&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;input-success&quot;&gt;Success&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;input-success&quot;
+                                    name=&quot;input-success&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    state=&quot;success&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;input-warning&quot;&gt;Warning&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;input-warning&quot;
+                                    name=&quot;input-warning&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    state=&quot;warning&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;input-error&quot;&gt;Error&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;input-error&quot;
+                                    name=&quot;input-error&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    state=&quot;error&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;input-disabled&quot;&gt;Disabled&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;input-disabled&quot;
+                                    name=&quot;input-disabled&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    disabled
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Sizing&lt;/Heading&gt;
+                                &lt;Label htmlFor=&quot;small-input&quot;&gt;Small&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;small-input&quot;
+                                    name=&quot;small-input&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    size=&quot;s&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;medium-input&quot;&gt;Medium&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;medium-input&quot;
+                                    name=&quot;medium-input&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;large-input&quot;&gt;Large&lt;/Label&gt;
+                                &lt;Input
+                                    id=&quot;large-input&quot;
+                                    name=&quot;large-input&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    size=&quot;l&quot;
+                                /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;textarea&quot;&gt;Text Area&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;States&lt;/Heading&gt;
+                                &lt;Label htmlFor=&quot;default-input&quot;&gt;Default&lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;default-TextArea&quot;
+                                    name=&quot;default-TextArea&quot;
+                                    placeholder=&quot;im a placeholder&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;TextArea-success&quot;&gt;
+                                    Success
+                                &lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;TextArea-success&quot;
+                                    name=&quot;TextArea-success&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    state=&quot;success&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;TextArea-warning&quot;&gt;
+                                    Warning
+                                &lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;TextArea-warning&quot;
+                                    name=&quot;TextArea-warning&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    state=&quot;warning&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;TextArea-error&quot;&gt;Error&lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;TextArea-error&quot;
+                                    name=&quot;TextArea-error&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    state=&quot;error&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;TextArea-disabled&quot;&gt;
+                                    Disabled
+                                &lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;TextArea-disabled&quot;
+                                    name=&quot;TextArea-disabled&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    disabled
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Sizing&lt;/Heading&gt;
+                                &lt;Label htmlFor=&quot;small-TextArea&quot;&gt;Small&lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;small-TextArea&quot;
+                                    name=&quot;small-TextArea&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    size=&quot;s&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;medium-TextArea&quot;&gt;Medium&lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;medium-TextArea&quot;
+                                    name=&quot;medium-TextArea&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                /&gt;
+                                &lt;Label htmlFor=&quot;large-TextArea&quot;&gt;Large&lt;/Label&gt;
+                                &lt;TextArea
+                                    id=&quot;large-TextArea&quot;
+                                    name=&quot;large-TextArea&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    value=&quot;&quot;
+                                    size=&quot;l&quot;
+                                /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;select&quot;&gt;Select&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;States&lt;/Heading&gt;
+                                &lt;Label htmlFor=&quot;default-input&quot;&gt;Default&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;default-select&quot;
+                                    name=&quot;default-select&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Label htmlFor=&quot;select-success&quot;&gt;Success&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;select-success&quot;
+                                    name=&quot;select-success&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    state=&quot;success&quot;
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Label htmlFor=&quot;select-warning&quot;&gt;Warning&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;select-warning&quot;
+                                    name=&quot;select-warning&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    state=&quot;warning&quot;
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Label htmlFor=&quot;select-error&quot;&gt;Error&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;select-error&quot;
+                                    name=&quot;select-error&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    state=&quot;error&quot;
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Label htmlFor=&quot;select-disabled&quot;&gt;
+                                    Disabled
+                                &lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;select-disabled&quot;
+                                    name=&quot;select-disabled&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    disabled
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Sizing&lt;/Heading&gt;
+                                &lt;Label htmlFor=&quot;small-select&quot;&gt;Small&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;small-select&quot;
+                                    name=&quot;small-select&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    size=&quot;s&quot;
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Label htmlFor=&quot;medium-select&quot;&gt;Medium&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;medium-select&quot;
+                                    name=&quot;medium-select&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                                &lt;Label htmlFor=&quot;large-select&quot;&gt;Large&lt;/Label&gt;
+                                &lt;Select
+                                    id=&quot;large-select&quot;
+                                    name=&quot;large-select&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    size=&quot;l&quot;
+                                &gt;
+                                    &lt;option value=&quot;hello&quot;&gt;Hello&lt;/option&gt;
+                                    &lt;option value=&quot;world&quot;&gt;world&lt;/option&gt;
+                                &lt;/Select&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;checkbox&quot;&gt;Checkboxes&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Checkbox
+                                    name=&quot;updates&quot;
+                                    label=&quot;Email me product updates&quot;
+                                /&gt;
+                                &lt;Checkbox
+                                    name=&quot;receipts&quot;
+                                    defaultChecked
+                                    label=&quot;Send receipts&quot;
+                                /&gt;
+                                &lt;Checkbox
+                                    name=&quot;sharing&quot;
+                                    disabled
+                                    label=&quot;Enable sharing&quot;
+                                /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;radio&quot;&gt;Radios&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Small&lt;/Heading&gt;
+                                &lt;Radio
+                                    id=&quot;smallRadio&quot;
+                                    name=&quot;smallRadio&quot;
+                                    value=&quot;1&quot;
+                                    label=&quot;small&quot;
+                                    size=&quot;s&quot;
+                                    checked
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                /&gt;
+                                &lt;Radio
+                                    id=&quot;smallRadio2&quot;
+                                    name=&quot;smallRadio&quot;
+                                    value=&quot;2&quot;
+                                    label=&quot;small 2&quot;
+                                    size=&quot;s&quot;
+                                /&gt;
+                                &lt;Radio
+                                    id=&quot;smallRadio3&quot;
+                                    name=&quot;smalldisabledRadio&quot;
+                                    value=&quot;3&quot;
+                                    label=&quot;small 3(disabled)&quot;
+                                    size=&quot;s&quot;
+                                    disabled
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Medium&lt;/Heading&gt;
+                                &lt;Radio
+                                    id=&quot;mediumRadio&quot;
+                                    name=&quot;mediumRadio&quot;
+                                    value=&quot;1&quot;
+                                    label=&quot;medium&quot;
+                                    checked
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                /&gt;
+                                &lt;Radio
+                                    id=&quot;mediumRadio2&quot;
+                                    name=&quot;mediumRadio&quot;
+                                    value=&quot;2&quot;
+                                    label=&quot;medium 2&quot;
+                                /&gt;
+                                &lt;Radio
+                                    id=&quot;mediumRadio3&quot;
+                                    name=&quot;mediumdisabledRadio&quot;
+                                    value=&quot;medium&quot;
+                                    label=&quot;medium 3 (disabled)&quot;
+                                    disabled
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Large&lt;/Heading&gt;
+                                &lt;Radio
+                                    id=&quot;largeRadio&quot;
+                                    name=&quot;largeRadio&quot;
+                                    value=&quot;1&quot;
+                                    label=&quot;large 1&quot;
+                                    size=&quot;l&quot;
+                                    checked
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                /&gt;
+                                &lt;Radio
+                                    id=&quot;largeRadio2&quot;
+                                    name=&quot;largeRadio&quot;
+                                    value=&quot;2&quot;
+                                    label=&quot;large 2&quot;
+                                    size=&quot;l&quot;
+                                /&gt;
+                                &lt;Radio
+                                    id=&quot;largeRadio3&quot;
+                                    name=&quot;largedisabledRadio&quot;
+                                    value=&quot;3&quot;
+                                    label=&quot;large 3(disabled)&quot;
+                                    size=&quot;l&quot;
+                                    disabled
+                                /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;range&quot;&gt;Range pickers&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Small&lt;/Heading&gt;
+                                &lt;Range
+                                    id=&quot;smallRange&quot;
+                                    name=&quot;smallRange&quot;
+                                    size=&quot;s&quot;
+                                    defaultValue={50}
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Medium&lt;/Heading&gt;
+                                &lt;Range
+                                    id=&quot;mediumRange&quot;
+                                    name=&quot;mediumRange&quot;
+                                    defaultValue={50}
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Large&lt;/Heading&gt;
+                                &lt;Range
+                                    id=&quot;largeRange&quot;
+                                    name=&quot;largeRange&quot;
+                                    size=&quot;l&quot;
+                                    defaultValue={50}
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Disabled&lt;/Heading&gt;
+                                &lt;Range
+                                    id=&quot;largeDisabledRange&quot;
+                                    name=&quot;largeDisabledRange&quot;
+                                    size=&quot;l&quot;
+                                    defaultValue={50}
+                                    disabled
+                                /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;toggle&quot;&gt;Toggles&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Small&lt;/Heading&gt;
+                                &lt;Toggle
+                                    id=&quot;smalltoggle&quot;
+                                    name=&quot;smalltoggle&quot;
+                                    value=&quot;small&quot;
+                                    label=&quot;small&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    size=&quot;s&quot;
+                                /&gt;
+                                &lt;Toggle
+                                    id=&quot;smalldisabledtoggle&quot;
+                                    name=&quot;smalldisabledtoggle&quot;
+                                    value=&quot;small&quot;
+                                    label=&quot;small (disabled)&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    size=&quot;s&quot;
+                                    disabled
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Medium&lt;/Heading&gt;
+                                &lt;Toggle
+                                    id=&quot;mediumtoggle&quot;
+                                    name=&quot;mediumtoggle&quot;
+                                    value=&quot;medium&quot;
+                                    label=&quot;medium&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                /&gt;
+                                &lt;Toggle
+                                    id=&quot;mediumdisabledtoggle&quot;
+                                    name=&quot;mediumdisabledtoggle&quot;
+                                    value=&quot;medium&quot;
+                                    label=&quot;medium (disabled)&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    disabled
+                                /&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Large&lt;/Heading&gt;
+                                &lt;Toggle
+                                    id=&quot;largetoggle&quot;
+                                    name=&quot;largetoggle&quot;
+                                    value=&quot;large&quot;
+                                    label=&quot;large&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    size=&quot;l&quot;
+                                /&gt;
+                                &lt;Toggle
+                                    id=&quot;largedisabledtoggle&quot;
+                                    name=&quot;largedisabledtoggle&quot;
+                                    value=&quot;large&quot;
+                                    label=&quot;large (disabled)&quot;
+                                    onChange={() =&gt; console.log(&#39;onChange&#39;)}
+                                    size=&quot;l&quot;
+                                    disabled
+                                /&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;buttons&quot;&gt;Buttons&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Stack&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Idle&lt;/Heading&gt;
+                                &lt;Inline&gt;
+                                    &lt;Button&gt;Base&lt;/Button&gt;
+                                    &lt;Button primary&gt;Primary&lt;/Button&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Disabled&lt;/Heading&gt;
+                                &lt;Inline&gt;
+                                    &lt;Button disabled&gt;Disabled Base&lt;/Button&gt;
+                                    &lt;Button disabled primary&gt;
+                                        Disabled Primary
+                                    &lt;/Button&gt;
+                                &lt;/Inline&gt;
+                                &lt;Heading weight=&quot;h3&quot;&gt;Loading&lt;/Heading&gt;
+                                &lt;Inline&gt;
+                                    &lt;Button loading onClick={() =&gt; alert(&#39;yo&#39;)}&gt;
+                                        Loading Base
+                                    &lt;/Button&gt;
+                                    &lt;Button loading primary&gt;
+                                        Loading Primary
+                                    &lt;/Button&gt;
+                                &lt;/Inline&gt;
+                            &lt;/Stack&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;spinner&quot;&gt;Spinner&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Grid&gt;
+                                &lt;Box&gt;
+                                    &lt;Spinner /&gt;
+                                &lt;/Box&gt;
+                                &lt;Box backgroundColor=&quot;black&quot;&gt;
+                                    &lt;Spinner color={&#39;white&#39;} /&gt;
+                                &lt;/Box&gt;
+                            &lt;/Grid&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;tabs&quot;&gt;Tabs&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Tabs defaultActive=&quot;Foo&quot;&gt;
+                                &lt;TabList label=&quot;Entertainment&quot;&gt;
+                                    &lt;Tab id=&quot;Foo&quot;&gt;Foo&lt;/Tab&gt;
+                                    &lt;Tab id=&quot;Bar&quot;&gt;Bar&lt;/Tab&gt;
+                                    &lt;Tab id=&quot;Baz&quot;&gt;Baz&lt;/Tab&gt;
+                                &lt;/TabList&gt;
+                                &lt;TabPanel id=&quot;Foo&quot;&gt;
+                                    &lt;Text&gt;
+                                        Nils Frahm is a German musician,
+                                        composer and record producer based in
+                                        Berlin. He is known for combining
+                                        classical and electronic music and for
+                                        an unconventional approach to the piano
+                                        in which he mixes a grand piano, upright
+                                        piano, Roland Juno-60, Rhodes piano,
+                                        drum machine, and Moog Taurus.
+                                    &lt;/Text&gt;
+                                &lt;/TabPanel&gt;
+                                &lt;TabPanel id=&quot;Bar&quot;&gt;
+                                    &lt;Text&gt;
+                                        Agnes Caroline Thaarup Obel is a Danish
+                                        singer/songwriter. Her first album,
+                                        Philharmonics, was released by PIAS
+                                        Recordings on 4 October 2010 in Europe.
+                                        Philharmonics was certified gold in June
+                                        2011 by the Belgian Entertainment
+                                        Association (BEA) for sales of 10,000
+                                        Copies.
+                                    &lt;/Text&gt;
+                                &lt;/TabPanel&gt;
+                                &lt;TabPanel id=&quot;Baz&quot;&gt;
+                                    &lt;Text&gt;
+                                        was released by PIAS Recordings on 4
+                                        October 2010 in Europe. Philharmonics
+                                        was certified gold in June 2011 by the
+                                        Belgian Entertainment Association (BEA)
+                                        for sales of 10,000 Copies.
+                                    &lt;/Text&gt;
+                                &lt;/TabPanel&gt;
+                            &lt;/Tabs&gt;
+                        &lt;/Panel&gt;
+                        &lt;Panel&gt;
+                            &lt;Tabs defaultActive=&quot;pill-overview&quot; variant=&quot;pill&quot;&gt;
+                                &lt;TabList label=&quot;Pill tabs&quot;&gt;
+                                    &lt;Tab id=&quot;pill-overview&quot;&gt;Overview&lt;/Tab&gt;
+                                    &lt;Tab id=&quot;pill-settings&quot;&gt;Settings&lt;/Tab&gt;
+                                &lt;/TabList&gt;
+                                &lt;TabPanel id=&quot;pill-overview&quot;&gt;
+                                    &lt;Text&gt;Project overview&lt;/Text&gt;
+                                &lt;/TabPanel&gt;
+                                &lt;TabPanel id=&quot;pill-settings&quot;&gt;
+                                    &lt;Text&gt;Project settings&lt;/Text&gt;
+                                &lt;/TabPanel&gt;
+                            &lt;/Tabs&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;popups&quot;&gt;Popups&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Button popoverTarget=&quot;example-popup&quot;&gt;
+                                Open popup
+                            &lt;/Button&gt;
+                            &lt;Popup
+                                id=&quot;example-popup&quot;
+                                label=&quot;Notification settings&quot;
+                            &gt;
+                                &lt;Stack gap=&quot;s&quot;&gt;
+                                    &lt;Text&gt;Notifications are enabled.&lt;/Text&gt;
+                                    &lt;Inline&gt;
+                                        &lt;Button
+                                            popoverTarget=&quot;example-popup&quot;
+                                            popoverTargetAction=&quot;hide&quot;
+                                        &gt;
+                                            Close popup
+                                        &lt;/Button&gt;
+                                    &lt;/Inline&gt;
+                                &lt;/Stack&gt;
+                            &lt;/Popup&gt;
+                        &lt;/Panel&gt;
+                        &lt;Heading id=&quot;modals&quot;&gt;Modals&lt;/Heading&gt;
+                        &lt;Panel&gt;
+                            &lt;Modal
+                                isOpen={isModalOpen}
+                                onDismiss={() =&gt; closeModal()}
+                            &gt;
+                                &lt;ModalHeader&gt;Modal heading&lt;/ModalHeader&gt;
+                                &lt;ModalBody&gt;
+                                    &lt;Text&gt;
+                                        Some content contained within the Modal.
+                                    &lt;/Text&gt;
+                                &lt;/ModalBody&gt;
+                                &lt;ModalFooter&gt;
+                                    &lt;Button
+                                        primary
+                                        onClick={() =&gt; closeModal()}
+                                    &gt;
+                                        Submit
+                                    &lt;/Button&gt;
+                                    &lt;Button onClick={() =&gt; closeModal()}&gt;
+                                        Cancel
+                                    &lt;/Button&gt;
+                                &lt;/ModalFooter&gt;
+                            &lt;/Modal&gt;
+                            &lt;Button primary onClick={() =&gt; openModal()}&gt;
+                                Open modal
+                            &lt;/Button&gt;
+                        &lt;/Panel&gt;
+                        &lt;AdditionalComponentExamples /&gt;
+                    &lt;/Stack&gt;
+                &lt;/Container&gt;
+            &lt;/div&gt;
+        &lt;/ThemeProvider&gt;
+    );
+};
+
+const meta = {
+    title: &#39;Palette&#39;,
+    component: BasicExample,
+    parameters: { layout: &#39;fullscreen&#39; },
+    decorators: [
+        (Story) =&gt; (
+            &lt;Suspense fallback={&lt;p&gt;Loading theme…&lt;/p&gt;}&gt;
+                &lt;Story /&gt;
+            &lt;/Suspense&gt;
+        ),
+    ],
+} satisfies Meta&lt;typeof BasicExample&gt;;
+
+export default meta;
+
+export const ComponentPalette: StoryObj&lt;typeof meta&gt; = {};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { AdditionalComponentExamples } from './ComponentExamples';
+import Avatar from '@precursor/avatar';
+import Badge from '@precursor/badge';
+import Bleed from '@precursor/bleed';
+import Blockquote from '@precursor/blockquote';
+import { Box, Container } from '../fixtures';
+import Button from '@precursor/button';
+import Checkbox from '@precursor/checkbox';
+import Code from '@precursor/code';
+import Grid, { Column, Row } from '@precursor/grid';
+import Divider from '@precursor/divider';
+import Emoji from '@precursor/emoji';
+import Heading from '@precursor/heading';
+import Image from '@precursor/image';
+import Inline from '@precursor/inline';
+import Input from '@precursor/input';
+import Keyboard from '@precursor/keyboard';
+import Label from '@precursor/label';
+import List, { ListItem } from '@precursor/list';
+import Lozenge from '@precursor/lozenge';
+import Message from '@precursor/message';
+import { Modal, ModalBody, ModalFooter, ModalHeader } from '@precursor/modal';
+import Panel from '@precursor/panel';
+import Popup from '@precursor/popup';
+import Radio from '@precursor/radio';
+import Range from '@precursor/range';
+import Select from '@precursor/select';
+import Skeleton from '@precursor/skeleton';
+import Spinner from '@precursor/spinner';
+import Stack from '@precursor/stack';
+import { Suspense } from 'react';
+import { Tab, TabList, TabPanel, Tabs } from '@precursor/tabs';
+import Text from '@precursor/text';
+import TextArea from '@precursor/textarea';
+import { ThemeProvider } from '@precursor/theme';
+import ThemeSidebar from './ThemeSidebar';
+import Toggle from '@precursor/toggle';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Component Palette</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ComponentPalette = () =&gt; &lt;BasicExample /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      
+        <section class="group">
+          <input id="no-component-found-toggle" class="group-tg" type="checkbox" hidden />
+          <label for="no-component-found-toggle" class="group-header">
+            <span class="caret">▸</span>
+            <span class="group-title">No component found</span>
+            <span class="group-count">1</span>
+          </label>
+          <div class="group-cards">
+<article
+  
+  class="card 
+  has-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Compositions">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-err"></span> Compositions</h2>
+      <div class="badges">
+        <label for="c-error-0-compositions-err" class="badge err as-toggle">API error</label>
+        <label for="c-error-0-compositions-info" class="badge info as-toggle">1 info</label>
+        <label for="c-error-0-compositions-stories" class="badge ok as-toggle">3 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./examples/Compositions.stories.tsx">compositions · ./examples/Compositions.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  <input id="c-error-0-compositions-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-error-0-compositions-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-error-0-compositions-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+        <div class="panel panel-err">
+          
+    <div class="note err">
+      <div class="note-title">API error</div>
+      <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
+examples/Compositions.stories.tsx: (10:0)
+&gt; 10 | const meta = {
+     | ^
+
+./examples/Compositions.stories.tsx:
+import { Suspense } from &#39;react&#39;;
+import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;;
+import { ThemeProvider } from &#39;@precursor/theme&#39;;
+import {
+    ConversationExample,
+    DisclosureExample,
+    NavigationExample,
+} from &#39;./Compositions&#39;;
+
+const meta = {
+    title: &#39;Compositions&#39;,
+    decorators: [
+        (Story) =&gt; (
+            &lt;Suspense fallback={&lt;p&gt;Loading theme…&lt;/p&gt;}&gt;
+                &lt;ThemeProvider&gt;
+                    &lt;Story /&gt;
+                &lt;/ThemeProvider&gt;
+            &lt;/Suspense&gt;
+        ),
+    ],
+} satisfies Meta;
+
+export default meta;
+
+export const AIConversation: StoryObj&lt;typeof meta&gt; = {
+    render: () =&gt; &lt;ConversationExample /&gt;,
+};
+export const Accordion: StoryObj&lt;typeof meta&gt; = {
+    render: () =&gt; &lt;DisclosureExample /&gt;,
+};
+export const ReleaseReview: StoryObj&lt;typeof meta&gt; = {
+    render: () =&gt; &lt;NavigationExample /&gt;,
+};
+</code></pre></div>
+    </div>
+        </div>
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import { ConversationExample, DisclosureExample, NavigationExample } from './Compositions';
+import { Suspense } from 'react';
+import { ThemeProvider } from '@precursor/theme';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">AI Conversation</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const AIConversation = () =&gt; &lt;ConversationExample /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Accordion</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Accordion = () =&gt; &lt;DisclosureExample /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Release Review</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const ReleaseReview = () =&gt; &lt;NavigationExample /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article></div>
+        </section>
+      </div>
+    
+    
+  </div>
+</main>
+</body>
+</html>  

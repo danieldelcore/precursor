@@ -1,0 +1,1 @@
+import{a,b as c}from"./chunk-UHF4WQYR.js";import{b as t}from"./chunk-LLY57AKV.js";var s=t(c(),1),m={classes:["tr-f14c0a8ae1a6520e205d"],modifiers:[]},l=({gap:e="m",children:r})=>(0,s.jsx)("div",{className:a(m),style:{gap:`var(--spacing-gap-${e})`},children:r}),i=l;export{i as a};

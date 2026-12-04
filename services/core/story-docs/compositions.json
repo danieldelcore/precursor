@@ -1,0 +1,37 @@
+{
+  "components": {
+    "compositions": {
+      "id": "compositions",
+      "name": "Compositions",
+      "path": "./examples/Compositions.stories.tsx",
+      "import": "import { ConversationExample, DisclosureExample, NavigationExample } from './Compositions';\nimport { Suspense } from 'react';\nimport { ThemeProvider } from '@precursor/theme';",
+      "stories": {
+        "compositions--ai-conversation": {
+          "id": "compositions--ai-conversation",
+          "name": "AI Conversation",
+          "snippet": "const AIConversation = () => <ConversationExample />;",
+          "template": [
+            "const AIConversation = () => <ConversationExample />;"
+          ]
+        },
+        "compositions--accordion": {
+          "id": "compositions--accordion",
+          "name": "Accordion",
+          "snippet": "const Accordion = () => <DisclosureExample />;",
+          "template": [
+            "const Accordion = () => <DisclosureExample />;"
+          ]
+        },
+        "compositions--release-review": {
+          "id": "compositions--release-review",
+          "name": "Release Review",
+          "snippet": "const ReleaseReview = () => <NavigationExample />;",
+          "template": [
+            "const ReleaseReview = () => <NavigationExample />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
