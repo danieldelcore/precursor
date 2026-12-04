@@ -1,0 +1,1 @@
+import{b as a,c as m}from"./chunk-IR2O4IUC.js";import{b as r}from"./chunk-6DHFEWGX.js";var e=r(m(),1),t={classes:["tr-c7c4d60ca788d66f4679"],modifiers:[]},c=({htmlFor:l,children:s})=>(0,e.jsx)("label",{className:a(t),htmlFor:l,children:s}),o=c;export{o as a};

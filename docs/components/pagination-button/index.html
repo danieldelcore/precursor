@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="Changes a page through an application callback."/><meta name="theme-color" content="#d4f53e"/><link rel="canonical" href="https://danieldelcore.github.io/precursor/docs/components/pagination-button/"/><title>PaginationButton — Precursor</title><link rel="icon" type="image/png" href="/precursor/docs/icon.png"/><link rel="stylesheet" href="/precursor/docs/assets/site.css"/><link rel="stylesheet" href="/precursor/docs/assets/components.css"/><script type="module" src="/precursor/docs/assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/precursor/docs/" aria-label="Precursor home"><span class="mark" aria-hidden="true">⬢</span>Precursor</a><nav aria-label="Documentation"><a href="/precursor/docs/foundations/">Foundations</a><a href="/precursor/docs/components/" aria-current="page">Components</a><a href="/precursor/docs/blocks/">Blocks</a><a href="/precursor/docs/nextjs/">Next.js</a></nav><a class="source-link" href="https://github.com/danieldelcore/precursor">GitHub <span aria-hidden="true">↗</span></a></header><main id="main"><header class="page-title"><div class="eyebrow">Components</div><h1>PaginationButton</h1><p>Changes a page through an application callback.</p></header><div class="reference"><aside class="reference-nav"><a href="/precursor/docs/components/">← All components</a><div class="package-name">@precursor/pagination</div><p class="notice">Preview package from the current source.</p><a href="#example">Example</a><a href="#props">Props</a><div class="related"><strong>Related parts</strong><a href="/precursor/docs/components/pagination/">Pagination</a><a href="/precursor/docs/components/pagination-item/">PaginationItem</a><a href="/precursor/docs/components/pagination-link/">PaginationLink</a></div></aside><article class="prose"><div class="code"><div class="code-toolbar"><span>tsx</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-tsx">import { PaginationButton } from &#x27;@precursor/pagination&#x27;;</code></pre></div><h2 id="example">Example</h2><div class="example" data-example="pagination" aria-label="PaginationButton preview" role="group"><style data-precedence="precursor-theme" data-href="precursor-theme-color-light-acid precursor-theme-spacing-comfortable precursor-theme-shape-rounded precursor-theme-typography-sans-serif">[data-precursor-color-light="acid"][data-precursor-color-mode="light"] {
+    --color-brand-bold: #5420aa;
+    --color-brand-bold-hovered: #42168d;
+    --color-brand-bold-pressed: #34116e;
+    --color-brand-soft: #6325b5;
+    --color-brand-ink: #fbffdb;
+    --color-surface: #eafe9b;
+    --color-surface-subtle: #d9f870;
+    --color-text: #222b0b;
+    --color-text-inverse: #fbffdb;
+    --color-text-heading: #162201;
+    --color-text-placeholder: #3f4d16;
+    --color-text-disabled: #4e5f20;
+    --color-neutral: #617728;
+    --color-neutral-light: #aec643;
+    --color-neutral-lighter: #dbf582;
+    --color-border: #adb93d;
+    --color-border-focused: #5420aa;
+    --color-border-control: #6b7b30;
+    --color-focus: #5420aa;
+    --color-link: #5420aa;
+    --color-indicator: #faffd2;
+    --color-feedback-info: #124972;
+    --color-feedback-info-surface: #c7e0e8;
+    --color-feedback-info-border: #528aa3;
+    --color-feedback-error: #911f2d;
+    --color-feedback-error-surface: #f9d1c0;
+    --color-feedback-error-border: #cc6362;
+    --color-feedback-warning: #6a4c08;
+    --color-feedback-warning-surface: #f4ec9b;
+    --color-feedback-warning-border: #a87d36;
+    --color-feedback-success: #165e3b;
+    --color-feedback-success-surface: #c3f4c6;
+    --color-feedback-success-border: #309462;
+    color-scheme: light;
+}
+@media (prefers-color-scheme: light) {
+  [data-precursor-color-light="acid"][data-precursor-color-mode="auto"] {
+    --color-brand-bold: #5420aa;
+    --color-brand-bold-hovered: #42168d;
+    --color-brand-bold-pressed: #34116e;
+    --color-brand-soft: #6325b5;
+    --color-brand-ink: #fbffdb;
+    --color-surface: #eafe9b;
+    --color-surface-subtle: #d9f870;
+    --color-text: #222b0b;
+    --color-text-inverse: #fbffdb;
+    --color-text-heading: #162201;
+    --color-text-placeholder: #3f4d16;
+    --color-text-disabled: #4e5f20;
+    --color-neutral: #617728;
+    --color-neutral-light: #aec643;
+    --color-neutral-lighter: #dbf582;
+    --color-border: #adb93d;
+    --color-border-focused: #5420aa;
+    --color-border-control: #6b7b30;
+    --color-focus: #5420aa;
+    --color-link: #5420aa;
+    --color-indicator: #faffd2;
+    --color-feedback-info: #124972;
+    --color-feedback-info-surface: #c7e0e8;
+    --color-feedback-info-border: #528aa3;
+    --color-feedback-error: #911f2d;
+    --color-feedback-error-surface: #f9d1c0;
+    --color-feedback-error-border: #cc6362;
+    --color-feedback-warning: #6a4c08;
+    --color-feedback-warning-surface: #f4ec9b;
+    --color-feedback-warning-border: #a87d36;
+    --color-feedback-success: #165e3b;
+    --color-feedback-success-surface: #c3f4c6;
+    --color-feedback-success-border: #309462;
+    color-scheme: light;
+  }
+}
+[data-precursor-spacing="comfortable"] {
+    --spacing-gap-xxs: 4px;
+    --spacing-gap-xs: 8px;
+    --spacing-gap-s: 16px;
+    --spacing-gap-m: 24px;
+    --spacing-gap-l: 32px;
+    --spacing-gap-xl: 64px;
+    --spacing-gap-xxl: 128px;
+    --spacing-gap-xxxl: 256px;
+    --spacing-inset: 16px;
+    --spacing-inset-xxs: 4px;
+    --spacing-inset-xs: 8px;
+    --spacing-inset-s: 16px;
+    --spacing-inset-m: 24px;
+    --spacing-inset-l: 32px;
+    --spacing-inset-squish: 8px 24px;
+    --spacing-inline: 8px;
+}
+[data-precursor-shape="rounded"] {
+    --shape-radius-s: 4px;
+    --shape-radius-m: 8px;
+    --shape-radius-l: 12px;
+    --shape-border-thin: 1px;
+    --shape-border-medium: 2px;
+    --shape-border-thick: 3px;
+}
+[data-precursor-typography="sans-serif"] {
+    --typography-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --typography-family-heading: system-ui, -apple-system, "Segoe UI", sans-serif;
+    --typography-family-code: ui-monospace, Menlo, Consolas, monospace;
+    --typography-weight: 400;
+    --typography-weight-heading: 700;
+    --typography-weight-label: 400;
+    --typography-size: 16px;
+    --typography-size-label: 12px;
+    --typography-size-small: 12px;
+    --typography-size-h1: 36px;
+    --typography-size-h2: 28px;
+    --typography-size-h3: 22px;
+    --typography-size-h4: 16px;
+    --typography-size-h5: 12px;
+    --typography-size-h6: 8px;
+    --typography-line-height: 24px;
+    --typography-line-height-label: 16px;
+    --typography-line-height-small: 16px;
+    --typography-line-height-h1: 48px;
+    --typography-line-height-h2: 40px;
+    --typography-line-height-h3: 32px;
+    --typography-line-height-h4: 24px;
+    --typography-line-height-h5: 16px;
+    --typography-line-height-h6: 8px;
+}
+</style><div class="tr-ec823a0590fca37a75cd" data-precursor-color-light="acid" data-precursor-color-dark="acid" data-precursor-color-mode="light" data-precursor-spacing="comfortable" data-precursor-shape="rounded" data-precursor-typography="sans-serif"><span hidden="" data-precursor-globals="true"></span><nav aria-label="Pagination"><ul class="tr-PaginationList-476e8ed298477514025f"><li><button class="tr-PaginationControl-7bf31af4d48b0932cc88" type="button" disabled="">Previous</button></li><li><button class="tr-PaginationControl-7bf31af4d48b0932cc88" type="button" aria-label="Page 1" aria-current="page">1</button></li><li><button class="tr-PaginationControl-7bf31af4d48b0932cc88" type="button" aria-label="Page 2">2</button></li><li><a class="tr-PaginationControl-7bf31af4d48b0932cc88" href="#example">Examples</a></li></ul></nav></div></div><button type="button" class="play" data-run="pagination" hidden="">Run interactive example <span aria-hidden="true">↗</span></button><div class="code"><div class="code-toolbar"><span>tsx</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-tsx">&#x27;use client&#x27;;
+import { useState } from &#x27;react&#x27;;
+import {
+    Pagination,
+    PaginationButton,
+    PaginationItem,
+    PaginationLink,
+} from &#x27;@precursor/pagination&#x27;;
+export default function Example() {
+    const [page, setPage] = useState(1);
+    return (
+        &lt;Pagination&gt;
+            &lt;PaginationItem&gt;
+                &lt;PaginationButton
+                    disabled={page === 1}
+                    onClick={() =&gt; setPage(1)}
+                &gt;
+                    Previous
+                &lt;/PaginationButton&gt;
+            &lt;/PaginationItem&gt;
+            &lt;PaginationItem&gt;
+                &lt;PaginationButton
+                    label=&quot;Page 1&quot;
+                    current={page === 1}
+                    onClick={() =&gt; setPage(1)}
+                &gt;
+                    1
+                &lt;/PaginationButton&gt;
+            &lt;/PaginationItem&gt;
+            &lt;PaginationItem&gt;
+                &lt;PaginationButton
+                    label=&quot;Page 2&quot;
+                    current={page === 2}
+                    onClick={() =&gt; setPage(2)}
+                &gt;
+                    2
+                &lt;/PaginationButton&gt;
+            &lt;/PaginationItem&gt;
+            &lt;PaginationItem&gt;
+                &lt;PaginationLink href=&quot;#example&quot;&gt;Examples&lt;/PaginationLink&gt;
+            &lt;/PaginationItem&gt;
+        &lt;/Pagination&gt;
+    );
+}
+</code></pre></div><h2 id="props">Props</h2><div class="table-scroll"><table><caption class="sr-only">PaginationButton props</caption><thead><tr><th scope="col">Prop</th><th scope="col">Type</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead><tbody><tr><th scope="row"><code>children</code><span class="required">Required</span></th><td><code>ReactNode</code></td><td>—</td><td>—</td></tr><tr><th scope="row"><code>label</code></th><td><code>string</code></td><td>—</td><td>—</td></tr><tr><th scope="row"><code>current</code></th><td><code>boolean</code></td><td>—</td><td>—</td></tr><tr><th scope="row"><code>onClick</code><span class="required">Required</span></th><td><code>() =&gt; void</code></td><td>—</td><td>—</td></tr><tr><th scope="row"><code>disabled</code></th><td><code>boolean</code></td><td>—</td><td>—</td></tr></tbody></table></div></article></div></main><footer class="site-footer"><a class="wordmark" href="/precursor/docs/"><span class="mark" aria-hidden="true">⬢</span>Precursor</a><div><a href="/precursor/">Storybook ↗</a><a href="https://github.com/danieldelcore/precursor">Source ↗</a></div></footer></body></html>

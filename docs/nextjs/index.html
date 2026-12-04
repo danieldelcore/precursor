@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="Configure Precursor and Trousers in a Next.js App Router project."/><meta name="theme-color" content="#d4f53e"/><link rel="canonical" href="https://danieldelcore.github.io/precursor/docs/nextjs/"/><title>Next.js — Precursor</title><link rel="icon" type="image/png" href="/precursor/docs/icon.png"/><link rel="stylesheet" href="/precursor/docs/assets/site.css"/><link rel="stylesheet" href="/precursor/docs/assets/components.css"/><script type="module" src="/precursor/docs/assets/site.js"></script></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="wordmark" href="/precursor/docs/" aria-label="Precursor home"><span class="mark" aria-hidden="true">⬢</span>Precursor</a><nav aria-label="Documentation"><a href="/precursor/docs/foundations/">Foundations</a><a href="/precursor/docs/components/">Components</a><a href="/precursor/docs/blocks/">Blocks</a><a href="/precursor/docs/nextjs/" aria-current="page">Next.js</a></nav><a class="source-link" href="https://github.com/danieldelcore/precursor">GitHub <span aria-hidden="true">↗</span></a></header><main id="main"><header class="page-title"><div class="eyebrow">Integration guide</div><h1>Next.js</h1><p>Set up a theme boundary, load the compiled CSS, and extract your own Trousers styles.</p></header><article class="prose"><h2>Install the packages you use</h2>
+<p>Precursor packages target React 19. In a Next.js App Router project, install the theme and the components you want.</p>
+<div class="code"><div class="code-toolbar"><span>sh</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-sh">npm install @precursor/theme @precursor/stack @precursor/heading @precursor/text @precursor/button @precursor/spinner
+</code></pre></div>
+<h2>Set up a client theme boundary</h2>
+<p>Keep the root layout as a Server Component. Put the provider in a small Client Component and pass the rest of the application through <code>children</code>.</p>
+<div class="code"><div class="code-toolbar"><span>tsx</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-tsx">// app/providers.tsx
+&#x27;use client&#x27;;
+
+import { Suspense, type ReactNode } from &#x27;react&#x27;;
+import { ThemeProvider } from &#x27;@precursor/theme&#x27;;
+
+export function Providers({ children }: { children: ReactNode }) {
+    return (
+        &lt;Suspense fallback={&lt;p&gt;Loading theme…&lt;/p&gt;}&gt;
+            &lt;ThemeProvider selection={{ colorMode: &#x27;auto&#x27; }}&gt;
+                {children}
+            &lt;/ThemeProvider&gt;
+        &lt;/Suspense&gt;
+    );
+}
+</code></pre></div>
+<div class="code"><div class="code-toolbar"><span>tsx</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-tsx">// app/layout.tsx
+import type { ReactNode } from &#x27;react&#x27;;
+import { Providers } from &#x27;./providers&#x27;;
+import &#x27;@precursor/theme/styles.css&#x27;;
+import &#x27;@precursor/stack/styles.css&#x27;;
+import &#x27;@precursor/heading/styles.css&#x27;;
+import &#x27;@precursor/text/styles.css&#x27;;
+import &#x27;@precursor/button/styles.css&#x27;;
+import &#x27;@precursor/spinner/styles.css&#x27;;
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+    return (
+        &lt;html lang=&quot;en&quot;&gt;
+            &lt;body&gt;
+                &lt;Providers&gt;{children}&lt;/Providers&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    );
+}
+</code></pre></div>
+<p>Import the stylesheet for each component that enters your server-rendered tree, including styled dependencies such as Button’s Spinner. Some client bundlers pick up the package’s browser CSS automatically. Explicit imports in the layout keep the CSS available to HTML that Next.js renders on the server.</p>
+<h2>Compose the page</h2>
+<p>Put event handlers, React state, and components that use client hooks inside a Client Component. The page can render it from the server and pass serializable props.</p>
+<div class="code"><div class="code-toolbar"><span>tsx</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-tsx">// app/intro.tsx
+&#x27;use client&#x27;;
+
+import Button from &#x27;@precursor/button&#x27;;
+import Heading from &#x27;@precursor/heading&#x27;;
+import Stack from &#x27;@precursor/stack&#x27;;
+import Text from &#x27;@precursor/text&#x27;;
+
+export function Intro() {
+    return (
+        &lt;Stack gap=&quot;s&quot;&gt;
+            &lt;Heading as=&quot;h1&quot;&gt;Design foundations&lt;/Heading&gt;
+            &lt;Text&gt;Start with a theme and a few primitives.&lt;/Text&gt;
+            &lt;Button primary onClick={() =&gt; window.print()}&gt;
+                Print this page
+            &lt;/Button&gt;
+        &lt;/Stack&gt;
+    );
+}
+</code></pre></div>
+<div class="code"><div class="code-toolbar"><span>tsx</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-tsx">// app/page.tsx
+import { Intro } from &#x27;./intro&#x27;;
+
+export default function Page() {
+    return &lt;Intro /&gt;;
+}
+</code></pre></div>
+<h2>Extract your own Trousers styles</h2>
+<p>Precursor ships compiled styles. For application-owned Trousers styles, use the Trousers esbuild plugin in a separate step before Next.js runs. Keep the styles in a dedicated module and let Next.js consume the generated JavaScript and CSS.</p>
+<div class="code"><div class="code-toolbar"><span>sh</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-sh">npm install trousers
+npm install -D esbuild @trousers/esbuild
+</code></pre></div>
+<div class="code"><div class="code-toolbar"><span>js</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-js">// app/styles/callout.styles.js
+import { css } from &#x27;trousers&#x27;;
+
+export const callout = css(&#x27;Callout&#x27;, {
+    backgroundColor: &#x27;var(--color-surface-subtle)&#x27;,
+    padding: &#x27;var(--spacing-inset-m)&#x27;,
+    borderRadius: &#x27;var(--shape-radius-m)&#x27;,
+});
+</code></pre></div>
+<div class="code"><div class="code-toolbar"><span>js</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-js">// scripts/extract-styles.mjs
+import { build } from &#x27;esbuild&#x27;;
+import trousers from &#x27;@trousers/esbuild&#x27;;
+
+await build({
+    entryPoints: [&#x27;app/styles/callout.styles.js&#x27;],
+    bundle: true,
+    packages: &#x27;external&#x27;,
+    format: &#x27;esm&#x27;,
+    outdir: &#x27;app/generated&#x27;,
+    outExtension: { &#x27;.js&#x27;: &#x27;.mjs&#x27; },
+    plugins: [trousers()],
+});
+</code></pre></div>
+<p>Run <code>node scripts/extract-styles.mjs</code> before both <code>next dev</code> and <code>next build</code>. Rerun it after editing the source style module, or use esbuild’s watch API during development. Ignore <code>app/generated/</code> in Git.</p>
+<div class="code"><div class="code-toolbar"><span>tsx</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-tsx">// app/callout.tsx
+import type { ReactNode } from &#x27;react&#x27;;
+import { classnames } from &#x27;trousers&#x27;;
+import { callout } from &#x27;./generated/callout.styles.mjs&#x27;;
+import &#x27;./generated/callout.styles.css&#x27;;
+
+export function Callout({ children }: { children: ReactNode }) {
+    return &lt;aside className={classnames(callout)}&gt;{children}&lt;/aside&gt;;
+}
+</code></pre></div>
+<p>Use static Trousers style definitions and named modifiers. CSS custom properties connect them to the active Precursor theme.</p>
+<h2>Further reading</h2>
+<ul>
+<li><a href="https://nextjs.org/docs/app/getting-started/css">CSS in the Next.js App Router</a></li>
+<li><a href="https://nextjs.org/docs/app/getting-started/server-and-client-components">Server and Client Components</a></li>
+<li><a href="https://github.com/danieldelcore/trousers">Trousers compiler and esbuild setup</a></li>
+</ul></article></main><footer class="site-footer"><a class="wordmark" href="/precursor/docs/"><span class="mark" aria-hidden="true">⬢</span>Precursor</a><div><a href="/precursor/">Storybook ↗</a><a href="https://github.com/danieldelcore/precursor">Source ↗</a></div></footer></body></html>
