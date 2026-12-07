@@ -1,0 +1,1 @@
+import{a as s,b as i}from"./chunk-UHF4WQYR.js";import{b as n}from"./chunk-LLY57AKV.js";var a=n(i(),1),c={classes:["tr-3de3c80573c77c066849"],modifiers:[]},f=({children:e,as:t="span",gap:r="s",justify:l="flex-start"})=>(0,a.jsx)(t,{className:s(c),style:{gap:"var(--spacing-gap-"+r+")",justifyContent:l},children:e}),o=f;export{o as a};

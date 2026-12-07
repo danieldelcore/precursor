@@ -42,6 +42,18 @@
         const summary = picker.querySelector('summary');
         const buttons = picker.querySelectorAll('[data-preset]');
         const selects = picker.querySelectorAll('[data-slot]');
+        const choices = document.querySelectorAll('[data-theme-choice]');
+        const tokenValues = document.querySelectorAll('[data-token-value]');
+
+        function syncTokens() {
+            if (!tokenValues.length) return;
+            const style = getComputedStyle(root);
+            for (const value of tokenValues) {
+                value.textContent = style
+                    .getPropertyValue(value.dataset.tokenValue)
+                    .trim();
+            }
+        }
 
         function syncControls() {
             const preset = applyTheme();
@@ -55,6 +67,16 @@
             for (const select of selects) {
                 select.value = selection[select.dataset.slot];
             }
+            for (const choice of choices) {
+                choice.setAttribute(
+                    'aria-pressed',
+                    String(
+                        selection[choice.dataset.themeSlot] ===
+                            choice.dataset.themeChoice,
+                    ),
+                );
+            }
+            syncTokens();
             status.textContent =
                 'Active theme: ' +
                 current.textContent +
@@ -78,12 +100,29 @@
                 const preset = config.presets.find(
                     ({ id }) => id === button.dataset.preset,
                 );
-                update(preset.slots);
+                update({
+                    colorMode: preset.colorMode ?? selection.colorMode,
+                    ...preset.slots,
+                });
             });
         }
         for (const select of selects) {
             select.addEventListener('change', () =>
                 update({ [select.dataset.slot]: select.value }),
+            );
+        }
+        for (const choice of choices) {
+            choice.disabled = false;
+            choice.addEventListener('click', () =>
+                update({
+                    [choice.dataset.themeSlot]: choice.dataset.themeChoice,
+                }),
+            );
+        }
+        if (tokenValues.length) {
+            matchMedia('(prefers-color-scheme: dark)').addEventListener(
+                'change',
+                syncTokens,
             );
         }
         picker.addEventListener('keydown', (event) => {
