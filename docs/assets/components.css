@@ -143,7 +143,7 @@
 /*# sourceMappingURL=index.css.map */
 
 /* trousers-css:packages/components/button/Button.tsx */
-.tr-Button-560afd50f01911835f3d {
+.tr-Button-2306c869ed12ab3fbbfd {
   display: inline-block;
   position: relative;
   min-height: 30px;
@@ -155,57 +155,59 @@
   text-decoration: none;
   white-space: nowrap;
   background-color: var(--color-neutral-lighter);
-  border-radius: var(--shape-radius-l);
+  border-radius: var(--shape-radius-m);
   padding: var(--spacing-inset-squish);
   cursor: pointer;
   user-select: none;
-  border: none;
+  border: var(--shape-border-thin, 1px) solid var(--color-border-control, currentColor);
+  border-color: color-mix(in srgb, var(--color-border-control) 50%, var(--color-text));
   outline: none;
   transition: background-color 200ms;
 }
-.tr-Button-560afd50f01911835f3d > * {
+.tr-Button-2306c869ed12ab3fbbfd > * {
   pointer-events: none;
 }
-.tr-Button-560afd50f01911835f3d:focus {
+.tr-Button-2306c869ed12ab3fbbfd:focus {
   box-shadow: var(--color-neutral) 0px 0px 2px 1px;
   outline: 0;
 }
-.tr-Button-560afd50f01911835f3d:hover {
+.tr-Button-2306c869ed12ab3fbbfd:hover {
   background-color: var(--color-neutral-light);
 }
-.tr-Button-560afd50f01911835f3d:active {
+.tr-Button-2306c869ed12ab3fbbfd:active {
   background-color: var(--color-neutral);
 }
-.tr-Button-560afd50f01911835f3d-1 {
+.tr-Button-2306c869ed12ab3fbbfd-1 {
+  border-color: transparent;
   color: var(--color-text-inverse);
   background-color: var(--color-brand-bold);
 }
-.tr-Button-560afd50f01911835f3d-1:focus {
+.tr-Button-2306c869ed12ab3fbbfd-1:focus {
   box-shadow: var(--color-brand-bold) 0px 0px 2px 1px;
   outline: 0;
 }
-.tr-Button-560afd50f01911835f3d-1:hover {
+.tr-Button-2306c869ed12ab3fbbfd-1:hover {
   background-color: var(--color-brand-bold-hovered);
 }
-.tr-Button-560afd50f01911835f3d-1:active {
+.tr-Button-2306c869ed12ab3fbbfd-1:active {
   background-color: var(--color-brand-bold-pressed);
 }
-.tr-Button-560afd50f01911835f3d-2 {
+.tr-Button-2306c869ed12ab3fbbfd-2 {
   min-height: 24px;
   font-size: var(--typography-size-small);
   padding: var(--spacing-inset-xxs) var(--spacing-inset-s);
 }
-.tr-Button-560afd50f01911835f3d-3 {
+.tr-Button-2306c869ed12ab3fbbfd-3 {
   min-height: 44px;
   font-size: var(--typography-size);
   padding: var(--spacing-inset-s) var(--spacing-inset-l);
 }
-.tr-Button-560afd50f01911835f3d-4 {
+.tr-Button-2306c869ed12ab3fbbfd-4 {
   color: var(--color-text-disabled);
   background-color: var(--color-neutral-lighter);
   cursor: not-allowed;
 }
-.tr-Button-560afd50f01911835f3d-4:hover {
+.tr-Button-2306c869ed12ab3fbbfd-4:hover {
   background-color: var(--color-neutral-lighter);
 }
 .tr-96e0d016f3e9c12029e6 {
