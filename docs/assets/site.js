@@ -33,21 +33,16 @@ if (filter) {
     });
 }
 
-for (const button of document.querySelectorAll('[data-run]')) {
-    button.hidden = false;
-    button.addEventListener('click', async () => {
-        const id = button.dataset.run;
-        const preview = button.previousElementSibling;
-        button.disabled = true;
-        button.textContent = 'Loading…';
-        try {
-            const { run } = await import('./playground.js');
-            await run(id, preview);
-            button.textContent = 'Interactive preview ready';
-        } catch (error) {
-            console.error(error);
-            button.disabled = false;
-            button.textContent = 'Retry interactive preview';
-        }
-    });
+const previews = document.querySelectorAll('[data-example]');
+if (previews.length) {
+    try {
+        const { run } = await import('./playground.js');
+        await Promise.all(
+            Array.from(previews, (preview) =>
+                run(preview.dataset.example, preview),
+            ),
+        );
+    } catch (error) {
+        console.error('Could not start an interactive example.', error);
+    }
 }

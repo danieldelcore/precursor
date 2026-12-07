@@ -412,10 +412,24 @@
 /*# sourceMappingURL=index.css.map */
 
 /* trousers-css:packages/components/collapsible/index.ts */
-.tr-Collapsible-15981e44040a06e51559 {
+.tr-Collapsible-b2325007c9d90ae38f95 {
   border: var(--shape-border-thin) solid var(--color-border);
   border-radius: var(--shape-radius-m);
   background-color: var(--color-surface);
+}
+.tr-Collapsible-b2325007c9d90ae38f95-1 {
+  border: 0;
+  background-color: transparent;
+}
+.tr-Collapsible-b2325007c9d90ae38f95-1 > summary {
+  border-radius: var(--shape-radius-s);
+  color: inherit;
+  font-weight: inherit;
+  padding: var(--spacing-inset-xxs) var(--spacing-inset-xs);
+}
+.tr-Collapsible-b2325007c9d90ae38f95-1 > div {
+  padding: var(--spacing-inset-xxs) var(--spacing-inset-xs);
+  padding-inline-start: var(--spacing-inset-m);
 }
 .tr-CollapsibleTrigger-ff41f118ebfa6c21cebf {
   color: var(--color-text-heading);

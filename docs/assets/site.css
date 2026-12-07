@@ -348,8 +348,7 @@ h3 {
     flex-wrap: wrap;
     gap: 0.75rem 1.5rem;
 }
-.action,
-.play {
+.action {
     display: inline-flex;
     width: fit-content;
     gap: 0.5rem;
@@ -367,8 +366,7 @@ h3 {
     color: var(--hero-bg);
     border-color: var(--hero-ink);
 }
-.action:hover,
-.play:hover {
+.action:hover {
     text-decoration: underline;
     text-underline-offset: 0.25em;
 }
@@ -640,9 +638,6 @@ main > .prose {
 }
 .example [data-precursor-typography] {
     overflow-wrap: anywhere;
-}
-.play {
-    margin-block-start: 0.5rem;
 }
 .code {
     margin-block: 1rem 0;
