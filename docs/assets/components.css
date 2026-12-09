@@ -1126,12 +1126,15 @@
   gap: var(--spacing-gap-xxs);
   min-inline-size: 0;
 }
-.tr-FieldNote-1c0a5073b48415973f7f {
+.tr-FieldNote-60b9329f60b2e51d4aa1 {
   color: var(--color-text-placeholder);
   font-size: var(--typography-size-small);
   margin: 0;
 }
-.tr-FieldNote-1c0a5073b48415973f7f-1 {
+.tr-FieldNote-60b9329f60b2e51d4aa1:is(ul) {
+  padding-inline-start: 1.25em;
+}
+.tr-FieldNote-60b9329f60b2e51d4aa1-1 {
   color: var(--color-feedback-error);
 }
 /*# sourceMappingURL=index.css.map */

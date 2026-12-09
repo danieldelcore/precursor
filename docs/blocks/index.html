@@ -113,6 +113,124 @@ export default function SettingsPanel() {
         &lt;/Panel&gt;
     );
 }
+</code></pre></div></section><section class="block" id="form-validation"><header><h2>Form validation</h2><p>Use Zod to validate a project form and pass its field messages to Precursor. Submit empty fields to see the errors, then correct them and submit again.</p></header><div class="block-parts"><a href="/precursor/docs/components/button/">Button</a><a href="/precursor/docs/components/field/">Field</a><a href="/precursor/docs/components/field-description/">FieldDescription</a><a href="/precursor/docs/components/field-error/">FieldError</a><a href="/precursor/docs/components/input/">Input</a><a href="/precursor/docs/components/label/">Label</a><a href="/precursor/docs/components/stack/">Stack</a></div><p class="notice">Uses source preview packages: @precursor/field.</p><div class="example" data-example="field" aria-label="Form validation preview" role="group"><form noValidate="" action="javascript:throw new Error(&#x27;React form unexpectedly submitted.&#x27;)"><div class="tr-f14c0a8ae1a6520e205d" style="gap:var(--spacing-gap-s)"><div class="tr-Field-eb43b70afb4ce12a5093"><label class="tr-c7c4d60ca788d66f4679" for="_docs-field-R_0_-project">Project name</label><input class="tr-Input-73c8dca27c48c401fd14 " aria-describedby="_docs-field-R_0_-project-hint" id="_docs-field-R_0_-project" required="" type="text" name="project" value=""/><p id="_docs-field-R_0_-project-hint" class="tr-FieldNote-60b9329f60b2e51d4aa1">Use a name your team will recognize.</p></div><div class="tr-Field-eb43b70afb4ce12a5093"><label class="tr-c7c4d60ca788d66f4679" for="_docs-field-R_0_-email">Contact email</label><input class="tr-Input-73c8dca27c48c401fd14 " aria-describedby="_docs-field-R_0_-email-hint" id="_docs-field-R_0_-email" required="" type="email" name="email" value=""/><p id="_docs-field-R_0_-email-hint" class="tr-FieldNote-60b9329f60b2e51d4aa1">Use a work address, such as team@example.com.</p></div><div><button class="tr-Button-2306c869ed12ab3fbbfd tr-Button-2306c869ed12ab3fbbfd-1" type="submit">Save project</button></div><output></output></div></form><script>addEventListener("submit",function(a){if(!a.defaultPrevented){var b=a.target,d=a.submitter,c=b.action,e=d;if(d){var f=d.getAttribute("formAction");null!=f&&(c=f,e=null)}"javascript:throw new Error('React form unexpectedly submitted.')"===c&&(a.preventDefault(),a=new FormData(b,e),c=b.ownerDocument||b,(c.$$reactFormReplay=c.$$reactFormReplay||[]).push(b,d,a))}});</script></div><div class="code"><div class="code-toolbar"><span>tsx</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-tsx">&#x27;use client&#x27;;
+
+import { useEffect, useId, useRef, useState } from &#x27;react&#x27;;
+import * as z from &#x27;zod&#x27;;
+import Button from &#x27;@precursor/button&#x27;;
+import { Field, FieldDescription, FieldError } from &#x27;@precursor/field&#x27;;
+import Input from &#x27;@precursor/input&#x27;;
+import Label from &#x27;@precursor/label&#x27;;
+import Stack from &#x27;@precursor/stack&#x27;;
+
+const schema = z.object({
+    project: z.string().trim().min(3, &#x27;Enter at least 3 characters.&#x27;),
+    email: z.email({ error: &#x27;Enter a valid email address.&#x27; }),
+});
+
+const fields = [
+    {
+        name: &#x27;project&#x27;,
+        label: &#x27;Project name&#x27;,
+        type: &#x27;text&#x27;,
+        hint: &#x27;Use a name your team will recognize.&#x27;,
+    },
+    {
+        name: &#x27;email&#x27;,
+        label: &#x27;Contact email&#x27;,
+        type: &#x27;email&#x27;,
+        hint: &#x27;Use a work address, such as team@example.com.&#x27;,
+    },
+] as const;
+
+type FieldName = (typeof fields)[number][&#x27;name&#x27;];
+
+export default function Example() {
+    const form = useRef&lt;HTMLFormElement&gt;(null);
+    const prefix = useId();
+    const [values, setValues] = useState({ project: &#x27;&#x27;, email: &#x27;&#x27; });
+    const [showErrors, setShowErrors] = useState(false);
+    const [saved, setSaved] = useState(false);
+    const [focusRequest, setFocusRequest] = useState&lt;{ name: FieldName }&gt;();
+
+    const validation = showErrors ? schema.safeParse(values) : null;
+    const errors =
+        validation?.success === false
+            ? z.flattenError(validation.error).fieldErrors
+            : {};
+
+    useEffect(() =&gt; {
+        if (!focusRequest) return;
+        const control = form.current?.elements.namedItem(focusRequest.name);
+        if (control instanceof HTMLElement) control.focus();
+    }, [focusRequest]);
+
+    function submit(data: FormData) {
+        const result = schema.safeParse(Object.fromEntries(data));
+        setShowErrors(!result.success);
+        setSaved(result.success);
+        if (result.success) {
+            // Use result.data to submit to your application.
+            return;
+        }
+        const { fieldErrors } = z.flattenError(result.error);
+        const firstInvalid = fields.find(
+            ({ name }) =&gt; fieldErrors[name]?.length,
+        );
+        if (firstInvalid) setFocusRequest({ name: firstInvalid.name });
+    }
+
+    return (
+        &lt;form ref={form} action={submit} noValidate&gt;
+            &lt;Stack gap=&quot;s&quot;&gt;
+                {fields.map(({ name, label, type, hint }) =&gt; {
+                    const id = prefix + &#x27;-&#x27; + name;
+                    const invalid = Boolean(errors[name]?.length);
+                    return (
+                        &lt;Field key={name}&gt;
+                            &lt;Label htmlFor={id}&gt;{label}&lt;/Label&gt;
+                            &lt;Input
+                                id={id}
+                                name={name}
+                                type={type}
+                                required
+                                value={values[name]}
+                                onChange={(event) =&gt; {
+                                    const value = event.currentTarget.value;
+                                    setValues((previous) =&gt; ({
+                                        ...previous,
+                                        [name]: value,
+                                    }));
+                                    setSaved(false);
+                                }}
+                                state={invalid ? &#x27;error&#x27; : undefined}
+                                aria-invalid={invalid || undefined}
+                                aria-describedby={
+                                    invalid
+                                        ? id + &#x27;-hint &#x27; + id + &#x27;-error&#x27;
+                                        : id + &#x27;-hint&#x27;
+                                }
+                            /&gt;
+                            &lt;FieldDescription id={id + &#x27;-hint&#x27;}&gt;
+                                {hint}
+                            &lt;/FieldDescription&gt;
+                            &lt;FieldError
+                                id={id + &#x27;-error&#x27;}
+                                messages={errors[name]}
+                            /&gt;
+                        &lt;/Field&gt;
+                    );
+                })}
+                &lt;div&gt;
+                    &lt;Button type=&quot;submit&quot; primary&gt;
+                        Save project
+                    &lt;/Button&gt;
+                &lt;/div&gt;
+                &lt;output&gt;{saved ? &#x27;Project saved in this preview.&#x27; : &#x27;&#x27;}&lt;/output&gt;
+            &lt;/Stack&gt;
+        &lt;/form&gt;
+    );
+}
 </code></pre></div></section><section class="block" id="release-review"><header><h2>Release review</h2><p>Summarize progress and slot a status into a release header.</p></header><div class="block-parts"><a href="/precursor/docs/components/heading/">Heading</a><a href="/precursor/docs/components/inline/">Inline</a><a href="/precursor/docs/components/lozenge/">Lozenge</a><a href="/precursor/docs/components/panel/">Panel</a><a href="/precursor/docs/components/progress/">Progress</a><a href="/precursor/docs/components/stack/">Stack</a><a href="/precursor/docs/components/text/">Text</a></div><p class="notice">Uses source preview packages: @precursor/progress.</p><div class="example" aria-label="Release review preview" role="group"><div class="tr-Panel-1c37b6cefeaaf5e77818"><div class="tr-f14c0a8ae1a6520e205d" style="gap:var(--spacing-gap-s)"><div class="tr-3de3c80573c77c066849" style="gap:var(--spacing-gap-xs);justify-content:flex-start"><h2 class="tr-heading-7171f14b1ed08f87a17b tr-heading-7171f14b1ed08f87a17b-3">Release review</h2><span style="align-self:center"><span class="tr-Lozenge-4d7c59e18cc55665e458 tr-Lozenge-4d7c59e18cc55665e458-2">In progress</span></span></div><p class="tr-a1198ea18cbeeab27c26 tr-a1198ea18cbeeab27c26-1">Two of three checks passed.</p><div class="tr-Progress-a6f6ebab6073d62736e8" style="--progress-value:66.66666666666666%"><progress class="tr-NativeProgress-1d4f6596c5abb2451320" aria-label="Release checks" value="2" max="3"></progress></div></div></div></div><div class="code"><div class="code-toolbar"><span>tsx</span><button type="button" data-copy="" hidden="">Copy</button></div><pre><code class="language-tsx">import Heading from &#x27;@precursor/heading&#x27;;
 import Inline from &#x27;@precursor/inline&#x27;;
 import Lozenge from &#x27;@precursor/lozenge&#x27;;

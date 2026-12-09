@@ -1,0 +1,1 @@
+import{a,b as c}from"./chunk-YAJFG74N.js";import{c as l}from"./chunk-YHMFXTHT.js";var e=l(c(),1),t={classes:["tr-Panel-1c37b6cefeaaf5e77818"],modifiers:[]},m=s=>{let r=a(t);return(0,e.jsx)("div",{className:r,children:s.children})},f=m;export{f as a};
