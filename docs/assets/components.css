@@ -248,24 +248,16 @@
 }
 
 /* trousers-css:packages/components/chat/ChatMessage.tsx */
-.tr-ChatMessage-5b5e1068d08954cc1c35 {
+.tr-ChatMessage-a949af58ea13066ba0f5 {
   display: grid;
   justify-items: start;
   min-inline-size: 0;
   gap: var(--spacing-gap-xxs);
-  --chat-tail-size:0.625rem;
-  --chat-tail-outset:calc(1px - var(--chat-tail-size));
-  --chat-tail-start:var(--chat-tail-outset);
-  --chat-tail-end:auto;
-  --chat-tail-direction:1;
   --chat-bubble-corner-start:0;
   --chat-bubble-corner-end:1;
 }
-.tr-ChatMessage-5b5e1068d08954cc1c35-1 {
+.tr-ChatMessage-a949af58ea13066ba0f5-1 {
   justify-items: end;
-  --chat-tail-start:auto;
-  --chat-tail-end:var(--chat-tail-outset);
-  --chat-tail-direction:-1;
   --chat-bubble-corner-start:1;
   --chat-bubble-corner-end:0;
 }
@@ -274,16 +266,13 @@
   font-size: var(--typography-size-small);
   font-weight: var(--typography-weight-heading);
 }
-.tr-ChatBubble-b6cbeec7d85c6a4edbf2 {
-  --chat-bubble-radius:calc(0.625rem + var(--shape-radius-l, 0px));
-  --chat-bubble-tail-size:var(--chat-tail-size, 0.625rem);
+.tr-ChatBubble-44604fbd329c4bcd2649 {
+  --chat-bubble-radius:max(4px, var(--shape-radius-m, 0px));
   display: grid;
   gap: var(--spacing-gap-xs);
   box-sizing: border-box;
-  position: relative;
   min-inline-size: 0;
-  max-inline-size: min(calc(100% - 2 * var(--chat-bubble-tail-size)), 65ch);
-  margin-inline: var(--chat-bubble-tail-size);
+  max-inline-size: min(100%, 65ch);
   padding: var(--spacing-inset-xs) var(--spacing-inset-s);
   overflow-wrap: anywhere;
   border-radius: var(--chat-bubble-radius);
@@ -291,23 +280,7 @@
   border-end-end-radius: calc(var(--chat-bubble-radius) * var(--chat-bubble-corner-end, 1));
   background-color: var(--color-surface-subtle);
 }
-.tr-ChatBubble-b6cbeec7d85c6a4edbf2::after {
-  content: "";
-  position: absolute;
-  inset-block-end: 0;
-  inset-inline-start: var(--chat-tail-start, calc(1px - var(--chat-bubble-tail-size)));
-  inset-inline-end: var(--chat-tail-end, auto);
-  inline-size: var(--chat-bubble-tail-size);
-  block-size: var(--chat-bubble-tail-size);
-  background-color: inherit;
-  clip-path: polygon(100% 0, 100% 100%, 0 100%);
-  transform: scaleX(var(--chat-tail-direction, 1));
-  pointer-events: none;
-}
-.tr-ChatBubble-b6cbeec7d85c6a4edbf2:dir(rtl)::after {
-  transform: scaleX(calc(-1 * var(--chat-tail-direction, 1)));
-}
-.tr-ChatBubble-b6cbeec7d85c6a4edbf2-1 {
+.tr-ChatBubble-44604fbd329c4bcd2649-1 {
   background-color: var(--color-brand-soft);
   color: var(--color-brand-ink);
 }
