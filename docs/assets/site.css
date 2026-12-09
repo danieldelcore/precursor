@@ -524,7 +524,6 @@ main > .prose {
     max-block-size: calc(100dvh - 2rem);
     overflow-y: auto;
     padding: var(--spacing-inset-s) var(--spacing-inset-xs);
-    border: 1px solid var(--line);
 }
 .theme-sidebar fieldset {
     min-inline-size: 0;
