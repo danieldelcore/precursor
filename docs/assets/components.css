@@ -313,18 +313,22 @@
   inset-block-end: calc(-1 * var(--spacing-gap-xxs) - 0.15em);
   border-inline-start: var(--shape-border-thin) solid var(--color-border-control);
 }
-.tr-ChatTraceIcon-532605a83717d999aaf7 {
+.tr-ChatTraceIcon-1acabaf0fcb5f72ebc0f {
   position: absolute;
   inset-inline-start: 0;
   inset-block-start: 0.15em;
   inline-size: 1em;
   block-size: 1em;
-  color: var(--color-focus);
+  display: grid;
+  place-items: center;
+  color: var(--color-text-placeholder);
+  color: oklch(from var(--color-text-placeholder) l 0 0);
 }
-.tr-ChatTraceIcon-532605a83717d999aaf7-1 {
-  color: var(--color-feedback-success);
+.tr-ChatTraceIcon-1acabaf0fcb5f72ebc0f > svg {
+  inline-size: 100%;
+  block-size: 100%;
 }
-.tr-ChatTraceIcon-532605a83717d999aaf7-2 {
+.tr-ChatTraceIcon-1acabaf0fcb5f72ebc0f-1 {
   color: var(--color-feedback-error);
 }
 .tr-ChatTraceRow-d3bc0cb0afda39723ebf {
