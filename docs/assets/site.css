@@ -278,11 +278,13 @@ h3 {
     line-height: 1.25;
     color: var(--muted);
 }
-.theme-menu label {
+.theme-menu label,
+.theme-sidebar label {
     display: grid;
     gap: 0.2rem;
 }
-.theme-menu select {
+.theme-menu select,
+.theme-sidebar select {
     min-inline-size: 0;
     padding: 0.35rem;
     background: var(--paper);
@@ -507,41 +509,48 @@ main > .prose {
     scroll-margin-top: 1rem;
 }
 
-.theme-matrix {
+.theme-explorer {
     display: grid;
-    gap: var(--spacing-gap-s);
-    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    grid-template-columns: clamp(15rem, 21vw, 19rem) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    max-inline-size: 100rem;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 4vw, 3rem) var(--edge);
 }
-.theme-matrix fieldset {
-    margin: 0;
+.theme-sidebar {
+    position: sticky;
+    inset-block-start: 1rem;
+    max-block-size: calc(100dvh - 2rem);
+    overflow-y: auto;
+    padding: var(--spacing-inset-s) var(--spacing-inset-xs);
+    border: 1px solid var(--line);
+}
+.theme-sidebar fieldset {
     min-inline-size: 0;
-    padding: var(--spacing-inset-s);
-    border: 1px solid var(--line);
+    margin: 0;
+    padding: 0;
+    border: 0;
 }
-.theme-matrix legend {
-    padding-inline: var(--spacing-inset-xs);
-    font-weight: 700;
+.theme-sidebar h2 {
+    font-size: 1.25rem;
 }
-.theme-matrix fieldset > div {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--spacing-gap-xs);
+.theme-sidebar h3 {
+    margin-block: var(--spacing-gap-s) var(--spacing-gap-xxs);
+    font: 700 0.8rem/1.4 var(--mono);
 }
-.theme-matrix button {
-    border: 1px solid var(--line);
-    border-radius: var(--shape-radius-s);
-    background: var(--paper);
-    color: var(--ink);
-    padding: var(--spacing-inset-squish);
-    font: 0.85rem/1.4 var(--mono);
+.theme-reference {
+    max-width: none;
 }
-.theme-matrix button:hover {
-    background: var(--surface-alt);
-}
-.theme-matrix button[aria-pressed='true'] {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper);
+@media (max-width: 64rem) {
+    .theme-explorer {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .theme-sidebar {
+        position: static;
+        max-block-size: none;
+        overflow: visible;
+    }
 }
 .token-section {
     margin-block: var(--spacing-gap-l);

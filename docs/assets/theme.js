@@ -38,11 +38,11 @@
     document.addEventListener('DOMContentLoaded', () => {
         const picker = document.querySelector('[data-theme-picker]');
         const current = picker.querySelector('[data-current-theme]');
-        const status = picker.querySelector('[data-theme-status]');
+        const sidebar = document.querySelector('[data-theme-sidebar]');
+        const status = (sidebar ?? picker).querySelector('[data-theme-status]');
         const summary = picker.querySelector('summary');
-        const buttons = picker.querySelectorAll('[data-preset]');
-        const selects = picker.querySelectorAll('[data-slot]');
-        const choices = document.querySelectorAll('[data-theme-choice]');
+        const buttons = document.querySelectorAll('[data-preset]');
+        const selects = document.querySelectorAll('[data-slot]');
         const tokenValues = document.querySelectorAll('[data-token-value]');
 
         function syncTokens() {
@@ -66,15 +66,6 @@
             }
             for (const select of selects) {
                 select.value = selection[select.dataset.slot];
-            }
-            for (const choice of choices) {
-                choice.setAttribute(
-                    'aria-pressed',
-                    String(
-                        selection[choice.dataset.themeSlot] ===
-                            choice.dataset.themeChoice,
-                    ),
-                );
             }
             syncTokens();
             status.textContent =
@@ -111,14 +102,6 @@
                 update({ [select.dataset.slot]: select.value }),
             );
         }
-        for (const choice of choices) {
-            choice.disabled = false;
-            choice.addEventListener('click', () =>
-                update({
-                    [choice.dataset.themeSlot]: choice.dataset.themeChoice,
-                }),
-            );
-        }
         if (tokenValues.length) {
             matchMedia('(prefers-color-scheme: dark)').addEventListener(
                 'change',
@@ -136,5 +119,6 @@
         });
         syncControls();
         picker.hidden = false;
+        if (sidebar) sidebar.disabled = false;
     });
 }
