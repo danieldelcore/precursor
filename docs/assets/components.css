@@ -300,23 +300,26 @@
   padding: 0;
   margin: 0;
 }
-.tr-ChatTraceStep-ed0d903c406d0c8de525 {
+.tr-ChatTraceStep-b860c7ea02624265e14f {
+  font-size: var(--typography-size-small);
+  line-height: var(--typography-line-height-small);
+  --chat-trace-icon-offset:calc((1lh - 1em) / 2);
   position: relative;
   padding-inline-start: 1.5em;
   min-inline-size: 0;
 }
-.tr-ChatTraceStep-ed0d903c406d0c8de525:not(:last-child)::before {
+.tr-ChatTraceStep-b860c7ea02624265e14f:not(:last-child)::before {
   content: "";
   position: absolute;
   inset-inline-start: calc(0.5em - var(--shape-border-thin) / 2);
-  inset-block-start: 1.15em;
-  inset-block-end: calc(-1 * var(--spacing-gap-xxs) - 0.15em);
+  inset-block-start: calc(var(--chat-trace-icon-offset) + 1em);
+  inset-block-end: calc(-1 * (var(--spacing-gap-xxs) + var(--chat-trace-icon-offset)));
   border-inline-start: var(--shape-border-thin) solid var(--color-border-control);
 }
-.tr-ChatTraceIcon-1acabaf0fcb5f72ebc0f {
+.tr-ChatTraceIcon-1dca79254ce0551ed0c4 {
   position: absolute;
   inset-inline-start: 0;
-  inset-block-start: 0.15em;
+  inset-block-start: var(--chat-trace-icon-offset);
   inline-size: 1em;
   block-size: 1em;
   display: grid;
@@ -324,19 +327,19 @@
   color: var(--color-text-placeholder);
   color: oklch(from var(--color-text-placeholder) l 0 0);
 }
-.tr-ChatTraceIcon-1acabaf0fcb5f72ebc0f > svg {
+.tr-ChatTraceIcon-1dca79254ce0551ed0c4 > svg {
   inline-size: 100%;
   block-size: 100%;
 }
-.tr-ChatTraceIcon-1acabaf0fcb5f72ebc0f-1 {
+.tr-ChatTraceIcon-1dca79254ce0551ed0c4-1 {
   color: var(--color-feedback-error);
 }
-.tr-ChatTraceRow-d3bc0cb0afda39723ebf {
+.tr-ChatTraceRow-1865e19a438488c99794 {
   display: inline-flex;
+  vertical-align: top;
   align-items: baseline;
   flex-wrap: wrap;
   gap: 0 var(--spacing-inline);
-  font-size: var(--typography-size-small);
   overflow-wrap: anywhere;
 }
 .tr-ChatTraceDisclosure-d98a115b0e86f5edcd77 > summary {
@@ -365,9 +368,8 @@
 .tr-ChatTraceDisclosure-d98a115b0e86f5edcd77[open] > summary::after {
   transform: rotate(225deg);
 }
-.tr-ChatTraceDetail-89586459f9ce9ea80661 {
+.tr-ChatTraceDetail-f179b94504bec7679661 {
   padding-block: var(--spacing-inset-xxs);
-  font-size: var(--typography-size-small);
 }
 .tr-ChatTraceMeta-79523667cd3503978975 {
   color: var(--color-text-placeholder);
