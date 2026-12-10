@@ -1,6 +1,6 @@
 {
     "name": "@precursor/modal",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Presents a dialog with modal focus and dismiss behavior.",
     "license": "MIT",
     "repository": {
@@ -38,8 +38,8 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/heading": "^1.0.0",
-        "@precursor/inline": "^1.0.0",
+        "@precursor/heading": "^1.0.1",
+        "@precursor/inline": "^1.0.1",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

@@ -1,6 +1,6 @@
 {
     "name": "@precursor/badge",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Labels an item with a compact semantic status.",
     "license": "MIT",
     "repository": {

@@ -1,6 +1,6 @@
 {
     "name": "@precursor/accordion",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Grouped disclosure panels",
     "license": "MIT",
     "repository": {
@@ -38,7 +38,7 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/collapsible": "^0.0.0",
+        "@precursor/collapsible": "^0.1.0",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

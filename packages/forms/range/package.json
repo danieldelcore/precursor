@@ -1,6 +1,6 @@
 {
     "name": "@precursor/range",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Lets a user choose a number within a bounded range.",
     "license": "MIT",
     "repository": {
@@ -38,7 +38,7 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/theme": "^1.0.0",
+        "@precursor/theme": "^1.0.1",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

@@ -1,6 +1,6 @@
 {
     "name": "@precursor/checkbox",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Lets a user toggle a labelled form option.",
     "license": "MIT",
     "repository": {
@@ -38,7 +38,7 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/input": "^1.0.0",
+        "@precursor/input": "^1.0.1",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

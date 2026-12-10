@@ -1,5 +1,11 @@
 # @precursor/avatar
 
+## 2.0.0
+
+### Major Changes
+
+- 878a73b: Compose Avatar with AvatarImage and an optional AvatarFallback. Move the former root `src` and `alt` props to AvatarImage. AvatarGroup overlaps portraits with themed separation rings and accepts an optional accessible label.
+
 ## 1.0.0
 
 ### Major Changes

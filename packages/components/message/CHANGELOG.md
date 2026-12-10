@@ -1,5 +1,19 @@
 # @precursor/message
 
+## 1.1.0
+
+### Minor Changes
+
+- 878a73b: Add a themed Link content primitive and a Tooltip that describes its trigger on hover or keyboard focus. Buttons support small, medium, and large sizes and accept an accessible description. Messages support an explicit neutral style and an explicit info status.
+  
+  Show the variants alongside each other in the component reference, and give Avatar and AvatarGroup separate examples.
+
+### Patch Changes
+
+- Updated dependencies [878a73b]
+  - @precursor/text@1.0.1
+  - @precursor/theme@1.0.1
+
 ## 1.0.0
 
 ### Major Changes

@@ -1,6 +1,6 @@
 {
     "name": "@precursor/link",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "An inline anchor styled with the active theme.",
     "license": "MIT",
     "repository": {

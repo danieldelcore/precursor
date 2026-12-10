@@ -1,6 +1,6 @@
 {
     "name": "@precursor/tooltip",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Shows supplemental text on hover or keyboard focus.",
     "license": "MIT",
     "repository": {

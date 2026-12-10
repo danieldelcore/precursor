@@ -1,6 +1,6 @@
 {
     "name": "@precursor/select",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Presents options using a native select control.",
     "license": "MIT",
     "repository": {

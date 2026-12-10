@@ -1,6 +1,6 @@
 {
     "name": "@precursor/list",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Renders an ordered or unordered list.",
     "license": "MIT",
     "repository": {

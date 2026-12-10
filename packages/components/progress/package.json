@@ -1,6 +1,6 @@
 {
     "name": "@precursor/progress",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Native progress indicator",
     "license": "MIT",
     "repository": {

@@ -1,6 +1,6 @@
 {
     "name": "@precursor/image",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Displays a responsive image with alternative text.",
     "license": "MIT",
     "repository": {
@@ -38,7 +38,7 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/theme": "^1.0.0",
+        "@precursor/theme": "^1.0.1",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

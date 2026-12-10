@@ -1,6 +1,6 @@
 {
     "name": "@precursor/emoji",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Gives an emoji an accessible text label.",
     "license": "MIT",
     "repository": {

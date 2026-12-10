@@ -1,5 +1,11 @@
 # @precursor/select
 
+## 1.1.0
+
+### Minor Changes
+
+- 878a73b: Accept one or more validation messages in FieldError. Form controls forward validation accessibility attributes to their interactive elements. The docs demonstrate connecting a form to an external validator.
+
 ## 1.0.0
 
 ### Major Changes
