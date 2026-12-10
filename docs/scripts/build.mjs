@@ -47,14 +47,27 @@ async function page(route, title, description, body) {
     await publish(route + 'index.html', '<!doctype html>\n' + html);
 }
 
-function mdx(path, components = {}) {
+function mdx(path, components = {}, format = 'mdx') {
     return read(path).then(async (source) => {
         const module = await evaluate(
             { value: source, path },
-            { ...jsxRuntime, baseUrl: pathToFileURL(resolve(path)) },
+            { ...jsxRuntime, baseUrl: pathToFileURL(resolve(path)), format },
         );
         return h(module.default, { components: { pre: Code, ...components } });
     });
+}
+
+async function packageChangelog(path) {
+    try {
+        return await mdx(
+            path,
+            { h1: () => null, h2: 'h3', h3: 'h4', h4: 'h5', h5: 'h6' },
+            'md',
+        );
+    } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        return h('p', null, 'No release notes yet.');
+    }
 }
 
 function sampleLink(component, props) {
@@ -476,6 +489,7 @@ await page(
     ),
 );
 
+const changelogs = new Map();
 for (const component of catalog) {
     const sample = samples.get(component.slug) ?? samples.get(component.family);
     if (!sample)
@@ -489,6 +503,9 @@ for (const component of catalog) {
     const importName = component.isDefault
         ? component.name
         : '{ ' + component.name + ' }';
+    const { changelogPath } = component;
+    if (!changelogs.has(changelogPath))
+        changelogs.set(changelogPath, await packageChangelog(changelogPath));
     await page(
         'components/' + component.slug + '/',
         component.name,
@@ -521,6 +538,7 @@ for (const component of catalog) {
                         ),
                     h('a', { href: '#example' }, 'Example'),
                     h('a', { href: '#props' }, 'Props'),
+                    h('a', { href: '#changelog' }, 'Changelog'),
                     siblings.length > 0 &&
                         h(
                             'div',
@@ -551,6 +569,21 @@ for (const component of catalog) {
                     h(Example, { sample, title: component.name }),
                     h('h2', { id: 'props' }, 'Props'),
                     h(Props, { component }),
+                    h(
+                        'section',
+                        {
+                            className: 'changelog',
+                            'aria-labelledby': 'changelog',
+                        },
+                        h('h2', { id: 'changelog' }, 'Changelog'),
+                        h(
+                            'p',
+                            null,
+                            'Release history for ',
+                            h('code', null, component.packageName),
+                        ),
+                        changelogs.get(changelogPath),
+                    ),
                 ),
             ),
         ),
