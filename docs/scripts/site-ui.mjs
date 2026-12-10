@@ -8,7 +8,8 @@ import {
 
 export const base = '/precursor/docs/';
 export const siteUrl = 'https://danieldelcore.github.io' + base;
-export const repoUrl = 'https://github.com/danieldelcore/precursor';
+const githubProfileUrl = 'https://github.com/danieldelcore';
+export const repoUrl = githubProfileUrl + '/precursor';
 
 const links = [
     ['foundations/', 'Foundations'],
@@ -136,6 +137,12 @@ export function Layout({ title, description, route, children }) {
                             href: 'https://danieldelcore.github.io/trousers/docs/',
                         },
                         'Trousers ↗',
+                    ),
+                    h(
+                        'a',
+                        { href: githubProfileUrl },
+                        'Daniel Del Core ',
+                        h('span', { 'aria-hidden': 'true' }, '↗'),
                     ),
                 ),
             ),
