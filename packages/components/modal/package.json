@@ -1,7 +1,7 @@
 {
     "name": "@precursor/modal",
     "version": "1.0.0",
-    "description": "modal component",
+    "description": "Presents a dialog with modal focus and dismiss behavior.",
     "license": "MIT",
     "repository": {
         "type": "git",

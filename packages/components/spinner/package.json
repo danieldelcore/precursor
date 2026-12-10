@@ -1,7 +1,7 @@
 {
     "name": "@precursor/spinner",
     "version": "1.0.0",
-    "description": "spinner component",
+    "description": "Indicates a task with no known completion percentage.",
     "license": "MIT",
     "repository": {
         "type": "git",

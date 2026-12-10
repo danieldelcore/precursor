@@ -1,7 +1,7 @@
 {
     "name": "@precursor/heading",
     "version": "1.0.0",
-    "description": "Heading component",
+    "description": "Applies the heading scale with an independent semantic level.",
     "license": "MIT",
     "repository": {
         "type": "git",

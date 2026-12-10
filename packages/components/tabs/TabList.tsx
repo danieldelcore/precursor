@@ -8,12 +8,13 @@ export interface TabListProps {
 }
 
 const tabListStyles = css({
-    borderBottom: 'var(--shape-border-thin) solid var(--color-border)',
-}).modifier('pill', {
-    borderBottom: 0,
+    borderBlockEnd:
+        'var(--shape-border-thin) solid var(--color-border-control)',
     display: 'flex',
     flexWrap: 'wrap',
     gap: 'var(--spacing-gap-xxs)',
+}).modifier('pill', {
+    borderBlockEnd: 0,
 });
 
 const TabList: FC<TabListProps> = ({ label, children }) => {

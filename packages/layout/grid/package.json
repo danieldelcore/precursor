@@ -1,7 +1,7 @@
 {
     "name": "@precursor/grid",
     "version": "1.0.0",
-    "description": "grid component",
+    "description": "Arranges content in columns with configurable gaps.",
     "license": "MIT",
     "repository": {
         "type": "git",

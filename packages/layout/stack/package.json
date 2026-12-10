@@ -1,7 +1,7 @@
 {
     "name": "@precursor/stack",
     "version": "1.0.0",
-    "description": "stack component",
+    "description": "Arranges content vertically using a spacing token.",
     "license": "MIT",
     "repository": {
         "type": "git",

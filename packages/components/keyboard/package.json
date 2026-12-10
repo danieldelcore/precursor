@@ -1,7 +1,7 @@
 {
     "name": "@precursor/keyboard",
     "version": "1.0.0",
-    "description": "keyboard combo component",
+    "description": "Displays a key or keyboard shortcut.",
     "license": "MIT",
     "repository": {
         "type": "git",

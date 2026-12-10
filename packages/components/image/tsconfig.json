@@ -6,6 +6,6 @@
         "rootDir": ".",
         "tsBuildInfoFile": "./tsconfig.tsbuildinfo"
     },
-    "references": [],
+    "references": [{ "path": "../../theming/theme" }],
     "exclude": ["dist", "**/*.spec.*"]
 }

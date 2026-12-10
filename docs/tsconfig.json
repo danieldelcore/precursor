@@ -1,0 +1,7 @@
+{
+    "extends": "../tsconfig.examples.json",
+    "compilerOptions": {
+        "paths": {}
+    },
+    "include": ["examples", "blocks", "guides"]
+}

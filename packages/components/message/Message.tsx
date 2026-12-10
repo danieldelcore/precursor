@@ -2,7 +2,7 @@ import { classnames, css } from 'trousers';
 import { FC, ReactNode } from 'react';
 
 export interface MessageProps {
-    status?: 'error' | 'success' | 'warning';
+    status?: 'neutral' | 'info' | 'error' | 'success' | 'warning';
     children: ReactNode;
 }
 
@@ -13,6 +13,10 @@ const styles = css('message', {
     backgroundColor: 'var(--color-feedback-info-surface)',
     color: 'var(--color-feedback-info)',
 })
+    .modifier('neutral', {
+        backgroundColor: 'var(--color-surface-subtle)',
+        color: 'var(--color-text)',
+    })
     .modifier('error', {
         backgroundColor: 'var(--color-feedback-error-surface)',
         color: 'var(--color-feedback-error)',
@@ -26,16 +30,17 @@ const styles = css('message', {
         color: 'var(--color-feedback-success)',
     });
 
-const Message: FC<MessageProps> = (props) => {
+const Message: FC<MessageProps> = ({ status = 'info', children }) => {
     return (
         <div
             className={classnames(styles, {
-                error: props.status === 'error',
-                warning: props.status === 'warning',
-                success: props.status === 'success',
+                neutral: status === 'neutral',
+                error: status === 'error',
+                warning: status === 'warning',
+                success: status === 'success',
             })}
         >
-            {props.children}
+            {children}
         </div>
     );
 };

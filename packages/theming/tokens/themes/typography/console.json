@@ -1,0 +1,84 @@
+{
+    "typography": {
+        "family": {
+            "[default]": {
+                "value": "ui-monospace, Menlo, Consolas, monospace"
+            },
+            "heading": {
+                "value": "ui-monospace, Menlo, Consolas, monospace"
+            },
+            "code": {
+                "value": "ui-monospace, Menlo, Consolas, monospace"
+            }
+        },
+        "weight": {
+            "[default]": {
+                "value": 400
+            },
+            "heading": {
+                "value": 700
+            },
+            "label": {
+                "value": 500
+            }
+        },
+        "size": {
+            "[default]": {
+                "value": ".875rem"
+            },
+            "label": {
+                "value": ".75rem"
+            },
+            "small": {
+                "value": ".8125rem"
+            },
+            "h1": {
+                "value": "1.625rem"
+            },
+            "h2": {
+                "value": "1.375rem"
+            },
+            "h3": {
+                "value": "1.1875rem"
+            },
+            "h4": {
+                "value": "1.0625rem"
+            },
+            "h5": {
+                "value": ".9375rem"
+            },
+            "h6": {
+                "value": ".875rem"
+            }
+        },
+        "line-height": {
+            "[default]": {
+                "value": 1.43
+            },
+            "label": {
+                "value": 1.35
+            },
+            "small": {
+                "value": 1.42
+            },
+            "h1": {
+                "value": 1.09
+            },
+            "h2": {
+                "value": 1.14
+            },
+            "h3": {
+                "value": 1.2
+            },
+            "h4": {
+                "value": 1.24
+            },
+            "h5": {
+                "value": 1.25
+            },
+            "h6": {
+                "value": 1.3
+            }
+        }
+    }
+}

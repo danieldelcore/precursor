@@ -1,7 +1,7 @@
 {
     "name": "@precursor/inline",
     "version": "1.0.0",
-    "description": "inline component",
+    "description": "Arranges items in a wrapping horizontal flow.",
     "license": "MIT",
     "repository": {
         "type": "git",

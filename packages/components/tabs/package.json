@@ -1,7 +1,7 @@
 {
     "name": "@precursor/tabs",
     "version": "1.0.0",
-    "description": "tabs component",
+    "description": "Switches between related views inside one region.",
     "license": "MIT",
     "repository": {
         "type": "git",

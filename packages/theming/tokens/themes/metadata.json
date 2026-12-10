@@ -1,0 +1,285 @@
+{
+    "color": {
+        "brand": {
+            "bold": {
+                "[default]": {
+                    "description": "Fill primary actions and prominent branded elements."
+                },
+                "hovered": {
+                    "description": "Fill a primary action while the pointer hovers over it."
+                },
+                "pressed": {
+                    "description": "Fill a primary action while it is being pressed."
+                }
+            },
+            "soft": {
+                "description": "Tint low-emphasis branded surfaces such as selected pills."
+            },
+            "ink": {
+                "description": "Color text and icons placed on soft brand fills."
+            }
+        },
+        "surface": {
+            "[default]": {
+                "description": "Paint the default page, panel, or control background."
+            },
+            "subtle": {
+                "description": "Distinguish secondary regions or hover surfaces without implying status."
+            }
+        },
+        "text": {
+            "[default]": {
+                "description": "Color body copy and standard icons on default surfaces."
+            },
+            "inverse": {
+                "description": "Color text on strong fills where the default foreground would blend in."
+            },
+            "heading": {
+                "description": "Color headings and other prominent titles."
+            },
+            "placeholder": {
+                "description": "Color placeholder text and secondary metadata with lower emphasis."
+            },
+            "disabled": {
+                "description": "Color labels and icons for unavailable controls."
+            }
+        },
+        "neutral": {
+            "[default]": {
+                "description": "Fill a neutral action in its pressed state or add a strong neutral accent."
+            },
+            "light": {
+                "description": "Fill a neutral action on hover or add a medium-emphasis neutral tint."
+            },
+            "lighter": {
+                "description": "Fill neutral controls at rest, including disabled actions."
+            }
+        },
+        "border": {
+            "[default]": {
+                "description": "Draw quiet boundaries around panels and between regions."
+            },
+            "focused": {
+                "description": "Change the border of a focused control or editable region."
+            },
+            "control": {
+                "description": "Define the resting boundary of inputs and other controls."
+            }
+        },
+        "focus": {
+            "description": "Draw a visible focus indicator for keyboard navigation."
+        },
+        "link": {
+            "description": "Color inline links and other text that takes the user to a destination."
+        },
+        "indicator": {
+            "description": "Color checks, dots, and other marks displayed on selected controls."
+        },
+        "feedback": {
+            "info": {
+                "[default]": {
+                    "description": "Color text and icons that communicate informational status."
+                },
+                "surface": {
+                    "description": "Fill informational messages and status labels."
+                },
+                "border": {
+                    "description": "Outline informational messages and controls."
+                }
+            },
+            "error": {
+                "[default]": {
+                    "description": "Color text and icons that explain a failure or invalid value."
+                },
+                "surface": {
+                    "description": "Fill error messages and status labels."
+                },
+                "border": {
+                    "description": "Outline invalid controls and error messages."
+                }
+            },
+            "warning": {
+                "[default]": {
+                    "description": "Color text and icons that draw attention to a caution."
+                },
+                "surface": {
+                    "description": "Fill warning messages and status labels."
+                },
+                "border": {
+                    "description": "Outline controls or messages that need attention."
+                }
+            },
+            "success": {
+                "[default]": {
+                    "description": "Color text and icons that confirm completion or a valid value."
+                },
+                "surface": {
+                    "description": "Fill success messages and status labels."
+                },
+                "border": {
+                    "description": "Outline controls or messages confirming success."
+                }
+            }
+        }
+    },
+    "spacing": {
+        "gap": {
+            "xxs": {
+                "description": "Separate tightly coupled items such as a label and its helper text."
+            },
+            "xs": {
+                "description": "Separate related controls or compact items within one group."
+            },
+            "s": {
+                "description": "Space adjacent content items or rows in a compact layout."
+            },
+            "m": {
+                "description": "Separate ordinary groups of content within a section."
+            },
+            "l": {
+                "description": "Separate prominent groups or closely related sections."
+            },
+            "xl": {
+                "description": "Separate major sections within a page."
+            },
+            "xxl": {
+                "description": "Give large page sections extra breathing room."
+            },
+            "xxxl": {
+                "description": "Create the largest breaks between major editorial or landing-page regions."
+            }
+        },
+        "inset": {
+            "[default]": {
+                "description": "Pad a component that needs the theme's standard interior spacing."
+            },
+            "xxs": {
+                "description": "Pad compact labels or other elements with very little interior space."
+            },
+            "xs": {
+                "description": "Pad small controls and dense content regions."
+            },
+            "s": {
+                "description": "Pad controls and compact panels with a comfortable interior."
+            },
+            "m": {
+                "description": "Pad standard panels, cards, and other containers."
+            },
+            "l": {
+                "description": "Pad spacious panels and prominent content regions."
+            },
+            "squish": {
+                "description": "Pad buttons and similar controls with more room inline than on the block axis."
+            }
+        },
+        "inline": {
+            "description": "Separate an inline icon, indicator, or label from adjacent text."
+        }
+    },
+    "shape": {
+        "radius": {
+            "s": {
+                "description": "Round the corners of small controls, labels, and tooltips."
+            },
+            "m": {
+                "description": "Round standard controls and content containers."
+            },
+            "l": {
+                "description": "Round larger surfaces such as dialogs and popups."
+            }
+        },
+        "border": {
+            "thin": {
+                "description": "Draw a normal border, divider, or subtle edge."
+            },
+            "medium": {
+                "description": "Draw a stronger outline such as a focus ring or separation ring."
+            },
+            "thick": {
+                "description": "Draw an emphasis border when a medium outline is too quiet."
+            }
+        }
+    },
+    "typography": {
+        "family": {
+            "[default]": {
+                "description": "Set the font family for body copy and general UI."
+            },
+            "heading": {
+                "description": "Set the font family for titles and section headings."
+            },
+            "code": {
+                "description": "Set the font family for code, terminal output, and keyboard shortcuts."
+            }
+        },
+        "weight": {
+            "[default]": {
+                "description": "Set the normal font weight for body copy and general UI."
+            },
+            "heading": {
+                "description": "Give headings and titles their intended emphasis."
+            },
+            "label": {
+                "description": "Set the weight of field labels and compact control labels."
+            }
+        },
+        "size": {
+            "[default]": {
+                "description": "Set the standard size for body copy and general UI."
+            },
+            "label": {
+                "description": "Set the size of field labels and compact control labels."
+            },
+            "small": {
+                "description": "Set a smaller size for supporting copy, metadata, and captions."
+            },
+            "h1": {
+                "description": "Set the largest heading size, typically for a primary page title."
+            },
+            "h2": {
+                "description": "Set the size for major section headings."
+            },
+            "h3": {
+                "description": "Set the size for headings within a major section."
+            },
+            "h4": {
+                "description": "Set the size for smaller section titles or prominent card titles."
+            },
+            "h5": {
+                "description": "Set the size for compact group or panel headings."
+            },
+            "h6": {
+                "description": "Set the smallest heading size for deeply nested or compact headings."
+            }
+        },
+        "line-height": {
+            "[default]": {
+                "description": "Set vertical rhythm for standard body copy and general UI."
+            },
+            "label": {
+                "description": "Set line spacing for field labels and compact control labels."
+            },
+            "small": {
+                "description": "Set line spacing for supporting copy, metadata, and captions."
+            },
+            "h1": {
+                "description": "Pair with the largest heading size so wrapped page titles remain readable."
+            },
+            "h2": {
+                "description": "Pair with the major section heading size."
+            },
+            "h3": {
+                "description": "Pair with headings within a major section."
+            },
+            "h4": {
+                "description": "Pair with smaller section and prominent card titles."
+            },
+            "h5": {
+                "description": "Pair with compact group and panel headings."
+            },
+            "h6": {
+                "description": "Pair with the smallest heading size."
+            }
+        }
+    }
+}

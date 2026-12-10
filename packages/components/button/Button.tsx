@@ -7,6 +7,9 @@ export interface ButtonProps {
     children: ReactNode;
     type?: 'button' | 'submit' | 'reset';
     primary?: boolean;
+    /** Adjusts the button's padding and minimum height. */
+    size?: 's' | 'm' | 'l';
+    'aria-describedby'?: string;
     disabled?: boolean;
     loading?: boolean;
     onClick?: React.MouseEventHandler;
@@ -26,11 +29,13 @@ const styles = css('Button', {
     textDecoration: 'none',
     whiteSpace: 'nowrap',
     backgroundColor: 'var(--color-neutral-lighter)',
-    borderRadius: 'var(--shape-radius-l)',
+    borderRadius: 'var(--shape-radius-m)',
     padding: 'var(--spacing-inset-squish)',
     cursor: 'pointer',
     userSelect: 'none',
-    border: 'none',
+    border: 'var(--shape-border-thin, 1px) solid var(--color-border-control, currentColor)',
+    borderColor:
+        'color-mix(in srgb, var(--color-border-control) 50%, var(--color-text))',
     outline: 'none',
     transition: 'background-color 200ms',
     '> *': {
@@ -48,6 +53,7 @@ const styles = css('Button', {
     },
 })
     .modifier('primary', {
+        borderColor: 'transparent',
         color: 'var(--color-text-inverse)',
         backgroundColor: 'var(--color-brand-bold)',
         '&:focus': {
@@ -60,6 +66,16 @@ const styles = css('Button', {
         '&:active': {
             backgroundColor: 'var(--color-brand-bold-pressed)',
         },
+    })
+    .modifier('small', {
+        minHeight: '24px',
+        fontSize: 'var(--typography-size-small)',
+        padding: 'var(--spacing-inset-xxs) var(--spacing-inset-s)',
+    })
+    .modifier('large', {
+        minHeight: '44px',
+        fontSize: 'var(--typography-size)',
+        padding: 'var(--spacing-inset-s) var(--spacing-inset-l)',
     })
     .modifier('disabled', {
         color: 'var(--color-text-disabled)',
@@ -83,13 +99,16 @@ const hiddenTextStyles = css({
     opacity: '0',
 });
 
-const Button: FC<ButtonProps> = (props) => (
+const Button: FC<ButtonProps> = ({ size = 'm', ...props }) => (
     <button
         className={classnames(styles, {
             primary: props.primary,
+            small: size === 's',
+            large: size === 'l',
             disabled: props.disabled || props.loading,
         })}
         type={props.type ?? 'button'}
+        aria-describedby={props['aria-describedby']}
         onClick={props.onClick}
         popoverTarget={props.popoverTarget}
         popoverTargetAction={props.popoverTargetAction}
