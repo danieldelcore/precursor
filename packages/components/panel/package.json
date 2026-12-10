@@ -1,7 +1,7 @@
 {
     "name": "@precursor/panel",
     "version": "1.0.0",
-    "description": "panel component",
+    "description": "Groups related content on a padded surface.",
     "license": "MIT",
     "repository": {
         "type": "git",

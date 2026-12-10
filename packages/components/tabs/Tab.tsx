@@ -12,21 +12,30 @@ export interface TabProps {
 const tabStyles = css('tab', {
     cursor: 'pointer',
     backgroundColor: 'transparent',
-    border: 'none',
-    padding: 'var(--spacing-inset-s)',
+    color: 'var(--color-text)',
+    font: 'inherit',
+    padding: 'var(--spacing-inset-squish)',
+    '&:hover': { backgroundColor: 'var(--color-surface-subtle)' },
+    '&:focus-visible': {
+        outline: 'var(--shape-border-medium) solid var(--color-focus)',
+        outlineOffset: 'calc(-1 * var(--shape-border-medium))',
+    },
 })
-    .modifier('selected', {
-        color: 'var(--color-focus)',
+    .modifier('standard', {
+        border: 'var(--shape-border-thin) solid transparent',
+        borderRadius: 'var(--shape-radius-s) var(--shape-radius-s) 0 0',
+        marginBlockEnd: 'calc(-1 * var(--shape-border-thin))',
+        '&[aria-selected=true]': {
+            borderColor: 'var(--color-border-control)',
+            borderBlockEndColor: 'var(--color-surface)',
+            backgroundColor: 'var(--color-surface)',
+            color: 'var(--color-text-heading)',
+            'font-weight': 'var(--typography-weight-heading)',
+        },
     })
     .modifier('pill', {
-        padding: 'var(--spacing-inset-squish)',
+        border: 0,
         borderRadius: '999px',
-        color: 'var(--color-text)',
-        '&:hover': { backgroundColor: 'var(--color-surface-subtle)' },
-        '&:focus-visible': {
-            outline: 'var(--shape-border-medium) solid var(--color-focus)',
-            outlineOffset: 'var(--shape-border-medium)',
-        },
         '&[aria-selected=true]': {
             color: 'var(--color-brand-ink)',
             backgroundColor: 'var(--color-brand-soft)',
@@ -47,7 +56,7 @@ const Tab: FC<TabProps> = ({ id, children }) => {
             tabIndex={isSelected ? 0 : -1}
             onClick={() => setActive && setActive(id)}
             className={classnames(tabStyles, {
-                selected: isSelected,
+                standard: variant !== 'pill',
                 pill: variant === 'pill',
             })}
         >

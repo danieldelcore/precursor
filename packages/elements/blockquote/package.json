@@ -1,7 +1,7 @@
 {
     "name": "@precursor/blockquote",
     "version": "1.0.0",
-    "description": "blockquote component",
+    "description": "Sets off a quotation and its attribution.",
     "license": "MIT",
     "repository": {
         "type": "git",

@@ -19,6 +19,7 @@
                 "./packages/common/*/index.ts",
                 "./packages/components/*/index.ts",
                 "./packages/elements/*/index.ts",
+                "./packages/forms/*/index.ts",
                 "./packages/layout/*/index.ts",
                 "./packages/theming/*/index.ts"
             ]
@@ -33,31 +34,40 @@
             "path": "packages/common/types"
         },
         {
+            "path": "packages/components/accordion"
+        },
+        {
+            "path": "packages/components/aspect-ratio"
+        },
+        {
             "path": "packages/components/avatar"
         },
         {
             "path": "packages/components/badge"
         },
         {
+            "path": "packages/components/breadcrumbs"
+        },
+        {
             "path": "packages/components/button"
         },
         {
-            "path": "packages/components/checkbox"
+            "path": "packages/components/chat"
         },
         {
             "path": "packages/components/code"
         },
         {
+            "path": "packages/components/collapsible"
+        },
+        {
+            "path": "packages/components/empty-state"
+        },
+        {
             "path": "packages/components/image"
         },
         {
-            "path": "packages/components/input"
-        },
-        {
             "path": "packages/components/keyboard"
-        },
-        {
-            "path": "packages/components/label"
         },
         {
             "path": "packages/components/lozenge"
@@ -72,19 +82,16 @@
             "path": "packages/components/overlay"
         },
         {
+            "path": "packages/components/pagination"
+        },
+        {
             "path": "packages/components/panel"
         },
         {
             "path": "packages/components/popup"
         },
         {
-            "path": "packages/components/radio"
-        },
-        {
-            "path": "packages/components/range"
-        },
-        {
-            "path": "packages/components/select"
+            "path": "packages/components/progress"
         },
         {
             "path": "packages/components/skeleton"
@@ -96,10 +103,10 @@
             "path": "packages/components/tabs"
         },
         {
-            "path": "packages/components/textarea"
+            "path": "packages/components/tooltip"
         },
         {
-            "path": "packages/components/toggle"
+            "path": "packages/components/user-card"
         },
         {
             "path": "packages/elements/blockquote"
@@ -114,10 +121,40 @@
             "path": "packages/elements/heading"
         },
         {
+            "path": "packages/elements/link"
+        },
+        {
             "path": "packages/elements/list"
         },
         {
             "path": "packages/elements/text"
+        },
+        {
+            "path": "packages/forms/checkbox"
+        },
+        {
+            "path": "packages/forms/field"
+        },
+        {
+            "path": "packages/forms/input"
+        },
+        {
+            "path": "packages/forms/label"
+        },
+        {
+            "path": "packages/forms/radio"
+        },
+        {
+            "path": "packages/forms/range"
+        },
+        {
+            "path": "packages/forms/select"
+        },
+        {
+            "path": "packages/forms/textarea"
+        },
+        {
+            "path": "packages/forms/toggle"
         },
         {
             "path": "packages/layout/bleed"

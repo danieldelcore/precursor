@@ -1,7 +1,7 @@
 {
     "name": "@precursor/emoji",
     "version": "1.0.0",
-    "description": "Emoji component",
+    "description": "Gives an emoji an accessible text label.",
     "license": "MIT",
     "repository": {
         "type": "git",

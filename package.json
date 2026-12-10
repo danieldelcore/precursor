@@ -7,6 +7,7 @@
     "workspaces": [
         "packages/components/*",
         "packages/elements/*",
+        "packages/forms/*",
         "packages/layout/*",
         "packages/theming/*",
         "packages/common/*"
@@ -29,15 +30,19 @@
         "validate": "yarn build && yarn types:check && yarn lint && yarn format:check && yarn monorepo:check && vitest run",
         "stories:build": "yarn build && storybook build",
         "predeploy-storybook": "yarn stories:build",
-        "deploy-storybook": "gh-pages -d storybook-static",
+        "deploy-storybook": "gh-pages -d storybook-static --add",
         "docs:update": "markdown-toc -i ./README.md --maxdepth 3",
         "release": "yarn validate && changeset publish",
         "version:packages": "changeset version \"$@\" && yarn install --mode=update-lockfile",
-        "tokens:build": "node scripts/build-tokens.mjs"
+        "tokens:build": "node scripts/build-tokens.mjs",
+        "docs:build": "yarn build && yarn tsc -p docs/tsconfig.json && node docs/scripts/build.mjs",
+        "docs:preview": "node docs/scripts/preview.mjs",
+        "docs:deploy": "yarn docs:build && gh-pages -d docs/dist --dest docs --nojekyll"
     },
     "devDependencies": {
         "@changesets/cli": "^3.1.0",
         "@manypkg/cli": "^0.25.1",
+        "@mdx-js/mdx": "^3.1.0",
         "@storybook/react-vite": "11.0.0",
         "@testing-library/dom": "^10.4.2",
         "@testing-library/react": "^16.3.3",
@@ -59,7 +64,8 @@
         "style-dictionary": "^5.8.0",
         "typescript": "~5.9.3",
         "vite": "^8.4.1",
-        "vitest": "5.1.2"
+        "vitest": "5.1.2",
+        "zod": "^4"
     },
     "engines": {
         "node": "^24.15.0 || >=26"

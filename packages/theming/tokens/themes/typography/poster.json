@@ -1,0 +1,84 @@
+{
+    "typography": {
+        "family": {
+            "[default]": {
+                "value": "system-ui, -apple-system, \"Segoe UI\", sans-serif"
+            },
+            "heading": {
+                "value": "\"Arial Black\", Impact, system-ui, sans-serif"
+            },
+            "code": {
+                "value": "ui-monospace, Menlo, Consolas, monospace"
+            }
+        },
+        "weight": {
+            "[default]": {
+                "value": 500
+            },
+            "heading": {
+                "value": 900
+            },
+            "label": {
+                "value": 700
+            }
+        },
+        "size": {
+            "[default]": {
+                "value": "1rem"
+            },
+            "label": {
+                "value": ".8125rem"
+            },
+            "small": {
+                "value": ".875rem"
+            },
+            "h1": {
+                "value": "clamp(2.75rem, 1.75rem + 5vw, 5.5rem)"
+            },
+            "h2": {
+                "value": "clamp(2rem, 1.5rem + 2.5vw, 3.75rem)"
+            },
+            "h3": {
+                "value": "1.875rem"
+            },
+            "h4": {
+                "value": "1.4375rem"
+            },
+            "h5": {
+                "value": "1.125rem"
+            },
+            "h6": {
+                "value": "1rem"
+            }
+        },
+        "line-height": {
+            "[default]": {
+                "value": 1.45
+            },
+            "label": {
+                "value": 1.25
+            },
+            "small": {
+                "value": 1.35
+            },
+            "h1": {
+                "value": 0.98
+            },
+            "h2": {
+                "value": 1.04
+            },
+            "h3": {
+                "value": 1.1
+            },
+            "h4": {
+                "value": 1.14
+            },
+            "h5": {
+                "value": 1.22
+            },
+            "h6": {
+                "value": 1.28
+            }
+        }
+    }
+}

@@ -1,0 +1,28 @@
+{
+    "login": {
+        "title": "Log in",
+        "description": "Compose a sign-in form with labeled email and password fields. Connect it to your own authentication service."
+    },
+    "settings-panel": {
+        "title": "Settings panel",
+        "description": "Pair an accessible field with a native checkbox and form actions."
+    },
+    "form-validation": {
+        "title": "Form validation",
+        "description": "Use Zod to validate a project form and pass its field messages to Precursor. Submit empty fields to see the errors, then correct them and submit again.",
+        "example": "field"
+    },
+    "release-review": {
+        "title": "Release review",
+        "description": "Summarize progress and slot a status into a release header."
+    },
+    "project-navigation": {
+        "title": "Project navigation",
+        "description": "Show the location in a breadcrumb trail and switch between related views."
+    },
+    "conversation": {
+        "title": "Conversation starter",
+        "description": "Put a conversational prompt, transcript, and response field together.",
+        "example": "chat"
+    }
+}

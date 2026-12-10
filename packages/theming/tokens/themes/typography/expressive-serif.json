@@ -1,0 +1,84 @@
+{
+    "typography": {
+        "family": {
+            "[default]": {
+                "value": "Palatino, \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif"
+            },
+            "heading": {
+                "value": "Palatino, \"Palatino Linotype\", \"Book Antiqua\", Georgia, serif"
+            },
+            "code": {
+                "value": "ui-monospace, Menlo, Consolas, monospace"
+            }
+        },
+        "weight": {
+            "[default]": {
+                "value": 400
+            },
+            "heading": {
+                "value": 700
+            },
+            "label": {
+                "value": 600
+            }
+        },
+        "size": {
+            "[default]": {
+                "value": "1.25rem"
+            },
+            "label": {
+                "value": ".875rem"
+            },
+            "small": {
+                "value": ".9375rem"
+            },
+            "h1": {
+                "value": "clamp(2.5rem, 1.75rem + 4vw, 4.75rem)"
+            },
+            "h2": {
+                "value": "2.25rem"
+            },
+            "h3": {
+                "value": "1.75rem"
+            },
+            "h4": {
+                "value": "1.5rem"
+            },
+            "h5": {
+                "value": "1.25rem"
+            },
+            "h6": {
+                "value": "1.125rem"
+            }
+        },
+        "line-height": {
+            "[default]": {
+                "value": 1.62
+            },
+            "label": {
+                "value": 1.4
+            },
+            "small": {
+                "value": 1.52
+            },
+            "h1": {
+                "value": 1.06
+            },
+            "h2": {
+                "value": 1.13
+            },
+            "h3": {
+                "value": 1.18
+            },
+            "h4": {
+                "value": 1.22
+            },
+            "h5": {
+                "value": 1.25
+            },
+            "h6": {
+                "value": 1.32
+            }
+        }
+    }
+}

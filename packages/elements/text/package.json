@@ -1,7 +1,7 @@
 {
     "name": "@precursor/text",
     "version": "1.0.0",
-    "description": "text component",
+    "description": "Applies the body or small text scale to semantic text.",
     "license": "MIT",
     "repository": {
         "type": "git",

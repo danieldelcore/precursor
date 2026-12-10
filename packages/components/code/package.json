@@ -1,7 +1,7 @@
 {
     "name": "@precursor/code",
     "version": "1.0.0",
-    "description": "code component",
+    "description": "Displays inline code or a preformatted code sample.",
     "license": "MIT",
     "repository": {
         "type": "git",

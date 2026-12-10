@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { Suspense, useId, useState } from 'react';
-import Avatar from '@precursor/avatar';
+import { Suspense, useState } from 'react';
+import { Avatar, AvatarFallback, AvatarImage } from '@precursor/avatar';
 import Blockquote from '@precursor/blockquote';
 import Text from '@precursor/text';
 import Button from '@precursor/button';
@@ -32,9 +32,7 @@ import { Tabs, Tab, TabList, TabPanel } from '@precursor/tabs';
 import List, { ListItem } from '@precursor/list';
 import {
     defaultTheme,
-    themeVariants,
     ThemeProvider,
-    useTheme,
     type ThemeSelection,
 } from '@precursor/theme';
 import { gapSizes } from '@precursor/tokens';
@@ -42,114 +40,8 @@ import Bleed from '@precursor/bleed';
 import Divider from '@precursor/divider';
 import { Box, Container } from '../fixtures';
 
-function ThemeSelect<Value extends string>({
-    name,
-    label,
-    options,
-    value,
-    onChange,
-}: {
-    name: string;
-    label: string;
-    options: readonly Value[];
-    value: Value;
-    onChange: (value: Value) => void;
-}) {
-    const id = useId();
-
-    return (
-        <Stack gap="xxs">
-            <Label htmlFor={id}>{label}</Label>
-            <Select
-                id={id}
-                name={name}
-                size="s"
-                value={value}
-                onChange={(event) => {
-                    const selected = options.find(
-                        (option) => option === event.currentTarget.value,
-                    );
-                    if (selected !== undefined && selected !== value)
-                        onChange(selected);
-                }}
-            >
-                {options.map((option) => (
-                    <option key={option} value={option}>
-                        {option}
-                    </option>
-                ))}
-            </Select>
-        </Stack>
-    );
-}
-
-function ThemeControls({
-    requested,
-    onChange,
-}: {
-    requested: ThemeSelection;
-    onChange: (selection: ThemeSelection) => void;
-}) {
-    const active = useTheme();
-    return (
-        <Stack gap="xs">
-            <Heading size="h3">Theme</Heading>
-            <Grid columns={2} gap="xs">
-                <ThemeSelect
-                    name="colorMode"
-                    label="Color mode"
-                    options={['auto', 'light', 'dark']}
-                    value={requested.colorMode}
-                    onChange={(colorMode) =>
-                        onChange({ ...requested, colorMode })
-                    }
-                />
-                <ThemeSelect
-                    name="colorLight"
-                    label="Light palette"
-                    options={themeVariants.color.light}
-                    value={requested.color.light}
-                    onChange={(light) =>
-                        onChange({
-                            ...requested,
-                            color: { ...requested.color, light },
-                        })
-                    }
-                />
-                <ThemeSelect
-                    name="colorDark"
-                    label="Dark palette"
-                    options={themeVariants.color.dark}
-                    value={requested.color.dark}
-                    onChange={(dark) =>
-                        onChange({
-                            ...requested,
-                            color: { ...requested.color, dark },
-                        })
-                    }
-                />
-                {(['spacing', 'shape', 'typography'] as const).map((slot) => (
-                    <ThemeSelect
-                        key={slot}
-                        name={slot}
-                        label={slot}
-                        options={themeVariants[slot]}
-                        value={requested[slot]}
-                        onChange={(value) =>
-                            onChange({ ...requested, [slot]: value })
-                        }
-                    />
-                ))}
-            </Grid>
-            <div aria-live="polite">
-                <Text as="span" size="small">
-                    Active selection: {active.colorMode}, {active.spacing},{' '}
-                    {active.shape}, {active.typography}
-                </Text>
-            </div>
-        </Stack>
-    );
-}
+import ThemeSidebar from './ThemeSidebar';
+import { AdditionalComponentExamples } from './ComponentExamples';
 
 function PrimitiveComposition() {
     return (
@@ -207,45 +99,21 @@ const BasicExample = () => {
             selection={selection}
             onLoadError={(_, retryLoad) => setRetry(() => retryLoad)}
         >
-            <aside
-                style={{
-                    width: '320px',
-                    height: '100%',
-                    position: 'fixed',
-                    top: '0px',
-                    right: '0px',
-                    padding: 'var(--spacing-inset-m)',
-                    overflow: 'scroll',
-                    backgroundColor: 'var(--color-surface)',
-                    borderLeft:
-                        'var(--shape-border-thin) solid var(--color-border)',
+            <ThemeSidebar
+                requested={selection}
+                onChange={(next) => {
+                    setRetry(null);
+                    setSelection(next);
                 }}
-            >
-                <ThemeControls
-                    requested={selection}
-                    onChange={(next) => {
+                retry={
+                    retry &&
+                    (() => {
                         setRetry(null);
-                        setSelection(next);
-                    }}
-                />
-                {retry && (
-                    <Button
-                        onClick={() => {
-                            setRetry(null);
-                            retry();
-                        }}
-                    >
-                        Retry loading theme
-                    </Button>
-                )}
-            </aside>
-            <div
-                style={{
-                    display: 'block',
-                    marginRight: '320px',
-                    backgroundColor: 'var(--color-surface)',
-                }}
-            >
+                        retry();
+                    })
+                }
+            />
+            <div className="palette-catalog">
                 <Container>
                     <Stack>
                         <Heading weight="h1">Precursor ⬢</Heading>
@@ -455,10 +323,32 @@ const BasicExample = () => {
                         <Heading id="images">Images</Heading>
                         <Panel>
                             <Stack>
-                                <Image src="logo-large-alt.png" />
-                                <Grid columns={2}>
-                                    <Image src="logo-large-alt.png" />
-                                    <Image src="logo-large-alt.png" />
+                                <Grid columns={3} gap="xs">
+                                    <Stack gap="xxs">
+                                        <Text>Theme mode</Text>
+                                        <Image
+                                            src="logo-alt.png"
+                                            darkSrc="logo.png"
+                                            alt="Precursor mark"
+                                        />
+                                    </Stack>
+                                    <Stack gap="xxs">
+                                        <Text>Light</Text>
+                                        <Image
+                                            src="logo-alt.png"
+                                            colorMode="light"
+                                            alt="Precursor mark"
+                                        />
+                                    </Stack>
+                                    <Stack gap="xxs">
+                                        <Text>Dark</Text>
+                                        <Image
+                                            src="logo-alt.png"
+                                            darkSrc="logo.png"
+                                            colorMode="dark"
+                                            alt="Precursor mark"
+                                        />
+                                    </Stack>
                                 </Grid>
                             </Stack>
                         </Panel>
@@ -506,10 +396,15 @@ const BasicExample = () => {
                         </Panel>
                         <Heading id="avatar">Avatar</Heading>
                         <Panel>
-                            <Avatar
-                                src="https://avatars3.githubusercontent.com/u/3030010?s=400&u=36ccfde6e6ed4b6398bb3c79b596636ee25586ec&v=4"
-                                alt="Daniel"
-                            />
+                            <Avatar>
+                                <AvatarImage
+                                    src="storybook-avatar.jpg"
+                                    alt="Daniel"
+                                />
+                                <AvatarFallback label="Daniel">
+                                    D
+                                </AvatarFallback>
+                            </Avatar>
                         </Panel>
                         <Heading id="panels">Panels</Heading>
                         <Panel>
@@ -522,6 +417,9 @@ const BasicExample = () => {
                         <Heading id="messages">Messages</Heading>
                         <Panel>
                             <Stack>
+                                <Message status="neutral">
+                                    Changes appear here as they are made.
+                                </Message>
                                 <Message>
                                     <Text>
                                         Hello <Emoji label="wave">👋</Emoji>,
@@ -1048,8 +946,20 @@ const BasicExample = () => {
                             <Stack>
                                 <Heading weight="h3">Idle</Heading>
                                 <Inline>
-                                    <Button>Base</Button>
+                                    <Button>Neutral</Button>
                                     <Button primary>Primary</Button>
+                                </Inline>
+                                <Heading weight="h3">Sizes</Heading>
+                                <Inline>
+                                    <span>
+                                        <Button size="s">Small</Button>
+                                    </span>
+                                    <span>
+                                        <Button size="m">Medium</Button>
+                                    </span>
+                                    <span>
+                                        <Button size="l">Large</Button>
+                                    </span>
                                 </Inline>
                                 <Heading weight="h3">Disabled</Heading>
                                 <Inline>
@@ -1187,6 +1097,7 @@ const BasicExample = () => {
                                 Open modal
                             </Button>
                         </Panel>
+                        <AdditionalComponentExamples />
                     </Stack>
                 </Container>
             </div>

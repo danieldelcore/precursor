@@ -1,7 +1,7 @@
 {
     "name": "@precursor/overlay",
     "version": "1.0.0",
-    "description": "Overlay component",
+    "description": "Displays a viewport backdrop for overlay content.",
     "license": "MIT",
     "repository": {
         "type": "git",

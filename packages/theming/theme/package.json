@@ -1,7 +1,7 @@
 {
     "name": "@precursor/theme",
     "version": "1.0.0",
-    "description": "Theme component",
+    "description": "Applies composable design token selections to a subtree.",
     "license": "MIT",
     "repository": {
         "type": "git",

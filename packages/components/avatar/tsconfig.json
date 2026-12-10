@@ -6,10 +6,5 @@
         "rootDir": ".",
         "tsBuildInfoFile": "./tsconfig.tsbuildinfo"
     },
-    "references": [
-        {
-            "path": "../image"
-        }
-    ],
     "exclude": ["dist", "**/*.spec.*"]
 }

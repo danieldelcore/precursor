@@ -1,7 +1,7 @@
 {
     "name": "@precursor/avatar",
     "version": "1.0.0",
-    "description": "Avatar component",
+    "description": "Displays a portrait in a circular frame.",
     "license": "MIT",
     "repository": {
         "type": "git",
@@ -38,7 +38,6 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/image": "^1.0.0",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

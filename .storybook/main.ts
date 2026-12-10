@@ -16,7 +16,7 @@ function watchPackages(): Plugin {
                         path,
                     );
                 const isTokenSource =
-                    /^packages\/theming\/tokens\/themes\/(?:[^/]+\/)+[^/]+\.json$/.test(
+                    /^packages\/theming\/tokens\/themes\/(?:[^/]+\/)*[^/]+\.json$/.test(
                         path,
                     );
                 if ((!match && !isTokenSource) || path.endsWith('.spec.tsx'))

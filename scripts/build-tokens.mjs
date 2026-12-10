@@ -25,11 +25,12 @@ StyleDictionary.registerTransform({
 StyleDictionary.registerFormat({
     name: 'precursor/theme',
     format({ dictionary, options }) {
-        const { slot, variant, mode } = options;
+        const { slot, variant, mode, colorScheme } = options;
         const declarations = dictionary.allTokens.map(
             ({ name, value }) => '    --' + name + ': ' + value + ';',
         );
-        if (mode) declarations.push('    color-scheme: ' + mode + ';');
+        if (colorScheme)
+            declarations.push('    color-scheme: ' + colorScheme + ';');
 
         const selector = '[data-precursor-' + slot + '="' + variant + '"]';
         const body = declarations.join('\n');
@@ -55,9 +56,9 @@ StyleDictionary.registerFormat({
     },
 });
 
-function tokenNames(tokens, slot, variant) {
-    const names = new Set();
-    for (const { name, path } of tokens) {
+function describeTokens(tokens, slot, variant) {
+    const descriptions = new Map();
+    for (const { name, path, description } of tokens) {
         if (path[0] !== slot || !/^[a-z][a-z0-9-]+$/.test(name)) {
             throw new Error(
                 slot +
@@ -67,16 +68,25 @@ function tokenNames(tokens, slot, variant) {
                     path.join('.'),
             );
         }
-        if (names.has(name)) {
+        if (descriptions.has(name)) {
             throw new Error(
                 slot + '/' + variant + ' has duplicate CSS variable --' + name,
             );
         }
-        names.add(name);
+        if (typeof description !== 'string' || !description.trim()) {
+            throw new Error(
+                slot +
+                    '/' +
+                    variant +
+                    ' is missing a description for ' +
+                    path.join('.'),
+            );
+        }
+        descriptions.set(name, description.trim());
     }
-    if (names.size === 0)
+    if (descriptions.size === 0)
         throw new Error(slot + '/' + variant + ' has no tokens');
-    return names;
+    return descriptions;
 }
 
 async function compileVariant(
@@ -89,8 +99,19 @@ async function compileVariant(
         throw new Error('Invalid theme name ' + variant);
 
     const path = join(directory, file);
+    const { colorScheme = mode, ...tokens } = JSON.parse(
+        await readFile(path, 'utf8'),
+    );
+    if (
+        colorScheme !== undefined &&
+        (!mode || !['light', 'dark'].includes(colorScheme))
+    ) {
+        throw new Error('Invalid colorScheme for ' + slot + '/' + variant);
+    }
+
     const dictionary = new StyleDictionary({
-        tokens: JSON.parse(await readFile(path, 'utf8')),
+        tokens,
+        include: [join(source, 'metadata.json')],
         log: { verbosity: 'silent' },
         platforms: {
             css: {
@@ -99,7 +120,7 @@ async function compileVariant(
                     {
                         format: 'precursor/theme',
                         destination: slot + '-' + variant + '.css',
-                        options: { slot, variant, mode },
+                        options: { slot, variant, mode, colorScheme },
                     },
                 ],
             },
@@ -107,9 +128,16 @@ async function compileVariant(
     });
 
     const { allTokens } = await dictionary.getPlatformTokens('css');
-    const names = tokenNames(allTokens, foundation, variant);
+    const descriptions = describeTokens(allTokens, foundation, variant);
     const [{ output: css }] = await dictionary.formatPlatform('css');
-    return { slot, foundation, variant, id: slot + '-' + variant, names, css };
+    return {
+        slot,
+        foundation,
+        variant,
+        id: slot + '-' + variant,
+        descriptions,
+        css,
+    };
 }
 
 export async function buildTokens() {
@@ -130,14 +158,18 @@ export async function buildTokens() {
 
     const contracts = new Map();
     const variants = bySlot.flat();
-    for (const { foundation, id, names } of variants) {
+    for (const { foundation, id, descriptions } of variants) {
         const expected = contracts.get(foundation);
         if (!expected) {
-            contracts.set(foundation, names);
+            contracts.set(foundation, descriptions);
             continue;
         }
-        const missing = [...expected].filter((name) => !names.has(name));
-        const extra = [...names].filter((name) => !expected.has(name));
+        const missing = [...expected.keys()].filter(
+            (name) => !descriptions.has(name),
+        );
+        const extra = [...descriptions.keys()].filter(
+            (name) => !expected.has(name),
+        );
         if (missing.length || extra.length) {
             throw new Error(
                 id +
@@ -147,7 +179,23 @@ export async function buildTokens() {
                     extra.join(', '),
             );
         }
+        for (const [name, description] of descriptions) {
+            if (expected.get(name) !== description) {
+                throw new Error(
+                    id + ' has a different description for --' + name + '.',
+                );
+            }
+        }
     }
+
+    const tokenDescriptions = Object.fromEntries(
+        [...contracts.values()].flatMap((descriptions) =>
+            [...descriptions].map(([name, description]) => [
+                '--' + name,
+                description,
+            ]),
+        ),
+    );
 
     await mkdir(output, { recursive: true });
     await Promise.all(
@@ -185,7 +233,7 @@ export async function buildTokens() {
         ...otherSlots
     } = registry;
     const themeVariants = { color: { light, dark }, ...otherSlots };
-    const gapSizes = [...contracts.get('spacing')]
+    const gapSizes = [...contracts.get('spacing').keys()]
         .filter((name) => name.startsWith('spacing-gap-'))
         .map((name) => name.slice('spacing-gap-'.length));
     const loaders = variants
@@ -203,6 +251,7 @@ export async function buildTokens() {
         '// Generated by scripts/build-tokens.mjs.',
         'export const themeVariants = ' + JSON.stringify(themeVariants),
         'export const gapSizes = ' + JSON.stringify(gapSizes),
+        'export const tokenDescriptions = ' + JSON.stringify(tokenDescriptions),
     ];
     const browserLoaders = variants
         .map(
@@ -220,9 +269,9 @@ export async function buildTokens() {
             registryPath,
             [
                 metadata[0],
-                metadata[1] + ' as const;',
-                metadata[2] + ' as const;',
+                ...metadata.slice(1).map((entry) => entry + ' as const;'),
                 'export type Spacing = (typeof gapSizes)[number];',
+                'export type TokenName = keyof typeof tokenDescriptions;',
                 'export const themeLoaders = {',
                 loaders,
                 '} as const;',

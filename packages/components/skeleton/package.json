@@ -1,7 +1,7 @@
 {
     "name": "@precursor/skeleton",
     "version": "1.0.0",
-    "description": "skeleton component",
+    "description": "Reserves space for content that is loading.",
     "license": "MIT",
     "repository": {
         "type": "git",

@@ -1,0 +1,125 @@
+{
+    "color": {
+        "brand": {
+            "bold": {
+                "[default]": {
+                    "value": "#5420aa"
+                },
+                "hovered": {
+                    "value": "#42168d"
+                },
+                "pressed": {
+                    "value": "#34116e"
+                }
+            },
+            "soft": {
+                "value": "#6325b5"
+            },
+            "ink": {
+                "value": "#fbffdb"
+            }
+        },
+        "surface": {
+            "[default]": {
+                "value": "#eafe9b"
+            },
+            "subtle": {
+                "value": "#d9f870"
+            }
+        },
+        "text": {
+            "[default]": {
+                "value": "#222b0b"
+            },
+            "inverse": {
+                "value": "#fbffdb"
+            },
+            "heading": {
+                "value": "#162201"
+            },
+            "placeholder": {
+                "value": "#3f4d16"
+            },
+            "disabled": {
+                "value": "#4e5f20"
+            }
+        },
+        "neutral": {
+            "[default]": {
+                "value": "#617728"
+            },
+            "light": {
+                "value": "#aec643"
+            },
+            "lighter": {
+                "value": "#dbf582"
+            }
+        },
+        "border": {
+            "[default]": {
+                "value": "#adb93d"
+            },
+            "focused": {
+                "value": "#5420aa"
+            },
+            "control": {
+                "value": "#6b7b30"
+            }
+        },
+        "focus": {
+            "value": "#5420aa"
+        },
+        "link": {
+            "value": "#5420aa"
+        },
+        "indicator": {
+            "value": "#faffd2"
+        },
+        "feedback": {
+            "info": {
+                "[default]": {
+                    "value": "#124972"
+                },
+                "surface": {
+                    "value": "#c7e0e8"
+                },
+                "border": {
+                    "value": "#528aa3"
+                }
+            },
+            "error": {
+                "[default]": {
+                    "value": "#911f2d"
+                },
+                "surface": {
+                    "value": "#f9d1c0"
+                },
+                "border": {
+                    "value": "#cc6362"
+                }
+            },
+            "warning": {
+                "[default]": {
+                    "value": "#6a4c08"
+                },
+                "surface": {
+                    "value": "#f4ec9b"
+                },
+                "border": {
+                    "value": "#a87d36"
+                }
+            },
+            "success": {
+                "[default]": {
+                    "value": "#165e3b"
+                },
+                "surface": {
+                    "value": "#c3f4c6"
+                },
+                "border": {
+                    "value": "#309462"
+                }
+            }
+        }
+    }
+}

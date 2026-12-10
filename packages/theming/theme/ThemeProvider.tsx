@@ -41,6 +41,7 @@ export function useTheme(): Readonly<ThemeSelection> {
     return useContext(ThemeContext);
 }
 
+/** Applies the provider’s tokens to a DOM subtree. */
 export function ThemeScope({ children }: { children: ReactNode }) {
     const { color, colorMode, spacing, shape, typography } = useTheme();
     return (

@@ -1,7 +1,7 @@
 {
     "name": "@precursor/lozenge",
     "version": "1.0.0",
-    "description": "lozenge component",
+    "description": "Displays a short status label with a semantic color.",
     "license": "MIT",
     "repository": {
         "type": "git",

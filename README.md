@@ -11,6 +11,10 @@ for the full design.
 
 ## Component design rules
 
+- **Design for composition.** Expose small, named parts that can be arranged
+  together with children. Put shared behavior at the root and keep each part
+  responsible for one piece of the interface. Give consumers room to add their
+  own content and actions without extending a single component with more props.
 - **Control appearance through variants.** Expose supported visual options as
   variants and keep `className` out of the public styling API. This keeps each
   visual combination within the component's design constraints.
@@ -50,9 +54,16 @@ until the new styles load. Use `onLoadError(error, retry)` to handle failures.
 Replace the old `theme` object prop and token-object imports with named
 variants. Edit the JSON token sources in `packages/theming/tokens/themes` to
 define or change variants. Keep color palettes in `color/light` and `color/dark`.
+A palette can set a top-level `colorScheme` to `light` or `dark` to control
+native controls independently of the slot that selects it.
 Style Dictionary generates the published styles
 and loaders at the start of `yarn build`. Storybook and releases use that
 same build.
+
+Look up a CSS variable's intended use in `tokenDescriptions` from
+`@precursor/tokens`. Set the token's Style Dictionary `description` in
+`packages/theming/tokens/themes/metadata.json` using the same path as its
+value. The token build generates descriptions from the active token definitions.
 
 Precursor extracts CSS at build time using [Trousers 4](https://github.com/danieldelcore/trousers).
 Bundlers that resolve the browser export include the styles for each imported
@@ -107,6 +118,7 @@ Components are categorized into several 'groups':
 
 - `packages/common`: Shared utilities
 - `packages/components`: Stand-alone components
+- `packages/forms`: Form fields, labels, and input controls
 - `packages/elements`: Primitive components intended for use in new compositions
 - `packages/layout`: Primitives for arranging components together
 - `packages/theming`: Themes, tokens and other APIs intended for customization
@@ -148,3 +160,15 @@ to produce a static Storybook build.
 - [trousers 👖](https://github.com/danieldelcore/trousers)
 - [changesets 🦋](https://github.com/atlassian/changesets)
 - [manypkg ☔️](https://github.com/Thinkmill/manypkg)
+
+## Documentation website
+
+The [Precursor documentation](https://danieldelcore.github.io/precursor/docs/) includes a component reference, copyable blocks, and a Next.js guide. Run `yarn docs:build` to generate it, then `yarn docs:preview` to open the local build.
+
+Edit guides in `docs/content`, runnable component examples in `docs/examples`, and blocks in `docs/blocks`. The build reads public exports, TypeScript prop types and descriptions, and package descriptions directly from the workspaces.
+
+## GitHub Pages
+
+The Validate workflow publishes Storybook at the project root and the documentation under `/docs/` after a successful build on `master`. Both builds ship in one Pages artifact. Pull requests run the build checks.
+
+For the first automated deployment, switch **Settings → Pages → Source** to **GitHub Actions** once the workflow is on `master`, then run **Validate** from the Actions tab. The branch-based commands `yarn deploy-storybook` and `yarn docs:deploy` still write to `gh-pages` for use with branch-based publishing.

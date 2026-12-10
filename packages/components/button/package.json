@@ -1,7 +1,7 @@
 {
     "name": "@precursor/button",
     "version": "1.0.0",
-    "description": "button component",
+    "description": "Triggers an action or submits a form.",
     "license": "MIT",
     "repository": {
         "type": "git",
