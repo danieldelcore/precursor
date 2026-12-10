@@ -1516,7 +1516,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/accordion@workspace:packages/components/accordion"
   dependencies:
-    "@precursor/collapsible": "npm:^0.0.0"
+    "@precursor/collapsible": "npm:^0.1.0"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1573,7 +1573,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/blockquote@workspace:packages/elements/blockquote"
   dependencies:
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1592,12 +1592,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@precursor/button@npm:^1.0.0, @precursor/button@workspace:packages/components/button":
+"@precursor/button@npm:^1.1.0, @precursor/button@workspace:packages/components/button":
   version: 0.0.0-use.local
   resolution: "@precursor/button@workspace:packages/components/button"
   dependencies:
-    "@precursor/spinner": "npm:^1.0.0"
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/spinner": "npm:^1.0.1"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1609,8 +1609,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/chat@workspace:packages/components/chat"
   dependencies:
-    "@precursor/button": "npm:^1.0.0"
-    "@precursor/collapsible": "npm:^0.0.0"
+    "@precursor/button": "npm:^1.1.0"
+    "@precursor/collapsible": "npm:^0.1.0"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1622,7 +1622,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/checkbox@workspace:packages/forms/checkbox"
   dependencies:
-    "@precursor/input": "npm:^1.0.0"
+    "@precursor/input": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1634,7 +1634,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/code@workspace:packages/components/code"
   dependencies:
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1642,7 +1642,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@precursor/collapsible@npm:^0.0.0, @precursor/collapsible@workspace:packages/components/collapsible":
+"@precursor/collapsible@npm:^0.1.0, @precursor/collapsible@workspace:packages/components/collapsible":
   version: 0.0.0-use.local
   resolution: "@precursor/collapsible@workspace:packages/components/collapsible"
   dependencies:
@@ -1706,7 +1706,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/grid@workspace:packages/layout/grid"
   dependencies:
-    "@precursor/tokens": "npm:^1.0.0"
+    "@precursor/tokens": "npm:^1.1.0"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1714,12 +1714,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@precursor/heading@npm:^1.0.0, @precursor/heading@workspace:packages/elements/heading":
+"@precursor/heading@npm:^1.0.1, @precursor/heading@workspace:packages/elements/heading":
   version: 0.0.0-use.local
   resolution: "@precursor/heading@workspace:packages/elements/heading"
   dependencies:
     "@precursor/copy-to-clipboard": "npm:^0.1.3"
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1731,7 +1731,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/image@workspace:packages/components/image"
   dependencies:
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1739,11 +1739,11 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@precursor/inline@npm:^1.0.0, @precursor/inline@workspace:packages/layout/inline":
+"@precursor/inline@npm:^1.0.1, @precursor/inline@workspace:packages/layout/inline":
   version: 0.0.0-use.local
   resolution: "@precursor/inline@workspace:packages/layout/inline"
   dependencies:
-    "@precursor/tokens": "npm:^1.0.0"
+    "@precursor/tokens": "npm:^1.1.0"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1751,11 +1751,11 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@precursor/input@npm:^1.0.0, @precursor/input@workspace:packages/forms/input":
+"@precursor/input@npm:^1.0.1, @precursor/input@workspace:packages/forms/input":
   version: 0.0.0-use.local
   resolution: "@precursor/input@workspace:packages/forms/input"
   dependencies:
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/theme": "npm:^1.0.1"
     "@precursor/types": "npm:^0.1.3"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
@@ -1768,7 +1768,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/keyboard@workspace:packages/components/keyboard"
   dependencies:
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1776,7 +1776,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@precursor/label@npm:^1.0.0, @precursor/label@workspace:packages/forms/label":
+"@precursor/label@npm:^1.0.1, @precursor/label@workspace:packages/forms/label":
   version: 0.0.0-use.local
   resolution: "@precursor/label@workspace:packages/forms/label"
   dependencies:
@@ -1824,8 +1824,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/message@workspace:packages/components/message"
   dependencies:
-    "@precursor/text": "npm:^1.0.0"
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/text": "npm:^1.0.1"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1837,8 +1837,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/modal@workspace:packages/components/modal"
   dependencies:
-    "@precursor/heading": "npm:^1.0.0"
-    "@precursor/inline": "npm:^1.0.0"
+    "@precursor/heading": "npm:^1.0.1"
+    "@precursor/inline": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1904,9 +1904,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/radio@workspace:packages/forms/radio"
   dependencies:
-    "@precursor/input": "npm:^1.0.0"
-    "@precursor/label": "npm:^1.0.0"
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/input": "npm:^1.0.1"
+    "@precursor/label": "npm:^1.0.1"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1918,7 +1918,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/range@workspace:packages/forms/range"
   dependencies:
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1941,7 +1941,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/skeleton@workspace:packages/components/skeleton"
   dependencies:
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1949,7 +1949,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@precursor/spinner@npm:^1.0.0, @precursor/spinner@workspace:packages/components/spinner":
+"@precursor/spinner@npm:^1.0.1, @precursor/spinner@workspace:packages/components/spinner":
   version: 0.0.0-use.local
   resolution: "@precursor/spinner@workspace:packages/components/spinner"
   dependencies:
@@ -1960,11 +1960,11 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@precursor/stack@npm:^1.0.0, @precursor/stack@workspace:packages/layout/stack":
+"@precursor/stack@npm:^1.0.1, @precursor/stack@workspace:packages/layout/stack":
   version: 0.0.0-use.local
   resolution: "@precursor/stack@workspace:packages/layout/stack"
   dependencies:
-    "@precursor/tokens": "npm:^1.0.0"
+    "@precursor/tokens": "npm:^1.1.0"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1976,9 +1976,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/tabs@workspace:packages/components/tabs"
   dependencies:
-    "@precursor/stack": "npm:^1.0.0"
-    "@precursor/text": "npm:^1.0.0"
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/stack": "npm:^1.0.1"
+    "@precursor/text": "npm:^1.0.1"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -1986,11 +1986,11 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@precursor/text@npm:^1.0.0, @precursor/text@workspace:packages/elements/text":
+"@precursor/text@npm:^1.0.1, @precursor/text@workspace:packages/elements/text":
   version: 0.0.0-use.local
   resolution: "@precursor/text@workspace:packages/elements/text"
   dependencies:
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -2009,11 +2009,11 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@precursor/theme@npm:^1.0.0, @precursor/theme@workspace:packages/theming/theme":
+"@precursor/theme@npm:^1.0.1, @precursor/theme@workspace:packages/theming/theme":
   version: 0.0.0-use.local
   resolution: "@precursor/theme@workspace:packages/theming/theme"
   dependencies:
-    "@precursor/tokens": "npm:^1.0.0"
+    "@precursor/tokens": "npm:^1.1.0"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -2025,9 +2025,9 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@precursor/toggle@workspace:packages/forms/toggle"
   dependencies:
-    "@precursor/input": "npm:^1.0.0"
-    "@precursor/label": "npm:^1.0.0"
-    "@precursor/theme": "npm:^1.0.0"
+    "@precursor/input": "npm:^1.0.1"
+    "@precursor/label": "npm:^1.0.1"
+    "@precursor/theme": "npm:^1.0.1"
     react: "npm:19.3.1"
     trousers: "npm:^4.1.0"
   peerDependencies:
@@ -2035,7 +2035,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@precursor/tokens@npm:^1.0.0, @precursor/tokens@workspace:packages/theming/tokens":
+"@precursor/tokens@npm:^1.0.0, @precursor/tokens@npm:^1.1.0, @precursor/tokens@workspace:packages/theming/tokens":
   version: 0.0.0-use.local
   resolution: "@precursor/tokens@workspace:packages/theming/tokens"
   languageName: unknown

@@ -1,6 +1,6 @@
 {
     "name": "@precursor/toggle",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Switches a labelled setting on or off.",
     "license": "MIT",
     "repository": {
@@ -38,9 +38,9 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/input": "^1.0.0",
-        "@precursor/label": "^1.0.0",
-        "@precursor/theme": "^1.0.0",
+        "@precursor/input": "^1.0.1",
+        "@precursor/label": "^1.0.1",
+        "@precursor/theme": "^1.0.1",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

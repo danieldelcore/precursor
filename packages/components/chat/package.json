@@ -1,6 +1,6 @@
 {
     "name": "@precursor/chat",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Composable conversation and agent activity components",
     "license": "MIT",
     "repository": {
@@ -38,8 +38,8 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/button": "^1.0.0",
-        "@precursor/collapsible": "^0.0.0",
+        "@precursor/button": "^1.1.0",
+        "@precursor/collapsible": "^0.1.0",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

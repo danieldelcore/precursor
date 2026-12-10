@@ -1,5 +1,15 @@
 # @precursor/tabs
 
+## 1.0.1
+
+### Patch Changes
+
+- 878a73b: Give default tabs square lower corners and a visible selected tab connected to the tab list. The pill variant remains available for rounded controls.
+- Updated dependencies [878a73b]
+  - @precursor/stack@1.0.1
+  - @precursor/text@1.0.1
+  - @precursor/theme@1.0.1
+
 ## 1.0.0
 
 ### Major Changes

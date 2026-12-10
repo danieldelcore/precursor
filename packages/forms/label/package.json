@@ -1,6 +1,6 @@
 {
     "name": "@precursor/label",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Associates visible text with a form control.",
     "license": "MIT",
     "repository": {

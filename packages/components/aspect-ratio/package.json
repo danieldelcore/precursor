@@ -1,6 +1,6 @@
 {
     "name": "@precursor/aspect-ratio",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Fixed-ratio media frame",
     "license": "MIT",
     "repository": {

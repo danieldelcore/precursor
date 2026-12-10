@@ -1,6 +1,6 @@
 {
     "name": "@precursor/tabs",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Switches between related views inside one region.",
     "license": "MIT",
     "repository": {
@@ -38,9 +38,9 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/stack": "^1.0.0",
-        "@precursor/text": "^1.0.0",
-        "@precursor/theme": "^1.0.0",
+        "@precursor/stack": "^1.0.1",
+        "@precursor/text": "^1.0.1",
+        "@precursor/theme": "^1.0.1",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

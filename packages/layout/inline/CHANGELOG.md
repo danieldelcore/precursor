@@ -1,5 +1,14 @@
 # @precursor/inline
 
+## 1.0.1
+
+### Patch Changes
+
+- 878a73b: Improve package descriptions, update repository paths for moved form packages, and document the theme scope.
+- Updated dependencies [878a73b]
+- Updated dependencies [878a73b]
+  - @precursor/tokens@1.1.0
+
 ## 1.0.0
 
 ### Major Changes

@@ -1,6 +1,6 @@
 {
     "name": "@precursor/button",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Triggers an action or submits a form.",
     "license": "MIT",
     "repository": {
@@ -38,8 +38,8 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/spinner": "^1.0.0",
-        "@precursor/theme": "^1.0.0",
+        "@precursor/spinner": "^1.0.1",
+        "@precursor/theme": "^1.0.1",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

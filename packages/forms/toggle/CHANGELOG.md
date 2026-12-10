@@ -1,5 +1,16 @@
 # @precursor/toggle
 
+## 1.0.1
+
+### Patch Changes
+
+- 878a73b: Accept one or more validation messages in FieldError. Form controls forward validation accessibility attributes to their interactive elements. The docs demonstrate connecting a form to an external validator.
+- Updated dependencies [878a73b]
+- Updated dependencies [878a73b]
+  - @precursor/input@1.0.1
+  - @precursor/label@1.0.1
+  - @precursor/theme@1.0.1
+
 ## 1.0.0
 
 ### Major Changes

@@ -1,6 +1,6 @@
 {
     "name": "@precursor/skeleton",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Reserves space for content that is loading.",
     "license": "MIT",
     "repository": {
@@ -38,7 +38,7 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/theme": "^1.0.0",
+        "@precursor/theme": "^1.0.1",
         "trousers": "^4.1.0"
     },
     "devDependencies": {

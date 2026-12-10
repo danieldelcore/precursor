@@ -1,6 +1,6 @@
 {
     "name": "@precursor/grid",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Arranges content in columns with configurable gaps.",
     "license": "MIT",
     "repository": {
@@ -38,7 +38,7 @@
         "./package.json": "./package.json"
     },
     "dependencies": {
-        "@precursor/tokens": "^1.0.0",
+        "@precursor/tokens": "^1.1.0",
         "trousers": "^4.1.0"
     },
     "devDependencies": {
