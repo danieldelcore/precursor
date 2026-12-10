@@ -508,6 +508,31 @@ main > .prose {
 .block[id] {
     scroll-margin-top: 1rem;
 }
+.changelog {
+    margin-block-start: 2.5rem;
+    max-width: 69ch;
+    overflow-wrap: anywhere;
+}
+.changelog h3 {
+    margin-block-start: 2rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--line);
+    font: 600 1.1rem/1.4 var(--mono);
+}
+.changelog h4,
+.changelog ul {
+    margin-block: 0.65rem;
+}
+.changelog ul {
+    padding-inline-start: 1.4em;
+}
+.changelog li + li {
+    margin-block-start: 0.4rem;
+}
+.changelog a {
+    color: var(--purple);
+    text-underline-offset: 0.2em;
+}
 
 .theme-explorer {
     display: grid;

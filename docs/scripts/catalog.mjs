@@ -139,6 +139,10 @@ export async function buildCatalog() {
                         name,
                         slug: slug(name),
                         packageName: pkg.name,
+                        changelogPath: resolve(
+                            dirname(pkg.entry),
+                            'CHANGELOG.md',
+                        ),
                         version: pkg.version,
                         family: pkg.name.split('/')[1],
                         category: pkg.category,
