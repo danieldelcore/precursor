@@ -6,7 +6,7 @@ import {
     rm,
     writeFile,
 } from 'node:fs/promises';
-import { basename, dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { evaluate } from '@mdx-js/mdx';
@@ -17,7 +17,15 @@ import { prerenderToNodeStream } from 'react-dom/static';
 import * as jsxRuntime from 'react/jsx-runtime';
 
 import { buildCatalog } from './catalog.mjs';
-import { base, Code, Example, Layout, PageTitle, Props } from './site-ui.mjs';
+import {
+    base,
+    Code,
+    Example,
+    Layout,
+    PageTitle,
+    Props,
+    repoUrl,
+} from './site-ui.mjs';
 import { ThemeExplorer } from './theme-explorer.mjs';
 
 const outDir = 'docs/dist';
@@ -47,22 +55,62 @@ async function page(route, title, description, body) {
     await publish(route + 'index.html', '<!doctype html>\n' + html);
 }
 
-function mdx(path, components = {}, format = 'mdx') {
+function mdx(path, components = {}, options = {}) {
     return read(path).then(async (source) => {
         const module = await evaluate(
             { value: source, path },
-            { ...jsxRuntime, baseUrl: pathToFileURL(resolve(path)), format },
+            {
+                ...jsxRuntime,
+                baseUrl: pathToFileURL(resolve(path)),
+                ...options,
+            },
         );
         return h(module.default, { components: { pre: Code, ...components } });
     });
 }
 
+function limitChangelogVersions() {
+    return (tree) => {
+        let versionCount = 0;
+        const cutoff = tree.children.findIndex((node) => {
+            if (node.type !== 'heading' || node.depth !== 2) return false;
+            const version = node.children[0]?.value ?? '';
+            if (!/^\d+\.\d+\.\d+(?:-[\w.-]+)?(?:\+[\w.-]+)?$/u.test(version))
+                return false;
+            return ++versionCount > 3;
+        });
+        if (cutoff === -1) return;
+        const definitions = tree.children
+            .slice(cutoff)
+            .filter(({ type }) => type === 'definition');
+        tree.children = [...tree.children.slice(0, cutoff), ...definitions];
+    };
+}
+
 async function packageChangelog(path) {
     try {
-        return await mdx(
+        const preview = await mdx(
             path,
             { h1: () => null, h2: 'h3', h3: 'h4', h4: 'h5', h5: 'h6' },
-            'md',
+            { format: 'md', remarkPlugins: [limitChangelogVersions] },
+        );
+        const githubPath = relative('.', path)
+            .split(sep)
+            .map(encodeURIComponent)
+            .join('/');
+        return h(
+            Fragment,
+            null,
+            preview,
+            h(
+                'p',
+                null,
+                h(
+                    'a',
+                    { href: repoUrl + '/blob/master/' + githubPath },
+                    'View full changelog on GitHub',
+                ),
+            ),
         );
     } catch (error) {
         if (error.code !== 'ENOENT') throw error;
